@@ -13,7 +13,7 @@ struct App {
   App() = default;
 
   void init() {
-    SetConfigFlags(FLAG_WINDOW_RESIZABLE);
+    SetConfigFlags(0);
     InitWindow(config.window_width, config.window_height, "Snake Two");
 
     SetTargetFPS(GetMonitorRefreshRate(GetCurrentMonitor()));

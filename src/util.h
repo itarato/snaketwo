@@ -1,5 +1,7 @@
 #pragma once
 
+#include <functional>
+
 #include "raylib.h"
 
 struct Repeater {
@@ -22,3 +24,26 @@ struct Repeater {
   double world_elapsed{GetTime()};
   double timer{0.0};
 };
+
+struct VectorInt2 {
+  int x;
+  int y;
+
+  VectorInt2(int x, int y) : x(x), y(y) {}
+
+  bool operator==(const VectorInt2 &other) const {
+    return x == other.x && y == other.y;
+  }
+};
+
+namespace std {
+  template<>
+  struct hash<VectorInt2> {
+    size_t operator()(const VectorInt2 &v) const noexcept {
+      size_t h1 = hash<int>{}(v.x);
+      size_t h2 = hash<int>{}(v.y);
+
+      return h1 ^ (h2 + 0x9e3779b9 + (h1 << 6) + (h1 >> 2));
+    }
+  };
+}// namespace std

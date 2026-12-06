@@ -36,14 +36,14 @@ struct Snake {
 
   void draw(GameSetup const &game_setup) const {
     for (auto const &unit : body) {
-      DrawRectangleRec({unit.x * game_setup.unit_size, unit.y * game_setup.unit_size, static_cast<float>(game_setup.unit_size), static_cast<float>(game_setup.unit_size)}, BEIGE);
-      DrawRectangleLinesEx({unit.x * game_setup.unit_size, unit.y * game_setup.unit_size, static_cast<float>(game_setup.unit_size), static_cast<float>(game_setup.unit_size)}, 2.f, DARKBROWN);
+      DrawRectangleRec({static_cast<float>(unit.x) * game_setup.unit_size, static_cast<float>(unit.y) * game_setup.unit_size, static_cast<float>(game_setup.unit_size), static_cast<float>(game_setup.unit_size)}, BEIGE);
+      DrawRectangleLinesEx({static_cast<float>(unit.x) * game_setup.unit_size, static_cast<float>(unit.y) * game_setup.unit_size, static_cast<float>(game_setup.unit_size), static_cast<float>(game_setup.unit_size)}, 2.f, DARKBROWN);
     }
   }
 
   private:
   int length{3};
   int direction{DIR_NORTH};
-  std::deque<Vector2> body{};
+  std::deque<VectorInt2> body{};
   Repeater move_repeater{0.2};
 };

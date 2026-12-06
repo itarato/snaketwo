@@ -22,6 +22,10 @@ struct Game {
 
     setup.camera.offset.x = (GetScreenWidth() - inner_width()) / 2.0;
     setup.camera.offset.y = (GetScreenHeight() - inner_height()) / 2.0;
+
+    if (map.food_count() == 0) {
+      map.add_random_food();
+    }
   }
 
   void draw() const {

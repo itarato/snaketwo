@@ -1,7 +1,11 @@
 #pragma once
 
+#include <cstdlib>
+#include <unordered_map>
+
 #include "game_setup.h"
 #include "raylib.h"
+#include "util.h"
 
 constexpr float BORDER_WIDTH{4.f};
 
@@ -15,6 +19,10 @@ struct Map {
 
   void draw(GameSetup const &game_setup) const {
     DrawRectangleLinesEx(Rectangle{-BORDER_WIDTH, -BORDER_WIDTH, static_cast<float>(unit_width) * game_setup.unit_size + (BORDER_WIDTH * 2.f), static_cast<float>(unit_height) * game_setup.unit_size + (BORDER_WIDTH * 2.f)}, BORDER_WIDTH, BLACK);
+
+    for (const auto &[coord, _] : food) {
+      DrawRectangleRec({static_cast<float>(coord.x) * game_setup.unit_size, static_cast<float>(coord.y) * game_setup.unit_size, static_cast<float>(game_setup.unit_size), static_cast<float>(game_setup.unit_size)}, ORANGE);
+    }
   }
 
   constexpr int get_unit_width() const {
@@ -25,7 +33,25 @@ struct Map {
     return unit_height;
   }
 
+  void add_random_food() {
+    while (true) {
+      VectorInt2 coord{rand() % unit_width, rand() % unit_height};
+
+      // Check availability;
+      if (food.contains(coord)) continue;
+
+      food.emplace(coord, 1);
+
+      break;
+    }
+  }
+
+  int food_count() const {
+    return food.size();
+  }
+
   private:
   int unit_width{32};
   int unit_height{32};
+  std::unordered_map<VectorInt2, int> food{};
 };
