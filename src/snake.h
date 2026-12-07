@@ -25,13 +25,23 @@ struct Snake {
   void update(Map &map) {
     if (move_repeater.update_and_check()) {
       body.emplace_front(body.front().x + DIR_OFFSETS[direction][0], body.front().y + DIR_OFFSETS[direction][1]);
-      body.pop_back();
+
+      if (grow_length == 0) {
+        body.pop_back();
+      } else {
+        grow_length--;
+      }
     }
 
     if (IsKeyPressed(KEY_UP)) direction = DIR_NORTH;
     if (IsKeyPressed(KEY_RIGHT)) direction = DIR_EAST;
     if (IsKeyPressed(KEY_DOWN)) direction = DIR_SOUTH;
     if (IsKeyPressed(KEY_LEFT)) direction = DIR_WEST;
+
+    if (map.has_food(body.front())) {
+      int food_value = map.consume_food(body.front());
+      grow_length += food_value;
+    }
   }
 
   void draw(GameSetup const &game_setup) const {
@@ -42,8 +52,9 @@ struct Snake {
   }
 
   private:
-  int length{3};
+  int length{1};
   int direction{DIR_NORTH};
   std::deque<VectorInt2> body{};
   Repeater move_repeater{0.2};
+  int grow_length{2};
 };

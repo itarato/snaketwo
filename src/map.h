@@ -40,7 +40,7 @@ struct Map {
       // Check availability;
       if (food.contains(coord)) continue;
 
-      food.emplace(coord, 1);
+      food.emplace(coord, 2);
 
       break;
     }
@@ -48,6 +48,17 @@ struct Map {
 
   int food_count() const {
     return food.size();
+  }
+
+  bool has_food(VectorInt2 coord) const {
+    return food.contains(coord);
+  }
+
+  int consume_food(VectorInt2 coord) {
+    int food_value = food.at(coord);
+    food.extract(coord);
+
+    return food_value;
   }
 
   private:
