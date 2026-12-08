@@ -23,6 +23,10 @@ struct Repeater {
     timer = 0.0;
   }
 
+  void advance(double value) {
+    timer += value;
+  }
+
   private:
   double interval;
   double world_elapsed{GetTime()};

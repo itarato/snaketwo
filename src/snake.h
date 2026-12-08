@@ -32,6 +32,20 @@ struct Snake {
   }
 
   void update(Map &map) {
+    static float speed_boost{6.0};
+    if (IsKeyDown(KEY_UP) && direction == DIR_NORTH) {
+      move_repeater.advance(GetFrameTime() * speed_boost);
+    }
+    if (IsKeyDown(KEY_RIGHT) && direction == DIR_EAST) {
+      move_repeater.advance(GetFrameTime() * speed_boost);
+    }
+    if (IsKeyDown(KEY_DOWN) && direction == DIR_SOUTH) {
+      move_repeater.advance(GetFrameTime() * speed_boost);
+    }
+    if (IsKeyDown(KEY_LEFT) && direction == DIR_WEST) {
+      move_repeater.advance(GetFrameTime() * speed_boost);
+    }
+
     bool did_turn{false};
 
     if (IsKeyPressed(KEY_UP) && direction % 2 != DIR_NORTH % 2) {
