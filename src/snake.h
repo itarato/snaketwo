@@ -2,6 +2,7 @@
 
 #include <deque>
 
+#include "event_bus.h"
 #include "game_setup.h"
 #include "map.h"
 #include "util.h"
@@ -67,6 +68,8 @@ struct Snake {
     if (map.has_food(body.front())) {
       int food_value = map.consume_food(body.front());
       grow_length += food_value;
+
+      bus.send(Event{.kind = EventKind::SnakeConsumeFood, .data_int = food_value});
     }
   }
 

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "config.h"
+#include "event_bus.h"
 #include "game.h"
 #include "raylib.h"
 
@@ -17,6 +18,8 @@ struct App {
     InitWindow(config.window_width, config.window_height, "Snake Two");
 
     SetTargetFPS(GetMonitorRefreshRate(GetCurrentMonitor()));
+
+    reset();
   }
 
   void run() {
@@ -37,6 +40,10 @@ struct App {
   private:
   AppState state{AppState::Init};
   Game game{};
+
+  void reset() {
+    bus.reset();
+  }
 
   void update() {
     if (state == AppState::Init) {

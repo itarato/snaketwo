@@ -31,6 +31,18 @@ struct Game {
     if (map.food_count() == 0) {
       map.add_random_food();
     }
+
+    auto &events = bus.get_events();
+    while (!events.empty()) {
+      auto event = std::move(events.front());
+      events.pop_front();
+
+      if (event.kind == EventKind::SnakeConsumeFood) {
+        score += event.data_int;
+      } else {
+        TraceLog(LOG_ERROR, "Unrecognized event");
+      }
+    }
   }
 
   void draw() const {
