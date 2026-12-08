@@ -7,7 +7,7 @@
 #include "raylib.h"
 #include "util.h"
 
-constexpr float BORDER_WIDTH{4.f};
+constexpr float MAP_BORDER_WIDTH{4.f};
 
 struct Map {
   Map() = default;
@@ -18,7 +18,7 @@ struct Map {
   }
 
   void draw(GameSetup const &game_setup) const {
-    DrawRectangleLinesEx(Rectangle{-BORDER_WIDTH, -BORDER_WIDTH, static_cast<float>(unit_width) * game_setup.unit_size + (BORDER_WIDTH * 2.f), static_cast<float>(unit_height) * game_setup.unit_size + (BORDER_WIDTH * 2.f)}, BORDER_WIDTH, BLACK);
+    DrawRectangleLinesEx(Rectangle{-MAP_BORDER_WIDTH, -MAP_BORDER_WIDTH, static_cast<float>(unit_width) * game_setup.unit_size + (MAP_BORDER_WIDTH * 2.f), static_cast<float>(unit_height) * game_setup.unit_size + (MAP_BORDER_WIDTH * 2.f)}, MAP_BORDER_WIDTH, BLACK);
 
     for (const auto &[coord, _] : food) {
       DrawRectangleRec({static_cast<float>(coord.x) * game_setup.unit_size, static_cast<float>(coord.y) * game_setup.unit_size, static_cast<float>(game_setup.unit_size), static_cast<float>(game_setup.unit_size)}, ORANGE);

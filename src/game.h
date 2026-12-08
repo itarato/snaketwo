@@ -34,6 +34,8 @@ struct Game {
     map.draw(setup);
     snake.draw(setup);
 
+    draw_toolbar();
+
     EndMode2D();
   }
 
@@ -41,6 +43,10 @@ struct Game {
   Map map{};
   Snake snake{};
   GameSetup setup{};
+
+  void draw_toolbar() const {
+    DrawRectangleRec({-MAP_BORDER_WIDTH, static_cast<float>(map.get_unit_height()) * setup.unit_size, static_cast<float>(map.get_unit_width()) * setup.unit_size + 2.f * MAP_BORDER_WIDTH, 60.0}, RED);
+  }
 
   constexpr int inner_width() const {
     return map.get_unit_width() * setup.unit_size;
