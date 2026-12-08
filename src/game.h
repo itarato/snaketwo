@@ -4,6 +4,9 @@
 #include "map.h"
 #include "snake.h"
 
+constexpr int TOOLBAR_HEIGHT{36};
+constexpr int TOOLBAR_PADDING{8};
+
 struct Game {
   Game() = default;
 
@@ -14,14 +17,16 @@ struct Game {
     map.reset();
     snake.reset(map);
     setup.reset();
+
+    SetWindowSize(map_width(), map_height() + TOOLBAR_HEIGHT);
+
+    snake.camera.offset.x = MAP_BORDER_WIDTH;
+    snake.camera.offset.y = MAP_BORDER_WIDTH;
   }
 
   void update() {
     map.update();
     snake.update(map);
-
-    setup.camera.offset.x = (GetScreenWidth() - inner_width()) / 2.0;
-    setup.camera.offset.y = (GetScreenHeight() - inner_height()) / 2.0;
 
     if (map.food_count() == 0) {
       map.add_random_food();
@@ -29,30 +34,28 @@ struct Game {
   }
 
   void draw() const {
-    BeginMode2D(setup.camera);
-
     map.draw(setup);
     snake.draw(setup);
 
     draw_toolbar();
-
-    EndMode2D();
   }
 
   private:
   Map map{};
   Snake snake{};
   GameSetup setup{};
+  int score{0};
 
   void draw_toolbar() const {
-    DrawRectangleRec({-MAP_BORDER_WIDTH, static_cast<float>(map.get_unit_height()) * setup.unit_size, static_cast<float>(map.get_unit_width()) * setup.unit_size + 2.f * MAP_BORDER_WIDTH, 60.0}, RED);
+    DrawRectangleRec({0, static_cast<float>(GetScreenHeight()) - TOOLBAR_HEIGHT, static_cast<float>(GetScreenWidth()), TOOLBAR_HEIGHT}, BLACK);
+    DrawText(TextFormat("SCORE: %d", score), MAP_BORDER_WIDTH + TOOLBAR_PADDING, map_height() + TOOLBAR_PADDING, 20, RAYWHITE);
   }
 
-  constexpr int inner_width() const {
-    return map.get_unit_width() * setup.unit_size;
+  constexpr int map_width() const {
+    return map.get_unit_width() * setup.unit_size + MAP_BORDER_WIDTH * 2;
   }
 
-  constexpr int inner_height() const {
-    return map.get_unit_height() * setup.unit_size;
+  constexpr int map_height() const {
+    return map.get_unit_height() * setup.unit_size + MAP_BORDER_WIDTH * 2;
   }
 };

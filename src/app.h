@@ -24,7 +24,7 @@ struct App {
       update();
 
       BeginDrawing();
-      ClearBackground(RAYWHITE);
+      ClearBackground(DARKGRAY);
 
       draw();
 

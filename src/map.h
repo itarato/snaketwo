@@ -10,19 +10,30 @@
 constexpr float MAP_BORDER_WIDTH{4.f};
 
 struct Map {
+  Camera2D camera{};
+
   Map() = default;
 
-  void reset() {}
+  void reset() {
+    camera.zoom = 1.0;
+    camera.rotation = 0.0;
+    camera.target = {0.0, 0.0};
+    camera.offset = {MAP_BORDER_WIDTH, MAP_BORDER_WIDTH};
+  }
 
   void update() {
   }
 
   void draw(GameSetup const &game_setup) const {
+    BeginMode2D(camera);
+
     DrawRectangleLinesEx(Rectangle{-MAP_BORDER_WIDTH, -MAP_BORDER_WIDTH, static_cast<float>(unit_width) * game_setup.unit_size + (MAP_BORDER_WIDTH * 2.f), static_cast<float>(unit_height) * game_setup.unit_size + (MAP_BORDER_WIDTH * 2.f)}, MAP_BORDER_WIDTH, BLACK);
 
     for (const auto &[coord, _] : food) {
       DrawRectangleRec({static_cast<float>(coord.x) * game_setup.unit_size, static_cast<float>(coord.y) * game_setup.unit_size, static_cast<float>(game_setup.unit_size), static_cast<float>(game_setup.unit_size)}, ORANGE);
     }
+
+    EndMode2D();
   }
 
   constexpr int get_unit_width() const {

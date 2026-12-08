@@ -19,6 +19,10 @@ struct Repeater {
     return false;
   }
 
+  void restart() {
+    timer = 0.0;
+  }
+
   private:
   double interval;
   double world_elapsed{GetTime()};
