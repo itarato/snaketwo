@@ -19,6 +19,8 @@ struct Map {
     camera.rotation = 0.0;
     camera.target = {0.0, 0.0};
     camera.offset = {MAP_BORDER_WIDTH, MAP_BORDER_WIDTH};
+
+    food.clear();
   }
 
   void update() {

@@ -33,6 +33,24 @@ struct Repeater {
   double timer{0.0};
 };
 
+struct Timeout {
+  Timeout(double length) : length(length) {
+    reset();
+  }
+
+  void reset() {
+    deadline = GetTime() + length;
+  }
+
+  bool is_timed_out() {
+    return GetTime() >= deadline;
+  }
+
+  private:
+  double length;
+  double deadline;
+};
+
 struct VectorInt2 {
   int x;
   int y;

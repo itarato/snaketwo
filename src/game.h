@@ -43,6 +43,8 @@ struct Game {
         TraceLog(LOG_ERROR, "Unrecognized event");
       }
     }
+
+    if (IsKeyPressed(KEY_R)) reset();
   }
 
   void draw() const {

@@ -12,6 +12,9 @@ constexpr int DIR_EAST{1};
 constexpr int DIR_SOUTH{2};
 constexpr int DIR_WEST{3};
 
+constexpr int DIRS[4] = {DIR_NORTH, DIR_EAST, DIR_SOUTH, DIR_WEST};
+constexpr int DIR_KEYS[4] = {KEY_UP, KEY_RIGHT, KEY_DOWN, KEY_LEFT};
+
 constexpr int DIR_OFFSETS[4][2] = {{0, -1}, {1, 0}, {0, 1}, {-1, 0}};
 
 struct Snake {
@@ -25,44 +28,30 @@ struct Snake {
 
     body.clear();
 
-    for (int i = 0; i < length; i++) {
-      body.emplace_back(map.get_unit_width() / 2, map.get_unit_width() / 2 + i);
-      // body.emplace_back(0, i);
-    }
+    body.emplace_back(map.get_unit_width() / 2, map.get_unit_width() / 2);
+    // body.emplace_back(0, i);
+
+    grow_length = 2;
+    direction = DIR_NORTH;
   }
 
   void update(Map &map) {
     static float speed_boost{6.0};
-    if (IsKeyDown(KEY_UP) && direction == DIR_NORTH) {
-      move_repeater.advance(GetFrameTime() * speed_boost);
-    }
-    if (IsKeyDown(KEY_RIGHT) && direction == DIR_EAST) {
-      move_repeater.advance(GetFrameTime() * speed_boost);
-    }
-    if (IsKeyDown(KEY_DOWN) && direction == DIR_SOUTH) {
-      move_repeater.advance(GetFrameTime() * speed_boost);
-    }
-    if (IsKeyDown(KEY_LEFT) && direction == DIR_WEST) {
-      move_repeater.advance(GetFrameTime() * speed_boost);
+
+    for (int i = 0; i < 4; i++) {
+      if (IsKeyDown(DIR_KEYS[i]) && direction == DIRS[i] && booster_delay.is_timed_out()) {
+        move_repeater.advance(GetFrameTime() * speed_boost);
+      }
     }
 
     bool did_turn{false};
 
-    if (IsKeyPressed(KEY_UP) && direction % 2 != DIR_NORTH % 2) {
-      direction = DIR_NORTH;
-      did_turn = true;
-    }
-    if (IsKeyPressed(KEY_RIGHT) && direction % 2 != DIR_EAST % 2) {
-      direction = DIR_EAST;
-      did_turn = true;
-    }
-    if (IsKeyPressed(KEY_DOWN) && direction % 2 != DIR_SOUTH % 2) {
-      direction = DIR_SOUTH;
-      did_turn = true;
-    }
-    if (IsKeyPressed(KEY_LEFT) && direction % 2 != DIR_WEST % 2) {
-      direction = DIR_WEST;
-      did_turn = true;
+    for (int i = 0; i < 4; i++) {
+      if (IsKeyPressed(DIR_KEYS[i]) && direction % 2 != DIRS[i] % 2) {
+        direction = DIRS[i];
+        did_turn = true;
+        booster_delay.reset();
+      }
     }
 
     if (move_repeater.update_and_check() || did_turn) {
@@ -99,9 +88,9 @@ struct Snake {
   }
 
   private:
-  int length{1};
-  int direction{DIR_NORTH};
+  int direction;
   std::deque<VectorInt2> body{};
+  int grow_length;
   Repeater move_repeater{0.2};
-  int grow_length{2};
+  Timeout booster_delay{0.3};
 };
