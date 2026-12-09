@@ -14,7 +14,7 @@ struct Game {
   Game &operator=(const Game &) = delete;
 
   void reset() {
-    map.reset();
+    map.reset(setup);
     snake.reset(map);
     setup.reset();
 
@@ -25,6 +25,11 @@ struct Game {
   }
 
   void update() {
+    if (IsKeyPressed(KEY_R)) reset();
+    if (IsKeyPressed(KEY_P)) paused = !paused;
+
+    if (paused) return;
+
     map.update();
     snake.update(map);
 
@@ -43,8 +48,6 @@ struct Game {
         TraceLog(LOG_ERROR, "Unrecognized event");
       }
     }
-
-    if (IsKeyPressed(KEY_R)) reset();
   }
 
   void draw() const {
@@ -59,6 +62,7 @@ struct Game {
   Snake snake{};
   GameSetup setup{};
   int score{0};
+  bool paused{false};
 
   void draw_toolbar() const {
     DrawRectangleRec({0, static_cast<float>(GetScreenHeight()) - TOOLBAR_HEIGHT, static_cast<float>(GetScreenWidth()), TOOLBAR_HEIGHT}, BLACK);

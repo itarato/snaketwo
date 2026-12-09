@@ -12,15 +12,19 @@ constexpr float MAP_BORDER_WIDTH{4.f};
 struct Map {
   Camera2D camera{};
 
-  Map() = default;
+  Map() {
+    background_texture = LoadRenderTexture(1, 1);
+  };
 
-  void reset() {
+  void reset(GameSetup const &game_setup) {
     camera.zoom = 1.0;
     camera.rotation = 0.0;
     camera.target = {0.0, 0.0};
     camera.offset = {MAP_BORDER_WIDTH, MAP_BORDER_WIDTH};
 
     food.clear();
+
+    reload_background(game_setup);
   }
 
   void update() {
@@ -28,6 +32,8 @@ struct Map {
 
   void draw(GameSetup const &game_setup) const {
     BeginMode2D(camera);
+
+    DrawTexture(background_texture.texture, 0, 0, Fade(WHITE, 0.1f));
 
     DrawRectangleLinesEx(Rectangle{-MAP_BORDER_WIDTH, -MAP_BORDER_WIDTH, static_cast<float>(unit_width) * game_setup.unit_size + (MAP_BORDER_WIDTH * 2.f), static_cast<float>(unit_height) * game_setup.unit_size + (MAP_BORDER_WIDTH * 2.f)}, MAP_BORDER_WIDTH, BLACK);
 
@@ -74,8 +80,25 @@ struct Map {
     return food_value;
   }
 
+  void reload_background(GameSetup const &game_setup) {
+    UnloadRenderTexture(background_texture);
+    background_texture = LoadRenderTexture(unit_width * game_setup.unit_size, unit_height * game_setup.unit_size);
+
+    BeginTextureMode(background_texture);
+
+    for (int i = 0; i <= unit_width; i++) {
+      DrawLineEx({static_cast<float>(game_setup.unit_size) * i, 0.f}, {static_cast<float>(game_setup.unit_size) * i, static_cast<float>(unit_height) * game_setup.unit_size}, 2.0, GRAY);
+    }
+    for (int i = 0; i <= unit_height; i++) {
+      DrawLineEx({0.f, static_cast<float>(game_setup.unit_size) * i}, {static_cast<float>(unit_width) * game_setup.unit_size, static_cast<float>(game_setup.unit_size) * i}, 2.0, GRAY);
+    }
+
+    EndTextureMode();
+  }
+
   private:
   int unit_width{32};
   int unit_height{32};
   std::unordered_map<VectorInt2, int> food{};
+  RenderTexture2D background_texture{};
 };
