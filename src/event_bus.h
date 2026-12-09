@@ -4,6 +4,7 @@
 
 enum class EventKind {
   SnakeConsumeFood,
+  SnakeDied,
 };
 
 struct Event {

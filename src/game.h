@@ -22,6 +22,9 @@ struct Game {
 
     snake.camera.offset.x = MAP_BORDER_WIDTH;
     snake.camera.offset.y = MAP_BORDER_WIDTH;
+
+    score = 0;
+    paused = false;
   }
 
   void update() {
@@ -44,6 +47,8 @@ struct Game {
 
       if (event.kind == EventKind::SnakeConsumeFood) {
         score += event.data_int;
+      } else if (event.kind == EventKind::SnakeDied) {
+        reset();
       } else {
         TraceLog(LOG_ERROR, "Unrecognized event");
       }
@@ -61,8 +66,8 @@ struct Game {
   Map map{};
   Snake snake{};
   GameSetup setup{};
-  int score{0};
-  bool paused{false};
+  int score;
+  bool paused;
 
   void draw_toolbar() const {
     DrawRectangleRec({0, static_cast<float>(GetScreenHeight()) - TOOLBAR_HEIGHT, static_cast<float>(GetScreenWidth()), TOOLBAR_HEIGHT}, BLACK);

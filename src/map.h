@@ -96,6 +96,15 @@ struct Map {
     EndTextureMode();
   }
 
+  bool is_coord_steppable(int x, int y) const {
+    if (x < 0) return false;
+    if (x >= unit_width) return false;
+    if (y < 0) return false;
+    if (y >= unit_height) return false;
+
+    return true;
+  }
+
   private:
   int unit_width{32};
   int unit_height{32};

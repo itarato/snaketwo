@@ -36,44 +36,8 @@ struct Snake {
   }
 
   void update(Map &map) {
-    static float speed_boost{6.0};
-
-    for (int i = 0; i < 4; i++) {
-      if (IsKeyDown(DIR_KEYS[i]) && direction == DIRS[i] && booster_delay.is_timed_out()) {
-        move_repeater.advance(GetFrameTime() * speed_boost);
-      }
-    }
-
-    bool did_turn{false};
-
-    for (int i = 0; i < 4; i++) {
-      if (IsKeyPressed(DIR_KEYS[i]) && direction % 2 != DIRS[i] % 2) {
-        direction = DIRS[i];
-        did_turn = true;
-        booster_delay.reset();
-      }
-    }
-
-    if (move_repeater.update_and_check() || did_turn) {
-      body.emplace_front(body.front().x + DIR_OFFSETS[direction][0], body.front().y + DIR_OFFSETS[direction][1]);
-
-      if (grow_length == 0) {
-        body.pop_back();
-      } else {
-        grow_length--;
-      }
-
-      if (did_turn) {
-        move_repeater.restart();
-      }
-    }
-
-    if (map.has_food(body.front())) {
-      int food_value = map.consume_food(body.front());
-      grow_length += food_value;
-
-      bus.send(Event{.kind = EventKind::SnakeConsumeFood, .data_int = food_value});
-    }
+    update_moving(map);
+    update_eating(map);
   }
 
   void draw(GameSetup const &game_setup) const {
@@ -93,4 +57,55 @@ struct Snake {
   int grow_length;
   Repeater move_repeater{0.2};
   Timeout booster_delay{0.3};
+
+  void update_moving(Map &map) {
+    static float speed_boost{6.0};
+
+    for (int i = 0; i < 4; i++) {
+      if (IsKeyDown(DIR_KEYS[i]) && direction == DIRS[i] && booster_delay.is_timed_out()) {
+        move_repeater.advance(GetFrameTime() * speed_boost);
+      }
+    }
+
+    bool did_turn{false};
+
+    for (int i = 0; i < 4; i++) {
+      if (IsKeyPressed(DIR_KEYS[i]) && direction % 2 != DIRS[i] % 2) {
+        direction = DIRS[i];
+        did_turn = true;
+        booster_delay.reset();
+      }
+    }
+
+    if (move_repeater.update_and_check() || did_turn) {
+      int new_x = body.front().x + DIR_OFFSETS[direction][0];
+      int new_y = body.front().y + DIR_OFFSETS[direction][1];
+
+      if (!map.is_coord_steppable(new_x, new_y)) {
+        bus.send(Event{.kind = EventKind::SnakeDied});
+        return;
+      }
+
+      body.emplace_front(new_x, new_y);
+
+      if (grow_length == 0) {
+        body.pop_back();
+      } else {
+        grow_length--;
+      }
+
+      if (did_turn) {
+        move_repeater.restart();
+      }
+    }
+  }
+
+  void update_eating(Map &map) {
+    if (map.has_food(body.front())) {
+      int food_value = map.consume_food(body.front());
+      grow_length += food_value;
+
+      bus.send(Event{.kind = EventKind::SnakeConsumeFood, .data_int = food_value});
+    }
+  }
 };
