@@ -26,6 +26,7 @@ struct Map {
     camera.offset = {MAP_BORDER_WIDTH, MAP_BORDER_WIDTH};
 
     food.clear();
+    obstacles.clear();
 
     reload_background(game_setup);
   }
@@ -48,6 +49,10 @@ struct Map {
       DrawText(TextFormat("%d", value), coord.x * game_setup.unit_size + 2, coord.y * game_setup.unit_size + 2, 10, WHITE);
     }
 
+    for (const auto &[coord, _] : obstacles) {
+      DrawRectangleRec({static_cast<float>(coord.x) * game_setup.unit_size, static_cast<float>(coord.y) * game_setup.unit_size, static_cast<float>(game_setup.unit_size), static_cast<float>(game_setup.unit_size)}, BLACK);
+    }
+
     EndMode2D();
   }
 
@@ -60,7 +65,7 @@ struct Map {
   }
 
   void add_random_food(int value) {
-    while (true) {
+    for (int _ = 0; _ < RAND_FINDER_MAX_TRY; _++) {
       VectorInt2 coord{rand() % unit_width, rand() % unit_height};
 
       // Check availability;
@@ -74,7 +79,7 @@ struct Map {
   }
 
   void add_random_obstacle() {
-    while (true) {
+    for (int _ = 0; _ < RAND_FINDER_MAX_TRY; _++) {
       VectorInt2 coord{rand() % unit_width, rand() % unit_height};
 
       // Check availability;
@@ -123,6 +128,7 @@ struct Map {
     if (x >= unit_width) return false;
     if (y < 0) return false;
     if (y >= unit_height) return false;
+    if (obstacles.contains({x, y})) return false;
 
     return true;
   }

@@ -4,6 +4,8 @@
 
 #include "raylib.h"
 
+constexpr int RAND_FINDER_MAX_TRY{16};
+
 struct Repeater {
   Repeater(double interval) : interval(interval) {}
 
