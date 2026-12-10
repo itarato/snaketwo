@@ -6,5 +6,5 @@ struct Mod {
   Mod() = default;
   ~Mod() = default;
 
-  virtual void visit_map(Map *map) = 0;
+  virtual void visit_map(GameContext &ctx) = 0;
 };

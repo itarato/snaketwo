@@ -5,6 +5,7 @@
 #include <unordered_map>
 #include <vector>
 
+#include "game_context.h"
 #include "game_setup.h"
 #include "mod.h"
 #include "raylib.h"
@@ -31,9 +32,9 @@ struct Map {
     reload_background(game_setup);
   }
 
-  void update(std::vector<std::shared_ptr<Mod>> &interactions) {
+  void update(GameContext &ctx, std::vector<std::shared_ptr<Mod>> &interactions) {
     for (auto &interaction : interactions) {
-      interaction->visit_map(this);
+      interaction->visit_map(ctx);
     }
   }
 
@@ -64,7 +65,7 @@ struct Map {
     return unit_height;
   }
 
-  void add_random_food(int value) {
+  void add_random_food(GameContext &ctx, int value) {
     for (int _ = 0; _ < RAND_FINDER_MAX_TRY; _++) {
       VectorInt2 coord{rand() % unit_width, rand() % unit_height};
 
@@ -78,7 +79,7 @@ struct Map {
     }
   }
 
-  void add_random_obstacle() {
+  void add_random_obstacle(GameContext &ctx) {
     for (int _ = 0; _ < RAND_FINDER_MAX_TRY; _++) {
       VectorInt2 coord{rand() % unit_width, rand() % unit_height};
 

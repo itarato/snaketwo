@@ -3,6 +3,7 @@
 #include <deque>
 
 #include "event_bus.h"
+#include "game_context.h"
 #include "game_setup.h"
 #include "map.h"
 #include "util.h"
@@ -35,9 +36,9 @@ struct Snake {
     direction = DIR_NORTH;
   }
 
-  void update(Map &map) {
-    update_moving(map);
-    update_eating(map);
+  void update(GameContext &ctx) {
+    update_moving(ctx);
+    update_eating(ctx);
   }
 
   void draw(GameSetup const &game_setup) const {
@@ -58,7 +59,7 @@ struct Snake {
   Repeater move_repeater{0.2};
   Timeout booster_delay{0.3};
 
-  void update_moving(Map &map) {
+  void update_moving(GameContext &ctx) {
     static float speed_boost{6.0};
 
     for (int i = 0; i < 4; i++) {
@@ -81,7 +82,7 @@ struct Snake {
       int new_x = body.front().x + DIR_OFFSETS[direction][0];
       int new_y = body.front().y + DIR_OFFSETS[direction][1];
 
-      if (!map.is_coord_steppable(new_x, new_y)) {
+      if (!ctx.map.is_coord_steppable(new_x, new_y)) {
         bus.send(Event{.kind = EventKind::SnakeDied});
         return;
       }
@@ -100,9 +101,9 @@ struct Snake {
     }
   }
 
-  void update_eating(Map &map) {
-    if (map.has_food(body.front())) {
-      int food_value = map.consume_food(body.front());
+  void update_eating(GameContext &ctx) {
+    if (ctx.map.has_food(body.front())) {
+      int food_value = ctx.map.consume_food(body.front());
       grow_length += food_value;
 
       bus.send(Event{.kind = EventKind::SnakeConsumeFood, .data_int = food_value});

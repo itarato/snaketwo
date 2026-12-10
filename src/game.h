@@ -1,5 +1,6 @@
 #pragma once
 
+#include "game_context.h"
 #include "game_setup.h"
 #include "map.h"
 #include "mod.h"
@@ -40,8 +41,10 @@ struct Game {
 
     if (paused) return;
 
-    map.update(interactions);
-    snake.update(map);
+    GameContext ctx{map, snake};
+
+    map.update(ctx, interactions);
+    snake.update(ctx);
 
     auto &events = bus.get_events();
     while (!events.empty()) {

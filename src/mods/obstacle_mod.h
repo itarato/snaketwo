@@ -5,9 +5,9 @@
 #include "../util.h"
 
 struct ObstacleMod : Mod {
-  void visit_map(Map *map) {
+  void visit_map(GameContext &ctx) {
     if (repeater.update_and_check()) {
-      map->add_random_obstacle();
+      ctx.map.add_random_obstacle(ctx);
     }
   }
 
