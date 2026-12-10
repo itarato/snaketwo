@@ -2,11 +2,11 @@
 
 #include <cstdlib>
 
-#include "../interaction.h"
 #include "../map.h"
+#include "../mod.h"
 
-struct Feeder : Interaction {
-  Feeder() = default;
+struct FoodMod : Mod {
+  FoodMod() = default;
 
   void visit_map(Map *map) {
     if (map->food_count() == 0) {

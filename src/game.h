@@ -1,9 +1,10 @@
 #pragma once
 
 #include "game_setup.h"
-#include "interaction.h"
-#include "interactions/feeder.h"
 #include "map.h"
+#include "mod.h"
+#include "mods/food_mod.h"
+#include "mods/obstacle_mod.h"
 #include "snake.h"
 
 constexpr int TOOLBAR_HEIGHT{36};
@@ -21,7 +22,8 @@ struct Game {
     setup.reset();
 
     interactions.clear();
-    interactions.push_back(std::make_shared<Feeder>());
+    interactions.push_back(std::make_shared<FoodMod>());
+    interactions.push_back(std::make_shared<ObstacleMod>());
 
     SetWindowSize(map_width(), map_height() + TOOLBAR_HEIGHT);
 
@@ -69,7 +71,7 @@ struct Game {
   GameSetup setup{};
   int score;
   bool paused;
-  std::vector<std::shared_ptr<Interaction>> interactions{};
+  std::vector<std::shared_ptr<Mod>> interactions{};
 
   void draw_toolbar() const {
     DrawRectangleRec({0, static_cast<float>(GetScreenHeight()) - TOOLBAR_HEIGHT, static_cast<float>(GetScreenWidth()), TOOLBAR_HEIGHT}, BLACK);

@@ -6,7 +6,7 @@
 #include <vector>
 
 #include "game_setup.h"
-#include "interaction.h"
+#include "mod.h"
 #include "raylib.h"
 #include "util.h"
 
@@ -30,7 +30,7 @@ struct Map {
     reload_background(game_setup);
   }
 
-  void update(std::vector<std::shared_ptr<Interaction>> &interactions) {
+  void update(std::vector<std::shared_ptr<Mod>> &interactions) {
     for (auto &interaction : interactions) {
       interaction->visit_map(this);
     }
@@ -65,8 +65,23 @@ struct Map {
 
       // Check availability;
       if (food.contains(coord)) continue;
+      if (obstacles.contains(coord)) continue;
 
       food.emplace(coord, value);
+
+      break;
+    }
+  }
+
+  void add_random_obstacle() {
+    while (true) {
+      VectorInt2 coord{rand() % unit_width, rand() % unit_height};
+
+      // Check availability;
+      if (food.contains(coord)) continue;
+      if (obstacles.contains(coord)) continue;
+
+      obstacles.emplace(coord, 0 /* placeholder for obstacle objects */);
 
       break;
     }
@@ -116,5 +131,6 @@ struct Map {
   int unit_width{32};
   int unit_height{32};
   std::unordered_map<VectorInt2, int> food{};
+  std::unordered_map<VectorInt2, int> obstacles{};
   RenderTexture2D background_texture{};
 };
