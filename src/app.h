@@ -14,7 +14,7 @@ struct App {
   App() = default;
 
   void init() {
-    SetConfigFlags(0);
+    SetConfigFlags(FLAG_WINDOW_UNDECORATED | FLAG_BORDERLESS_WINDOWED_MODE);
     InitWindow(config.window_width, config.window_height, "Snake Two");
 
     SetTargetFPS(GetMonitorRefreshRate(GetCurrentMonitor()));

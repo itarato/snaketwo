@@ -2,7 +2,7 @@
 
 #include "game_setup.h"
 #include "interaction.h"
-#include "interaction_implementations.h"
+#include "interactions/feeder.h"
 #include "map.h"
 #include "snake.h"
 
@@ -40,10 +40,6 @@ struct Game {
 
     map.update(interactions);
     snake.update(map);
-
-    if (map.food_count() == 0) {
-      map.add_random_food();
-    }
 
     auto &events = bus.get_events();
     while (!events.empty()) {
