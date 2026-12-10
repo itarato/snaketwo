@@ -1,9 +1,12 @@
 #pragma once
 
 #include <cstdlib>
+#include <memory>
 #include <unordered_map>
+#include <vector>
 
 #include "game_setup.h"
+#include "interaction.h"
 #include "raylib.h"
 #include "util.h"
 
@@ -27,7 +30,10 @@ struct Map {
     reload_background(game_setup);
   }
 
-  void update() {
+  void update(std::vector<std::shared_ptr<Interaction>> &interactions) {
+    for (auto &interaction : interactions) {
+      interaction->visit_map(this);
+    }
   }
 
   void draw(GameSetup const &game_setup) const {

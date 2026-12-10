@@ -21,9 +21,13 @@ run:
 	$(MAKE) exe
 	./$(BIN)
 
+compile:
+	$(MAKE) clean
+	$(MAKE) exe
+
 clean:
 	rm -f ./src/*.o
 	rm -f ./src/*.out
 	rm -f ./$(BIN)
 
-.PHONY: exe debug release clean
+.PHONY: exe debug release clean compile

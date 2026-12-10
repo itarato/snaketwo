@@ -1,6 +1,8 @@
 #pragma once
 
 #include "game_setup.h"
+#include "interaction.h"
+#include "interaction_implementations.h"
 #include "map.h"
 #include "snake.h"
 
@@ -18,6 +20,9 @@ struct Game {
     snake.reset(map);
     setup.reset();
 
+    interactions.clear();
+    interactions.push_back(std::make_shared<Feeder>());
+
     SetWindowSize(map_width(), map_height() + TOOLBAR_HEIGHT);
 
     snake.camera.offset.x = MAP_BORDER_WIDTH;
@@ -33,7 +38,7 @@ struct Game {
 
     if (paused) return;
 
-    map.update();
+    map.update(interactions);
     snake.update(map);
 
     if (map.food_count() == 0) {
@@ -68,6 +73,7 @@ struct Game {
   GameSetup setup{};
   int score;
   bool paused;
+  std::vector<std::shared_ptr<Interaction>> interactions{};
 
   void draw_toolbar() const {
     DrawRectangleRec({0, static_cast<float>(GetScreenHeight()) - TOOLBAR_HEIGHT, static_cast<float>(GetScreenWidth()), TOOLBAR_HEIGHT}, BLACK);
