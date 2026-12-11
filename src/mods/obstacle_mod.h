@@ -1,11 +1,11 @@
 #pragma once
 
-#include "../map.h"
+#include "../game_context.h"
 #include "../mod.h"
 #include "../util.h"
 
 struct ObstacleMod : Mod {
-  void visit_map(GameContext &ctx) {
+  void update(GameContext &ctx) {
     if (repeater.update_and_check()) {
       ctx.map.add_random_obstacle(ctx);
     }

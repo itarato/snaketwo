@@ -32,10 +32,7 @@ struct Map {
     reload_background(game_setup);
   }
 
-  void update(GameContext &ctx, std::vector<std::shared_ptr<Mod>> &interactions) {
-    for (auto &interaction : interactions) {
-      interaction->visit_map(ctx);
-    }
+  void update(GameContext &ctx) {
   }
 
   void draw(GameSetup const &game_setup) const {
@@ -124,12 +121,12 @@ struct Map {
     EndTextureMode();
   }
 
-  bool is_coord_steppable(int x, int y) const {
-    if (x < 0) return false;
-    if (x >= unit_width) return false;
-    if (y < 0) return false;
-    if (y >= unit_height) return false;
-    if (obstacles.contains({x, y})) return false;
+  bool is_coord_steppable(VectorInt2 coord) const {
+    if (coord.x < 0) return false;
+    if (coord.x >= unit_width) return false;
+    if (coord.y < 0) return false;
+    if (coord.y >= unit_height) return false;
+    if (obstacles.contains(coord)) return false;
 
     return true;
   }

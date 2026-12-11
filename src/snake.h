@@ -44,9 +44,22 @@ struct Snake {
   void draw(GameSetup const &game_setup) const {
     BeginMode2D(camera);
 
+    Color color_border;
+    Color color_fill;
+    bool is_head{true};
+
     for (auto const &unit : body) {
-      DrawRectangleRec({static_cast<float>(unit.x) * game_setup.unit_size, static_cast<float>(unit.y) * game_setup.unit_size, static_cast<float>(game_setup.unit_size), static_cast<float>(game_setup.unit_size)}, DARKBLUE);
-      DrawRectangleLinesEx({static_cast<float>(unit.x) * game_setup.unit_size, static_cast<float>(unit.y) * game_setup.unit_size, static_cast<float>(game_setup.unit_size), static_cast<float>(game_setup.unit_size)}, 2.f, SKYBLUE);
+      if (is_head) {
+        color_border = PURPLE;
+        color_fill = DARKPURPLE;
+        is_head = false;
+      } else {
+        color_border = BLUE;
+        color_fill = DARKBLUE;
+      }
+
+      DrawRectangleRounded({static_cast<float>(unit.x) * game_setup.unit_size, static_cast<float>(unit.y) * game_setup.unit_size, static_cast<float>(game_setup.unit_size), static_cast<float>(game_setup.unit_size)}, 0.5f, 4, color_fill);
+      DrawRectangleRoundedLinesEx({static_cast<float>(unit.x) * game_setup.unit_size, static_cast<float>(unit.y) * game_setup.unit_size, static_cast<float>(game_setup.unit_size), static_cast<float>(game_setup.unit_size)}, 0.5f, 4, 2.f, color_border);
     }
 
     EndMode2D();
@@ -79,15 +92,26 @@ struct Snake {
     }
 
     if (move_repeater.update_and_check() || did_turn) {
-      int new_x = body.front().x + DIR_OFFSETS[direction][0];
-      int new_y = body.front().y + DIR_OFFSETS[direction][1];
+      VectorInt2 new_coord = VectorInt2(body.front().x + DIR_OFFSETS[direction][0], body.front().y + DIR_OFFSETS[direction][1]);
 
-      if (!ctx.map.is_coord_steppable(new_x, new_y)) {
+      bool hit_something{false};
+      if (!ctx.map.is_coord_steppable(new_coord)) {
+        hit_something = true;
+      } else {
+        for (auto &unit : body) {
+          if (unit == new_coord) {
+            hit_something = true;
+            break;
+          }
+        }
+      }
+
+      if (hit_something) {
         bus.send(Event{.kind = EventKind::SnakeDied});
         return;
       }
 
-      body.emplace_front(new_x, new_y);
+      body.push_front(std::move(new_coord));
 
       if (grow_length == 0) {
         body.pop_back();

@@ -1,10 +1,10 @@
 #pragma once
 
-struct Map;
+struct GameContext;
 
 struct Mod {
   Mod() = default;
   ~Mod() = default;
 
-  virtual void visit_map(GameContext &ctx) = 0;
+  virtual void update(GameContext &ctx) = 0;
 };

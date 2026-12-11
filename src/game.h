@@ -43,7 +43,11 @@ struct Game {
 
     GameContext ctx{map, snake};
 
-    map.update(ctx, interactions);
+    for (auto &interaction : interactions) {
+      interaction->update(ctx);
+    }
+
+    map.update(ctx);
     snake.update(ctx);
 
     auto &events = bus.get_events();

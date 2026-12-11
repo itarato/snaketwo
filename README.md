@@ -14,3 +14,8 @@ Feature request:
 - Shrinking food
 - Tail moving (to avoid lasers)
 - Lasers
+- Across walls mode
+
+Todo
+
+- Swallow animation
