@@ -65,6 +65,15 @@ struct Snake {
     EndMode2D();
   }
 
+  bool is_coord_on_body(VectorInt2 &coord) const {
+    for (auto &unit : body) {
+      if (unit == coord) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   private:
   int direction;
   std::deque<VectorInt2> body{};
@@ -98,11 +107,8 @@ struct Snake {
       if (!ctx.map.is_coord_steppable(new_coord)) {
         hit_something = true;
       } else {
-        for (auto &unit : body) {
-          if (unit == new_coord) {
-            hit_something = true;
-            break;
-          }
+        if (is_coord_on_body(new_coord)) {
+          hit_something = true;
         }
       }
 

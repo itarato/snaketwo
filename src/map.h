@@ -2,13 +2,16 @@
 
 #include <cstdlib>
 #include <memory>
+#include <optional>
 #include <unordered_map>
+#include <utility>
 #include <vector>
 
 #include "game_context.h"
 #include "game_setup.h"
 #include "mod.h"
 #include "raylib.h"
+#include "snake.h"
 #include "util.h"
 
 constexpr float MAP_BORDER_WIDTH{4.f};
@@ -63,31 +66,35 @@ struct Map {
   }
 
   void add_random_food(GameContext &ctx, int value) {
-    for (int _ = 0; _ < RAND_FINDER_MAX_TRY; _++) {
-      VectorInt2 coord{rand() % unit_width, rand() % unit_height};
+    auto maybe_coord = get_free_coord(ctx);
+    if (maybe_coord.has_value()) return;
 
-      // Check availability;
-      if (food.contains(coord)) continue;
-      if (obstacles.contains(coord)) continue;
-
-      food.emplace(coord, value);
-
-      break;
-    }
+    food.emplace(maybe_coord.value(), value);
   }
 
   void add_random_obstacle(GameContext &ctx) {
+    auto maybe_coord = get_free_coord(ctx);
+    if (maybe_coord.has_value()) return;
+
+    obstacles.emplace(maybe_coord.value(), 0 /* placeholder for obstacle objects */);
+  }
+
+
+  std::optional<VectorInt2> get_free_coord(GameContext &ctx) const {
     for (int _ = 0; _ < RAND_FINDER_MAX_TRY; _++) {
       VectorInt2 coord{rand() % unit_width, rand() % unit_height};
 
       // Check availability;
       if (food.contains(coord)) continue;
       if (obstacles.contains(coord)) continue;
+      if (ctx.snake.is_coord_on_body(coord)) continue;
 
-      obstacles.emplace(coord, 0 /* placeholder for obstacle objects */);
+      return coord;
 
       break;
     }
+
+    return std::nullopt;
   }
 
   int food_count() const {
@@ -137,4 +144,5 @@ struct Map {
   std::unordered_map<VectorInt2, int> food{};
   std::unordered_map<VectorInt2, int> obstacles{};
   RenderTexture2D background_texture{};
+  std::vector<std::pair<VectorInt2, VectorInt2>> portals{};
 };

@@ -1,3 +1,5 @@
 snaketwo
 dist
 *.obj
+src/*.o
+.idea
