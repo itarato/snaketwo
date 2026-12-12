@@ -36,6 +36,9 @@ struct Map {
   void reload_background(GameSetup const &game_setup);
   bool is_coord_steppable(VectorInt2 coord) const;
   std::optional<VectorInt2> check_portal_end(VectorInt2 coord) const;
+  void add_projectile(Projectile &&projectile);
+  bool out_of_map(VectorInt2 coord) const;
+  bool check_obstacle_hit_and_destroy(VectorInt2 coord);
 
   private:
   int unit_width{32};

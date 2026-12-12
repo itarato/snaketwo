@@ -19,12 +19,13 @@ void Snake::reset(Map &map) {
   // body.emplace_back(0, i);
 
   grow_length = 2;
-  direction = DIR_NORTH;
+  dir = DIR_NORTH;
 }
 
 void Snake::update(GameContext &ctx) {
   update_moving(ctx);
   update_eating(ctx);
+  update_shooting(ctx);
 }
 
 void Snake::draw(const GameContext &ctx) const {
@@ -44,8 +45,8 @@ void Snake::draw(const GameContext &ctx) const {
       color_fill = DARKBLUE;
     }
 
-    DrawRectangleRounded({static_cast<float>(unit.x) * ctx.game_setup.unit_size, static_cast<float>(unit.y) * ctx.game_setup.unit_size, static_cast<float>(ctx.game_setup.unit_size), static_cast<float>(ctx.game_setup.unit_size)}, 0.5f, 4, color_fill);
-    DrawRectangleRoundedLinesEx({static_cast<float>(unit.x) * ctx.game_setup.unit_size, static_cast<float>(unit.y) * ctx.game_setup.unit_size, static_cast<float>(ctx.game_setup.unit_size), static_cast<float>(ctx.game_setup.unit_size)}, 0.5f, 4, 2.f, color_border);
+    DrawRectangleRounded({static_cast<float>(unit.x) * ctx.setup.unit_size, static_cast<float>(unit.y) * ctx.setup.unit_size, static_cast<float>(ctx.setup.unit_size), static_cast<float>(ctx.setup.unit_size)}, 0.5f, 4, color_fill);
+    DrawRectangleRoundedLinesEx({static_cast<float>(unit.x) * ctx.setup.unit_size, static_cast<float>(unit.y) * ctx.setup.unit_size, static_cast<float>(ctx.setup.unit_size), static_cast<float>(ctx.setup.unit_size)}, 0.5f, 4, 2.f, color_border);
   }
 
   EndMode2D();
@@ -65,7 +66,7 @@ void Snake::update_moving(GameContext &ctx) {
   static float speed_boost{6.0};
 
   for (int i = 0; i < 4; i++) {
-    if (IsKeyDown(DIR_KEYS[i]) && direction == DIRS[i] && booster_delay.is_timed_out()) {
+    if (IsKeyDown(DIR_KEYS[i]) && dir == DIRS[i] && booster_delay.is_timed_out()) {
       move_repeater.advance(GetFrameTime() * speed_boost);
     }
   }
@@ -73,15 +74,15 @@ void Snake::update_moving(GameContext &ctx) {
   bool did_turn{false};
 
   for (int i = 0; i < 4; i++) {
-    if (IsKeyPressed(DIR_KEYS[i]) && direction % 2 != DIRS[i] % 2) {
-      direction = DIRS[i];
+    if (IsKeyPressed(DIR_KEYS[i]) && dir % 2 != DIRS[i] % 2) {
+      dir = DIRS[i];
       did_turn = true;
       booster_delay.reset();
     }
   }
 
   if (move_repeater.update_and_check() || did_turn) {
-    VectorInt2 new_coord = VectorInt2(body.front().x + DIR_OFFSETS[direction][0], body.front().y + DIR_OFFSETS[direction][1]);
+    VectorInt2 new_coord = VectorInt2(body.front().x + DIR_OFFSETS[dir][0], body.front().y + DIR_OFFSETS[dir][1]);
 
     if (just_entered_portal) {
       // Prevent looping on portals.
@@ -130,5 +131,11 @@ void Snake::update_eating(GameContext &ctx) {
     grow_length += food_value;
 
     bus.send(Event{.kind = EventKind::SnakeConsumeFood, .data_int = food_value});
+  }
+}
+
+void Snake::update_shooting(GameContext &ctx) {
+  if (IsKeyPressed(KEY_SPACE)) {
+    ctx.map.add_projectile(Projectile(body.front(), dir));
   }
 }

@@ -20,28 +20,33 @@ void Map::reset(GameSetup const &game_setup) {
   reload_background(game_setup);
 }
 
-void Map::update(GameContext &) {
+void Map::update(GameContext &ctx) {
+  for (auto &projectile : projectiles) {
+    projectile.update(ctx);
+  }
 }
 
 void Map::draw(const GameContext &ctx) const {
+  int unit_size = ctx.setup.unit_size;
+
   BeginMode2D(camera);
 
   DrawTexture(background_texture.texture, 0, 0, Fade(WHITE, 0.1f));
 
-  DrawRectangleLinesEx(Rectangle{-MAP_BORDER_WIDTH, -MAP_BORDER_WIDTH, static_cast<float>(unit_width) * game_setup.unit_size + (MAP_BORDER_WIDTH * 2.f), static_cast<float>(unit_height) * game_setup.unit_size + (MAP_BORDER_WIDTH * 2.f)}, MAP_BORDER_WIDTH, BLACK);
+  DrawRectangleLinesEx(Rectangle{-MAP_BORDER_WIDTH, -MAP_BORDER_WIDTH, static_cast<float>(unit_width) * unit_size + (MAP_BORDER_WIDTH * 2.f), static_cast<float>(unit_height) * unit_size + (MAP_BORDER_WIDTH * 2.f)}, MAP_BORDER_WIDTH, BLACK);
 
   for (const auto &[coord, value] : food) {
-    DrawRectangleRec({static_cast<float>(coord.x) * game_setup.unit_size, static_cast<float>(coord.y) * game_setup.unit_size, static_cast<float>(game_setup.unit_size), static_cast<float>(game_setup.unit_size)}, ORANGE);
-    DrawText(TextFormat("%d", value), coord.x * game_setup.unit_size + 2, coord.y * game_setup.unit_size + 2, 10, WHITE);
+    DrawRectangleRec({static_cast<float>(coord.x) * unit_size, static_cast<float>(coord.y) * unit_size, static_cast<float>(unit_size), static_cast<float>(unit_size)}, ORANGE);
+    DrawText(TextFormat("%d", value), coord.x * unit_size + 2, coord.y * unit_size + 2, 10, WHITE);
   }
 
   for (const auto &[coord, _] : obstacles) {
-    DrawRectangleRec({static_cast<float>(coord.x) * game_setup.unit_size, static_cast<float>(coord.y) * game_setup.unit_size, static_cast<float>(game_setup.unit_size), static_cast<float>(game_setup.unit_size)}, BLACK);
+    DrawRectangleRec({static_cast<float>(coord.x) * unit_size, static_cast<float>(coord.y) * unit_size, static_cast<float>(unit_size), static_cast<float>(unit_size)}, BLACK);
   }
 
   for (const auto &coords : portals) {
-    DrawRectangleRec({static_cast<float>(coords.first.x) * game_setup.unit_size, static_cast<float>(coords.first.y) * game_setup.unit_size, static_cast<float>(game_setup.unit_size), static_cast<float>(game_setup.unit_size)}, YELLOW);
-    DrawRectangleRec({static_cast<float>(coords.second.x) * game_setup.unit_size, static_cast<float>(coords.second.y) * game_setup.unit_size, static_cast<float>(game_setup.unit_size), static_cast<float>(game_setup.unit_size)}, SKYBLUE);
+    DrawRectangleRec({static_cast<float>(coords.first.x) * unit_size, static_cast<float>(coords.first.y) * unit_size, static_cast<float>(unit_size), static_cast<float>(unit_size)}, YELLOW);
+    DrawRectangleRec({static_cast<float>(coords.second.x) * unit_size, static_cast<float>(coords.second.y) * unit_size, static_cast<float>(unit_size), static_cast<float>(unit_size)}, SKYBLUE);
   }
 
   for (const auto &projectile : projectiles) {
@@ -151,4 +156,15 @@ std::optional<VectorInt2> Map::check_portal_end(VectorInt2 coord) const {
   }
 
   return std::nullopt;
+}
+
+void Map::add_projectile(Projectile &&projectile) {
+  projectiles.push_back(std::move(projectile));
+}
+
+bool Map::out_of_map(VectorInt2 coord) const {
+  return coord.x < 0 || coord.y < 0 || coord.x >= unit_width || coord.y >= unit_height;
+}
+
+bool Map::check_obstacle_hit_and_destroy(VectorInt2 coord) {
 }

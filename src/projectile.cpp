@@ -1,5 +1,7 @@
 #include "projectile.h"
 
+#include "game_context.h"
+#include "map.h"
 #include "util.h"
 
 void Projectile::update(GameContext &ctx) {
@@ -10,9 +12,13 @@ void Projectile::update(GameContext &ctx) {
             coord.y + DIR_OFFSETS[dir][1],
     };
 
+    if (ctx.map.out_of_map(new_coord)) mark_removable();
+
     coord = new_coord;
   }
 }
 
 void Projectile::draw(const GameContext &ctx) const {
+  int unit_size = ctx.setup.unit_size;
+  DrawRectangleRec({static_cast<float>(coord.x) * unit_size, static_cast<float>(coord.y) * unit_size, static_cast<float>(unit_size), static_cast<float>(unit_size)}, YELLOW);
 }

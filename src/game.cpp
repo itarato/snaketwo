@@ -60,7 +60,7 @@ void Game::update() {
 }
 
 void Game::draw() const {
-  GameContext ctx{map, snake, setup};
+  const GameContext ctx{const_cast<Map &>(map), const_cast<Snake &>(snake), const_cast<GameSetup &>(setup)};
 
   map.draw(ctx);
   snake.draw(ctx);

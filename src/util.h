@@ -53,6 +53,21 @@ struct VectorInt2 {
   bool operator==(const VectorInt2 &other) const;
 };
 
+struct Removable {
+  Removable() = default;
+
+  void mark_removable() {
+    is_removable = true;
+  }
+
+  constexpr bool removable() const {
+    return is_removable;
+  }
+
+  private:
+  bool is_removable{false};
+};
+
 namespace std {
   template<>
   struct hash<VectorInt2> {

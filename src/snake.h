@@ -18,7 +18,7 @@ struct Snake {
   bool is_coord_on_body(VectorInt2 &coord) const;
 
   private:
-  int direction;
+  int dir;
   std::deque<VectorInt2> body{};
   int grow_length;
   Repeater move_repeater{0.2};
@@ -27,4 +27,5 @@ struct Snake {
 
   void update_moving(GameContext &ctx);
   void update_eating(GameContext &ctx);
+  void update_shooting(GameContext &ctx);
 };
