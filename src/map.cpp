@@ -14,6 +14,7 @@ void Map::reset(GameSetup const &game_setup) {
 
   food.clear();
   obstacles.clear();
+  portals.clear();
 
   reload_background(game_setup);
 }
@@ -35,6 +36,11 @@ void Map::draw(GameSetup const &game_setup) const {
 
   for (const auto &[coord, _] : obstacles) {
     DrawRectangleRec({static_cast<float>(coord.x) * game_setup.unit_size, static_cast<float>(coord.y) * game_setup.unit_size, static_cast<float>(game_setup.unit_size), static_cast<float>(game_setup.unit_size)}, BLACK);
+  }
+
+  for (const auto &coords : portals) {
+    DrawRectangleRec({static_cast<float>(coords.first.x) * game_setup.unit_size, static_cast<float>(coords.first.y) * game_setup.unit_size, static_cast<float>(game_setup.unit_size), static_cast<float>(game_setup.unit_size)}, YELLOW);
+    DrawRectangleRec({static_cast<float>(coords.second.x) * game_setup.unit_size, static_cast<float>(coords.second.y) * game_setup.unit_size, static_cast<float>(game_setup.unit_size), static_cast<float>(game_setup.unit_size)}, SKYBLUE);
   }
 
   EndMode2D();
@@ -60,6 +66,21 @@ void Map::add_random_obstacle(GameContext &ctx) {
   if (!maybe_coord.has_value()) return;
 
   obstacles.emplace(maybe_coord.value(), 0 /* placeholder for obstacle objects */);
+}
+
+void Map::add_random_portal(GameContext &ctx) {
+  for (int i = 0; i < RAND_FINDER_MAX_TRY; i++) {
+    auto maybe_coord1 = ctx.map.get_free_coord(ctx);
+    auto maybe_coord2 = ctx.map.get_free_coord(ctx);
+
+    if (!maybe_coord1.has_value()) return;
+    if (!maybe_coord2.has_value()) return;
+
+    if (maybe_coord1.value() == maybe_coord2.value()) continue;
+
+    portals.emplace_back(maybe_coord1.value(), maybe_coord2.value());
+    return;
+  }
 }
 
 std::optional<VectorInt2> Map::get_free_coord(GameContext &ctx) const {
@@ -116,4 +137,13 @@ bool Map::is_coord_steppable(VectorInt2 coord) const {
   if (obstacles.contains(coord)) return false;
 
   return true;
+}
+
+std::optional<VectorInt2> Map::check_portal_end(VectorInt2 coord) const {
+  for (const auto &coords : portals) {
+    if (coords.first == coord) return coords.second;
+    if (coords.second == coord) return coords.first;
+  }
+
+  return std::nullopt;
 }

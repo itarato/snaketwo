@@ -29,7 +29,7 @@ struct Game {
   GameSetup setup{};
   int score;
   bool paused;
-  std::vector<std::shared_ptr<Mod>> interactions{};
+  std::vector<std::shared_ptr<Mod>> mods{};
 
   void draw_toolbar() const;
   constexpr int map_width() const;

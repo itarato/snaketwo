@@ -83,6 +83,19 @@ void Snake::update_moving(GameContext &ctx) {
   if (move_repeater.update_and_check() || did_turn) {
     VectorInt2 new_coord = VectorInt2(body.front().x + DIR_OFFSETS[direction][0], body.front().y + DIR_OFFSETS[direction][1]);
 
+    if (just_entered_portal) {
+      // Prevent looping on portals.
+      just_entered_portal = false;
+    } else {
+      // Check portal.
+      auto maybe_portal_coord = ctx.map.check_portal_end(body.front());
+
+      if (maybe_portal_coord.has_value()) {
+        new_coord = maybe_portal_coord.value();
+        just_entered_portal = true;
+      }
+    }
+
     bool hit_something{false};
     if (!ctx.map.is_coord_steppable(new_coord)) {
       hit_something = true;

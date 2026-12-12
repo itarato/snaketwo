@@ -7,6 +7,7 @@
 #include "game_context.h"
 #include "mods/food_mod.h"
 #include "mods/obstacle_mod.h"
+#include "mods/portal_mod.h"
 #include "raylib.h"
 
 void Game::reset() {
@@ -14,9 +15,10 @@ void Game::reset() {
   snake.reset(map);
   setup.reset();
 
-  interactions.clear();
-  interactions.push_back(std::make_shared<FoodMod>());
-  interactions.push_back(std::make_shared<ObstacleMod>());
+  mods.clear();
+  mods.push_back(std::make_shared<FoodMod>());
+  mods.push_back(std::make_shared<ObstacleMod>());
+  mods.push_back(std::make_shared<PortalMod>());
 
   SetWindowSize(map_width(), map_height() + TOOLBAR_HEIGHT);
 
@@ -35,7 +37,7 @@ void Game::update() {
 
   GameContext ctx{map, snake};
 
-  for (auto &interaction : interactions) {
+  for (auto &interaction : mods) {
     interaction->update(ctx);
   }
 

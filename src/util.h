@@ -34,9 +34,10 @@ struct Timeout {
 };
 
 struct VectorInt2 {
-  int x;
-  int y;
+  int x{};
+  int y{};
 
+  VectorInt2() = default;
   VectorInt2(int x, int y) : x(x), y(y) {}
 
   bool operator==(const VectorInt2 &other) const;

@@ -33,6 +33,7 @@ struct Snake {
   int grow_length;
   Repeater move_repeater{0.2};
   Timeout booster_delay{0.3};
+  bool just_entered_portal{false};
 
   void update_moving(GameContext &ctx);
   void update_eating(GameContext &ctx);
