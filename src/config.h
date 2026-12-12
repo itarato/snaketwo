@@ -5,4 +5,4 @@ struct Config {
   int window_height{1084};
 };
 
-static Config config{};
+extern Config config;

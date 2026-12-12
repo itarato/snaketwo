@@ -1,5 +1,6 @@
 #pragma once
 
+#include <cstddef>
 #include <functional>
 
 #include "raylib.h"
@@ -9,25 +10,9 @@ constexpr int RAND_FINDER_MAX_TRY{16};
 struct Repeater {
   Repeater(double interval) : interval(interval) {}
 
-  bool update_and_check() {
-    timer += GetTime() - world_elapsed;
-    world_elapsed = GetTime();
-
-    if (timer >= interval) {
-      timer = 0.0;
-      return true;
-    }
-
-    return false;
-  }
-
-  void restart() {
-    timer = 0.0;
-  }
-
-  void advance(double value) {
-    timer += value;
-  }
+  bool update_and_check();
+  void restart();
+  void advance(double value);
 
   private:
   double interval;
@@ -40,13 +25,8 @@ struct Timeout {
     reset();
   }
 
-  void reset() {
-    deadline = GetTime() + length;
-  }
-
-  bool is_timed_out() {
-    return GetTime() >= deadline;
-  }
+  void reset();
+  bool is_timed_out();
 
   private:
   double length;
@@ -59,9 +39,7 @@ struct VectorInt2 {
 
   VectorInt2(int x, int y) : x(x), y(y) {}
 
-  bool operator==(const VectorInt2 &other) const {
-    return x == other.x && y == other.y;
-  }
+  bool operator==(const VectorInt2 &other) const;
 };
 
 namespace std {

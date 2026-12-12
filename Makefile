@@ -4,7 +4,7 @@ CXXFLAGS=-std=c++23 -Wall -pedantic -Wformat -Werror
 
 BIN=snaketwo
 
-SRC=$(wildcard src/*.cpp)
+SRC=$(shell find src -name '*.cpp')
 OBJ=$(addsuffix .o,$(basename $(SRC)))
 
 debug: CXXFLAGS += -O0 -DDEBUG -g
@@ -26,8 +26,8 @@ compile:
 	$(MAKE) exe
 
 clean:
-	rm -f ./src/*.o
-	rm -f ./src/*.out
+	find src -name '*.o' -delete
+	find src -name '*.out' -delete
 	rm -f ./$(BIN)
 
 .PHONY: exe debug release clean compile

@@ -1,0 +1,78 @@
+#include "game.h"
+
+#include <memory>
+#include <utility>
+
+#include "event_bus.h"
+#include "game_context.h"
+#include "mods/food_mod.h"
+#include "mods/obstacle_mod.h"
+#include "raylib.h"
+
+void Game::reset() {
+  map.reset(setup);
+  snake.reset(map);
+  setup.reset();
+
+  interactions.clear();
+  interactions.push_back(std::make_shared<FoodMod>());
+  interactions.push_back(std::make_shared<ObstacleMod>());
+
+  SetWindowSize(map_width(), map_height() + TOOLBAR_HEIGHT);
+
+  snake.camera.offset.x = MAP_BORDER_WIDTH;
+  snake.camera.offset.y = MAP_BORDER_WIDTH;
+
+  score = 0;
+  paused = false;
+}
+
+void Game::update() {
+  if (IsKeyPressed(KEY_R)) reset();
+  if (IsKeyPressed(KEY_P)) paused = !paused;
+
+  if (paused) return;
+
+  GameContext ctx{map, snake};
+
+  for (auto &interaction : interactions) {
+    interaction->update(ctx);
+  }
+
+  map.update(ctx);
+  snake.update(ctx);
+
+  auto &events = bus.get_events();
+  while (!events.empty()) {
+    auto event = std::move(events.front());
+    events.pop_front();
+
+    if (event.kind == EventKind::SnakeConsumeFood) {
+      score += event.data_int;
+    } else if (event.kind == EventKind::SnakeDied) {
+      reset();
+    } else {
+      TraceLog(LOG_ERROR, "Unrecognized event");
+    }
+  }
+}
+
+void Game::draw() const {
+  map.draw(setup);
+  snake.draw(setup);
+
+  draw_toolbar();
+}
+
+void Game::draw_toolbar() const {
+  DrawRectangleRec({0, static_cast<float>(GetScreenHeight()) - TOOLBAR_HEIGHT, static_cast<float>(GetScreenWidth()), TOOLBAR_HEIGHT}, BLACK);
+  DrawText(TextFormat("SCORE: %d", score), MAP_BORDER_WIDTH + TOOLBAR_PADDING, map_height() + TOOLBAR_PADDING, 20, RAYWHITE);
+}
+
+constexpr int Game::map_width() const {
+  return map.get_unit_width() * setup.unit_size + MAP_BORDER_WIDTH * 2;
+}
+
+constexpr int Game::map_height() const {
+  return map.get_unit_height() * setup.unit_size + MAP_BORDER_WIDTH * 2;
+}

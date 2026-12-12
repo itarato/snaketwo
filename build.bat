@@ -61,6 +61,19 @@ echo "Building main (%CONFIG%, x64)"
 
 cl %COMMON% %FLAGS% ^
     src\main.cpp ^
+    src\app.cpp ^
+    src\config.cpp ^
+    src\event_bus.cpp ^
+    src\game.cpp ^
+    src\game_context.cpp ^
+    src\game_setup.cpp ^
+    src\map.cpp ^
+    src\mod.cpp ^
+    src\snake.cpp ^
+    src\util.cpp ^
+    src\mods\food_mod.cpp ^
+    src\mods\obstacle_mod.cpp ^
+    src\mods\portal_mod.cpp ^
     /Fe:dist\main.exe ^
     /link /MACHINE:X64 ^
     /LIBPATH:%RAYLIB%\lib ^

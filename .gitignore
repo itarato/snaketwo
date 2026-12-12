@@ -2,4 +2,6 @@ snaketwo
 dist
 *.obj
 src/*.o
+src/**/*.o
+src/**/*.out
 .idea

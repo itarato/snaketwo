@@ -17,20 +17,12 @@ struct Event {
 struct EventBus {
   EventBus() = default;
 
-  void send(Event &&event) {
-    events.emplace_back(std::move(event));
-  }
-
-  std::deque<Event> &get_events() {
-    return events;
-  }
-
-  void reset() {
-    events.clear();
-  }
+  void send(Event &&event);
+  std::deque<Event> &get_events();
+  void reset();
 
   private:
   std::deque<Event> events{};
 };
 
-static EventBus bus{};
+extern EventBus bus;
