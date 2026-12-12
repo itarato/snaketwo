@@ -5,16 +5,6 @@
 #include "raylib.h"
 #include "util.h"
 
-constexpr int DIR_NORTH{0};
-constexpr int DIR_EAST{1};
-constexpr int DIR_SOUTH{2};
-constexpr int DIR_WEST{3};
-
-constexpr int DIRS[4] = {DIR_NORTH, DIR_EAST, DIR_SOUTH, DIR_WEST};
-constexpr int DIR_KEYS[4] = {KEY_UP, KEY_RIGHT, KEY_DOWN, KEY_LEFT};
-
-constexpr int DIR_OFFSETS[4][2] = {{0, -1}, {1, 0}, {0, 1}, {-1, 0}};
-
 struct GameContext;
 struct GameSetup;
 struct Map;
