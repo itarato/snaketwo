@@ -35,7 +35,7 @@ void Game::update() {
 
   if (paused) return;
 
-  GameContext ctx{map, snake};
+  GameContext ctx{map, snake, setup};
 
   for (auto &interaction : mods) {
     interaction->update(ctx);
@@ -60,8 +60,10 @@ void Game::update() {
 }
 
 void Game::draw() const {
-  map.draw(setup);
-  snake.draw(setup);
+  GameContext ctx{map, snake, setup};
+
+  map.draw(ctx);
+  snake.draw(ctx);
 
   draw_toolbar();
 }

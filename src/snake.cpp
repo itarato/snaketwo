@@ -27,7 +27,7 @@ void Snake::update(GameContext &ctx) {
   update_eating(ctx);
 }
 
-void Snake::draw(GameSetup const &game_setup) const {
+void Snake::draw(const GameContext &ctx) const {
   BeginMode2D(camera);
 
   Color color_border;
@@ -44,8 +44,8 @@ void Snake::draw(GameSetup const &game_setup) const {
       color_fill = DARKBLUE;
     }
 
-    DrawRectangleRounded({static_cast<float>(unit.x) * game_setup.unit_size, static_cast<float>(unit.y) * game_setup.unit_size, static_cast<float>(game_setup.unit_size), static_cast<float>(game_setup.unit_size)}, 0.5f, 4, color_fill);
-    DrawRectangleRoundedLinesEx({static_cast<float>(unit.x) * game_setup.unit_size, static_cast<float>(unit.y) * game_setup.unit_size, static_cast<float>(game_setup.unit_size), static_cast<float>(game_setup.unit_size)}, 0.5f, 4, 2.f, color_border);
+    DrawRectangleRounded({static_cast<float>(unit.x) * ctx.game_setup.unit_size, static_cast<float>(unit.y) * ctx.game_setup.unit_size, static_cast<float>(ctx.game_setup.unit_size), static_cast<float>(ctx.game_setup.unit_size)}, 0.5f, 4, color_fill);
+    DrawRectangleRoundedLinesEx({static_cast<float>(unit.x) * ctx.game_setup.unit_size, static_cast<float>(unit.y) * ctx.game_setup.unit_size, static_cast<float>(ctx.game_setup.unit_size), static_cast<float>(ctx.game_setup.unit_size)}, 0.5f, 4, 2.f, color_border);
   }
 
   EndMode2D();

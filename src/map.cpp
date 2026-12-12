@@ -15,6 +15,7 @@ void Map::reset(GameSetup const &game_setup) {
   food.clear();
   obstacles.clear();
   portals.clear();
+  projectiles.clear();
 
   reload_background(game_setup);
 }
@@ -22,7 +23,7 @@ void Map::reset(GameSetup const &game_setup) {
 void Map::update(GameContext &) {
 }
 
-void Map::draw(GameSetup const &game_setup) const {
+void Map::draw(const GameContext &ctx) const {
   BeginMode2D(camera);
 
   DrawTexture(background_texture.texture, 0, 0, Fade(WHITE, 0.1f));
@@ -41,6 +42,10 @@ void Map::draw(GameSetup const &game_setup) const {
   for (const auto &coords : portals) {
     DrawRectangleRec({static_cast<float>(coords.first.x) * game_setup.unit_size, static_cast<float>(coords.first.y) * game_setup.unit_size, static_cast<float>(game_setup.unit_size), static_cast<float>(game_setup.unit_size)}, YELLOW);
     DrawRectangleRec({static_cast<float>(coords.second.x) * game_setup.unit_size, static_cast<float>(coords.second.y) * game_setup.unit_size, static_cast<float>(game_setup.unit_size), static_cast<float>(game_setup.unit_size)}, SKYBLUE);
+  }
+
+  for (const auto &projectile : projectiles) {
+    projectile.draw(ctx);
   }
 
   EndMode2D();

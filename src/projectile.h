@@ -7,7 +7,7 @@ struct Projectile {
   Projectile(VectorInt2 coord, int dir) : coord(coord), dir(dir) {}
 
   void update(GameContext &ctx);
-  void draw(GameContext &ctx) const;
+  void draw(const GameContext &ctx) const;
 
   private:
   VectorInt2 coord;

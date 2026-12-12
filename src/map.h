@@ -5,6 +5,7 @@
 #include <utility>
 #include <vector>
 
+#include "projectile.h"
 #include "raylib.h"
 #include "util.h"
 
@@ -22,7 +23,7 @@ struct Map {
 
   void reset(GameSetup const &game_setup);
   void update(GameContext &ctx);
-  void draw(GameSetup const &game_setup) const;
+  void draw(const GameContext &ctx) const;
   int get_unit_width() const;
   int get_unit_height() const;
   void add_random_food(GameContext &ctx, int value);
@@ -43,4 +44,5 @@ struct Map {
   std::unordered_map<VectorInt2, int> obstacles{};
   RenderTexture2D background_texture{};
   std::vector<std::pair<VectorInt2, VectorInt2>> portals{};
+  std::vector<Projectile> projectiles{};
 };

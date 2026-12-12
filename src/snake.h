@@ -14,7 +14,7 @@ struct Snake {
 
   void reset(Map &map);
   void update(GameContext &ctx);
-  void draw(GameSetup const &game_setup) const;
+  void draw(const GameContext &ctx) const;
   bool is_coord_on_body(VectorInt2 &coord) const;
 
   private:

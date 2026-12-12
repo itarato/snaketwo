@@ -14,7 +14,8 @@ constexpr int TOOLBAR_PADDING{8};
 struct GameContext;
 
 struct Game {
-  Game() = default;
+  coord.x + DIR_OFFSETS[dir][0],
+          Game() = default;
 
   Game(const Game &) = delete;
   Game &operator=(const Game &) = delete;
