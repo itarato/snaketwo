@@ -12,7 +12,15 @@ void Projectile::update(GameContext &ctx) {
             coord.y + DIR_OFFSETS[dir][1],
     };
 
-    if (ctx.map.out_of_map(new_coord)) mark_removable();
+    if (ctx.map.out_of_map(new_coord)) {
+      mark_removable();
+      return;
+    }
+
+    if (ctx.map.check_obstacle_hit_and_destroy(new_coord)) {
+      mark_removable();
+      return;
+    }
 
     coord = new_coord;
   }

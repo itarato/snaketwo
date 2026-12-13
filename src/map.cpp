@@ -21,9 +21,8 @@ void Map::reset(GameSetup const &game_setup) {
 }
 
 void Map::update(GameContext &ctx) {
-  for (auto &projectile : projectiles) {
-    projectile.update(ctx);
-  }
+  for (auto &projectile : projectiles) projectile.update(ctx);
+  remove_removable(projectiles);
 }
 
 void Map::draw(const GameContext &ctx) const {
@@ -167,4 +166,8 @@ bool Map::out_of_map(VectorInt2 coord) const {
 }
 
 bool Map::check_obstacle_hit_and_destroy(VectorInt2 coord) {
+  if (!obstacles.contains(coord)) return false;
+
+  obstacles.extract(coord);
+  return true;
 }

@@ -33,10 +33,3 @@ bool Timeout::is_timed_out() {
 bool VectorInt2::operator==(const VectorInt2 &other) const {
   return x == other.x && y == other.y;
 }
-
-template<typename T>
-void remove_removable(std::vector<T> &items) {
-  items.erase(std::remove_if(items.begin(), items.end(),
-                             [](const auto &e) { return e.is_killed(); }),
-              items.end());
-}

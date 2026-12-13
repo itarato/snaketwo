@@ -79,3 +79,9 @@ namespace std {
     }
   };
 }// namespace std
+
+template<typename T>
+  requires std::derived_from<T, Removable>
+void remove_removable(std::vector<T> &items) {
+  std::erase_if(items, [](const auto &e) { return e.removable(); });
+}
