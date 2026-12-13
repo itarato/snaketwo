@@ -2,6 +2,7 @@
 
 #include <utility>
 
+#include "consumable.h"
 #include "event_bus.h"
 #include "game_context.h"
 #include "game_setup.h"
@@ -127,10 +128,10 @@ void Snake::update_moving(GameContext &ctx) {
 
 void Snake::update_eating(GameContext &ctx) {
   if (ctx.map.has_food(body.front())) {
-    int food_value = ctx.map.consume_food(body.front());
-    grow_length += food_value;
+    Consumable consumable = ctx.map.consume_at(body.front());
+    grow_length += consumable.get_value();
 
-    bus.send(Event{.kind = EventKind::SnakeConsumeFood, .data_int = food_value});
+    bus.send(Event{.kind = EventKind::SnakeConsumeFood, .data_int = consumable.get_value()});
   }
 }
 

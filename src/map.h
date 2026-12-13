@@ -5,6 +5,7 @@
 #include <utility>
 #include <vector>
 
+#include "consumable.h"
 #include "projectile.h"
 #include "raylib.h"
 #include "util.h"
@@ -32,7 +33,7 @@ struct Map {
   std::optional<VectorInt2> get_free_coord(GameContext &ctx) const;
   int food_count() const;
   bool has_food(VectorInt2 coord) const;
-  int consume_food(VectorInt2 coord);
+  Consumable consume_at(VectorInt2 coord);
   void reload_background(GameSetup const &game_setup);
   bool is_coord_steppable(VectorInt2 coord) const;
   std::optional<VectorInt2> check_portal_end(VectorInt2 coord) const;
@@ -43,7 +44,7 @@ struct Map {
   private:
   int unit_width{32};
   int unit_height{32};
-  std::unordered_map<VectorInt2, int> food{};
+  std::unordered_map<VectorInt2, Consumable> consumables{};
   std::unordered_map<VectorInt2, int> obstacles{};
   RenderTexture2D background_texture{};
   std::vector<std::pair<VectorInt2, VectorInt2>> portals{};

@@ -12,7 +12,7 @@ void Map::reset(GameSetup const &game_setup) {
   camera.target = {0.0, 0.0};
   camera.offset = {MAP_BORDER_WIDTH, MAP_BORDER_WIDTH};
 
-  food.clear();
+  consumables.clear();
   obstacles.clear();
   portals.clear();
   projectiles.clear();
@@ -34,9 +34,8 @@ void Map::draw(const GameContext &ctx) const {
 
   DrawRectangleLinesEx(Rectangle{-MAP_BORDER_WIDTH, -MAP_BORDER_WIDTH, static_cast<float>(unit_width) * unit_size + (MAP_BORDER_WIDTH * 2.f), static_cast<float>(unit_height) * unit_size + (MAP_BORDER_WIDTH * 2.f)}, MAP_BORDER_WIDTH, BLACK);
 
-  for (const auto &[coord, value] : food) {
-    DrawRectangleRec({static_cast<float>(coord.x) * unit_size, static_cast<float>(coord.y) * unit_size, static_cast<float>(unit_size), static_cast<float>(unit_size)}, ORANGE);
-    DrawText(TextFormat("%d", value), coord.x * unit_size + 2, coord.y * unit_size + 2, 10, WHITE);
+  for (const auto &[coord, consumable] : consumables) {
+    consumable.draw(ctx);
   }
 
   for (const auto &[coord, _] : obstacles) {
@@ -67,7 +66,7 @@ void Map::add_random_food(GameContext &ctx, int value) {
   auto maybe_coord = get_free_coord(ctx);
   if (!maybe_coord.has_value()) return;
 
-  food.emplace(maybe_coord.value(), value);
+  consumables.emplace(maybe_coord.value(), Consumable{maybe_coord.value(), ConsumableKind::Increaser, value});
 }
 
 void Map::add_random_obstacle(GameContext &ctx) {
@@ -97,7 +96,7 @@ std::optional<VectorInt2> Map::get_free_coord(GameContext &ctx) const {
     VectorInt2 coord{rand() % unit_width, rand() % unit_height};
 
     // Check availability;
-    if (food.contains(coord)) continue;
+    if (consumables.contains(coord)) continue;
     if (obstacles.contains(coord)) continue;
     if (ctx.snake.is_coord_on_body(coord)) continue;
 
@@ -108,16 +107,16 @@ std::optional<VectorInt2> Map::get_free_coord(GameContext &ctx) const {
 }
 
 int Map::food_count() const {
-  return food.size();
+  return consumables.size();
 }
 
 bool Map::has_food(VectorInt2 coord) const {
-  return food.contains(coord);
+  return consumables.contains(coord);
 }
 
-int Map::consume_food(VectorInt2 coord) {
-  int food_value = food.at(coord);
-  food.extract(coord);
+Consumable Map::consume_at(VectorInt2 coord) {
+  Consumable food_value = consumables.at(coord);
+  consumables.extract(coord);
 
   return food_value;
 }
