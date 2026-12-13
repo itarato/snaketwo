@@ -23,6 +23,7 @@ struct Game {
   void update();
   void draw() const;
 
+
   private:
   Map map{};
   Snake snake{};
@@ -31,7 +32,7 @@ struct Game {
   bool paused;
   std::vector<std::shared_ptr<Mod>> mods{};
 
-  void draw_toolbar() const;
+  void draw_toolbar(const GameContext &ctx) const;
   constexpr int map_width() const;
   constexpr int map_height() const;
 };

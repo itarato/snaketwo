@@ -27,7 +27,7 @@ struct Map {
   void draw(const GameContext &ctx) const;
   int get_unit_width() const;
   int get_unit_height() const;
-  void add_random_food(GameContext &ctx, int value);
+  void add_consumable(Consumable &&);
   void add_random_obstacle(GameContext &ctx);
   void add_random_portal(GameContext &ctx);
   std::optional<VectorInt2> get_free_coord(GameContext &ctx) const;
@@ -40,6 +40,7 @@ struct Map {
   void add_projectile(Projectile &&projectile);
   bool out_of_map(VectorInt2 coord) const;
   bool check_obstacle_hit_and_destroy(VectorInt2 coord);
+  constexpr const std::unordered_map<VectorInt2, Consumable> &get_consumables() const { return consumables; }
 
   private:
   int unit_width{32};

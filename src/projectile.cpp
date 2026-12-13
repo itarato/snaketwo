@@ -28,5 +28,5 @@ void Projectile::update(GameContext &ctx) {
 
 void Projectile::draw(const GameContext &ctx) const {
   int unit_size = ctx.setup.unit_size;
-  DrawRectangleRec({static_cast<float>(coord.x) * unit_size, static_cast<float>(coord.y) * unit_size, static_cast<float>(unit_size), static_cast<float>(unit_size)}, YELLOW);
+  DrawRectangleRec({static_cast<float>(coord.x) * unit_size, static_cast<float>(coord.y) * unit_size, static_cast<float>(unit_size), static_cast<float>(unit_size)}, MAGENTA);
 }

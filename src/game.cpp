@@ -5,7 +5,7 @@
 
 #include "event_bus.h"
 #include "game_context.h"
-#include "mods/food_mod.h"
+#include "mods/consumable_mod.h"
 #include "mods/obstacle_mod.h"
 #include "mods/portal_mod.h"
 #include "raylib.h"
@@ -16,7 +16,7 @@ void Game::reset() {
   setup.reset();
 
   mods.clear();
-  mods.push_back(std::make_shared<FoodMod>());
+  mods.push_back(std::make_shared<ConsumableMod>());
   mods.push_back(std::make_shared<ObstacleMod>());
   mods.push_back(std::make_shared<PortalMod>());
 
@@ -65,12 +65,13 @@ void Game::draw() const {
   map.draw(ctx);
   snake.draw(ctx);
 
-  draw_toolbar();
+  draw_toolbar(ctx);
 }
 
-void Game::draw_toolbar() const {
+void Game::draw_toolbar(const GameContext &ctx) const {
   DrawRectangleRec({0, static_cast<float>(GetScreenHeight()) - TOOLBAR_HEIGHT, static_cast<float>(GetScreenWidth()), TOOLBAR_HEIGHT}, BLACK);
-  DrawText(TextFormat("SCORE: %d", score), MAP_BORDER_WIDTH + TOOLBAR_PADDING, map_height() + TOOLBAR_PADDING, 20, RAYWHITE);
+
+  DrawText(TextFormat("SCORE: %d  AMMO: %d", score, ctx.snake.get_ammo()), MAP_BORDER_WIDTH + TOOLBAR_PADDING, map_height() + TOOLBAR_PADDING, 20, RAYWHITE);
 }
 
 constexpr int Game::map_width() const {

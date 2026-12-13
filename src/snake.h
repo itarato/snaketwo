@@ -17,6 +17,8 @@ struct Snake {
   void draw(const GameContext &ctx) const;
   bool is_coord_on_body(VectorInt2 &coord) const;
 
+  constexpr int get_ammo() const { return ammo; }
+
   private:
   int dir;
   std::deque<VectorInt2> body{};
@@ -24,6 +26,7 @@ struct Snake {
   Repeater move_repeater{0.2};
   Timeout booster_delay{0.3};
   bool just_entered_portal{false};
+  int ammo{5};
 
   void update_moving(GameContext &ctx);
   void update_eating(GameContext &ctx);

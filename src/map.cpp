@@ -62,11 +62,8 @@ int Map::get_unit_height() const {
   return unit_height;
 }
 
-void Map::add_random_food(GameContext &ctx, int value) {
-  auto maybe_coord = get_free_coord(ctx);
-  if (!maybe_coord.has_value()) return;
-
-  consumables.emplace(maybe_coord.value(), Consumable{maybe_coord.value(), ConsumableKind::Increaser, value});
+void Map::add_consumable(Consumable &&consumable) {
+  consumables.emplace(consumable.get_coord(), std::move(consumable));
 }
 
 void Map::add_random_obstacle(GameContext &ctx) {

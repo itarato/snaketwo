@@ -136,7 +136,10 @@ void Snake::update_eating(GameContext &ctx) {
 }
 
 void Snake::update_shooting(GameContext &ctx) {
+  if (ammo <= 0) return;
+
   if (IsKeyPressed(KEY_SPACE)) {
     ctx.map.add_projectile(Projectile(body.front(), dir));
+    ammo--;
   }
 }
