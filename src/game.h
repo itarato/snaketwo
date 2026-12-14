@@ -7,6 +7,7 @@
 #include "map.h"
 #include "mod.h"
 #include "snake.h"
+#include "transition.h"
 
 constexpr int TOOLBAR_HEIGHT{36};
 constexpr int TOOLBAR_PADDING{8};
@@ -23,7 +24,6 @@ struct Game {
   void update();
   void draw() const;
 
-
   private:
   Map map{};
   Snake snake{};
@@ -31,6 +31,7 @@ struct Game {
   int score;
   bool paused;
   std::vector<std::shared_ptr<Mod>> mods{};
+  std::shared_ptr<Transition> transition{nullptr};
 
   void draw_toolbar(const GameContext &ctx) const;
   constexpr int map_width() const;

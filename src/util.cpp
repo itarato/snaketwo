@@ -2,6 +2,28 @@
 
 #include <algorithm>
 
+void log_va_list(const char *level, const char *fileName, int lineNo, const char *s, va_list args) {
+  printf("[%s][\x1b[93m%s\x1b[39m:\x1b[96m%d\x1b[0m] \x1b[94m", level, fileName, lineNo);
+  vprintf(s, args);
+  printf("\x1b[0m\n");
+}
+
+void log(const char *level, const char *fileName, int lineNo, const char *s, ...) {
+  va_list args;
+  va_start(args, s);
+  log_va_list(level, fileName, lineNo, s, args);
+  va_end(args);
+}
+
+void log_and_panic(const char *fileName, int lineNo, const char *s, ...) {
+  va_list args;
+  va_start(args, s);
+  log_va_list("\x1b[91mPANIC\x1b[0m", fileName, lineNo, s, args);
+  va_end(args);
+
+  exit(EXIT_FAILURE);
+}
+
 bool Repeater::update_and_check() {
   timer += GetTime() - world_elapsed;
   world_elapsed = GetTime();
@@ -32,4 +54,8 @@ bool Timeout::is_timed_out() {
 
 bool VectorInt2::operator==(const VectorInt2 &other) const {
   return x == other.x && y == other.y;
+}
+
+double Stopwatch::elapsed() const {
+  return GetTime() - start_time;
 }

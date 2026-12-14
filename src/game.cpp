@@ -41,6 +41,12 @@ void Game::update() {
     interaction->update(ctx);
   }
 
+  if (transition != nullptr) {
+    transition->update(ctx);
+
+    if (transition->removable()) transition = nullptr;
+  }
+
   map.update(ctx);
   snake.update(ctx);
 
@@ -53,6 +59,7 @@ void Game::update() {
       score += event.data_int;
     } else if (event.kind == EventKind::SnakeDied) {
       reset();
+      transition = std::make_shared<SimpleScan>();
     } else {
       TraceLog(LOG_ERROR, "Unrecognized event");
     }
@@ -64,6 +71,8 @@ void Game::draw() const {
 
   map.draw(ctx);
   snake.draw(ctx);
+
+  if (transition != nullptr) transition->draw(ctx);
 
   draw_toolbar(ctx);
 }

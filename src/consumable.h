@@ -4,6 +4,7 @@
 #include "raylib.h"
 #include "util.h"
 
+constexpr int CONSUMABLE_KIND_COUNT{3};
 enum class ConsumableKind {
   Increaser,
   Decreaser,
@@ -20,6 +21,7 @@ struct Consumable : Removable {
 
   constexpr int get_value() const { return value; }
   constexpr VectorInt2 get_coord() const { return coord; }
+  constexpr ConsumableKind get_kind() const { return kind; }
 
   private:
   VectorInt2 coord;

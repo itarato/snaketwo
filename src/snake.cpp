@@ -82,7 +82,10 @@ void Snake::update_moving(GameContext &ctx) {
     }
   }
 
-  if (move_repeater.update_and_check() || did_turn) {
+  bool move_is_scheduled = move_repeater.update_and_check();
+  bool pre_schedule_move = !move_is_scheduled && did_turn;
+
+  if (move_is_scheduled || did_turn) {
     VectorInt2 new_coord = VectorInt2(body.front().x + DIR_OFFSETS[dir][0], body.front().y + DIR_OFFSETS[dir][1]);
 
     if (just_entered_portal) {
@@ -108,17 +111,32 @@ void Snake::update_moving(GameContext &ctx) {
     }
 
     if (hit_something) {
-      bus.send(Event{.kind = EventKind::SnakeDied, .data_int = 0});
+      mark_dead();
       return;
     }
 
-    body.push_front(std::move(new_coord));
+    if (grow_length >= 0) body.push_front(std::move(new_coord));
 
-    if (grow_length == 0) {
+    if (grow_length <= 0) {
+      if (body.size() <= 1) {
+        mark_dead();
+        return;
+      }
+
       body.pop_back();
-    } else {
-      grow_length--;
     }
+
+    if (grow_length < 0) {
+      grow_length++;
+
+      if (pre_schedule_move) {
+        // Pre schedule move cannot wait for passive shrinking.
+        body.push_front(std::move(new_coord));
+        body.pop_back();
+      }
+    }
+    if (grow_length > 0) grow_length--;
+
 
     if (did_turn) {
       move_repeater.restart();
@@ -129,7 +147,21 @@ void Snake::update_moving(GameContext &ctx) {
 void Snake::update_eating(GameContext &ctx) {
   if (ctx.map.has_food(body.front())) {
     Consumable consumable = ctx.map.consume_at(body.front());
-    grow_length += consumable.get_value();
+
+    switch (consumable.get_kind()) {
+      case ConsumableKind::Increaser:
+        grow_length += consumable.get_value();
+        break;
+      case ConsumableKind::Decreaser:
+        grow_length -= consumable.get_value();
+        break;
+      case ConsumableKind::Ammo:
+        ammo += consumable.get_value();
+        break;
+      default:
+        // PANIC("Unexpected consumable kind");
+        break;
+    };
 
     bus.send(Event{.kind = EventKind::SnakeConsumeFood, .data_int = consumable.get_value()});
   }
@@ -142,4 +174,8 @@ void Snake::update_shooting(GameContext &ctx) {
     ctx.map.add_projectile(Projectile(body.front(), dir));
     ammo--;
   }
+}
+
+void Snake::mark_dead() {
+  bus.send(Event{.kind = EventKind::SnakeDied, .data_int = 0});
 }

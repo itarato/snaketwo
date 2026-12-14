@@ -31,4 +31,5 @@ struct Snake {
   void update_moving(GameContext &ctx);
   void update_eating(GameContext &ctx);
   void update_shooting(GameContext &ctx);
+  void mark_dead();
 };

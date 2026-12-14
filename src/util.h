@@ -1,9 +1,16 @@
 #pragma once
 
 #include <cstddef>
+#include <cstdio>
+#include <cstdlib>
 #include <functional>
 
 #include "raylib.h"
+
+#define INFO(...) log("\x1b[90mINFO\x1b[0m", __FILE__, __LINE__, __VA_ARGS__)
+#define WARN(...) log("\x1b[93mWARN\x1b[0m", __FILE__, __LINE__, __VA_ARGS__)
+#define DEBUG(...) log("\x1b[94mDEBG\x1b[0m", __FILE__, __LINE__, __VA_ARGS__)
+#define PANIC(...) log_and_panic(__FILE__, __LINE__, __VA_ARGS__)
 
 constexpr int RAND_FINDER_MAX_TRY{16};
 
@@ -66,6 +73,17 @@ struct Removable {
 
   private:
   bool is_removable{false};
+};
+
+struct Stopwatch {
+  Stopwatch() {
+    start_time = GetTime();
+  }
+
+  double elapsed() const;
+
+  private:
+  double start_time;
 };
 
 namespace std {

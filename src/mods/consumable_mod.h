@@ -1,7 +1,7 @@
 #pragma once
 
 #include "../mod.h"
-#include
+#include "../util.h"
 
 struct ConsumableMod : Mod {
   ConsumableMod() = default;
@@ -10,4 +10,5 @@ struct ConsumableMod : Mod {
 
   private:
   bool is_first_run{true};
+  Repeater ammo_repeater{3.0};
 };
