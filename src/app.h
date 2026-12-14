@@ -6,6 +6,7 @@
 enum class AppState {
   Init,
   Game,
+  NextGameTransition,
 };
 
 struct App {

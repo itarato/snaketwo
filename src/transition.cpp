@@ -8,34 +8,32 @@
 
 void SimpleScan::update(GameContext &ctx) {
   double t = stopwatch.elapsed();
-  int square_count{ctx.map.get_unit_height() * ctx.map.get_unit_width()};
+  int line_count{ctx.map.get_unit_height()};
   int lhs = std::max(static_cast<int>(std::floor((t - SIMPLE_SCAN_LIFETIME) / SIMPLE_SCAN_RATE)), 0);
 
-  if (lhs >= square_count) {
+  if (lhs >= line_count) {
     mark_removable();
     return;
   }
 }
 
 void SimpleScan::draw(const GameContext &ctx) const {
-  int square_count{ctx.map.get_unit_height() * ctx.map.get_unit_width()};
+  int line_count{ctx.map.get_unit_height()};
   int unit_size = ctx.setup.unit_size;
+  int unit_width = ctx.map.get_unit_width();
 
   double t = stopwatch.elapsed();
 
   int lhs = std::max(static_cast<int>(std::floor((t - SIMPLE_SCAN_LIFETIME) / SIMPLE_SCAN_RATE)), 0);
-  int rhs = std::min(static_cast<int>(std::floor(t / SIMPLE_SCAN_RATE)), square_count);
+  int rhs = std::min(static_cast<int>(std::floor(t / SIMPLE_SCAN_RATE)), line_count);
 
   float midpoint = static_cast<float>((lhs + rhs) / 2);
   float r = static_cast<float>(rhs) - midpoint;
 
-  for (int i = lhs; i < rhs; i++) {
-    int x = i % ctx.map.get_unit_width();
-    int y = i / ctx.map.get_unit_height();
-
-    float dist{std::fabs(midpoint - i)};
+  for (int y = lhs; y < rhs; y++) {
+    float dist{std::fabs(midpoint - y)};
     float fade{1.f - (dist / r)};
 
-    DrawRectangleRec({static_cast<float>(x) * unit_size + MAP_BORDER_WIDTH, static_cast<float>(y) * unit_size + MAP_BORDER_WIDTH, static_cast<float>(unit_size), static_cast<float>(unit_size)}, Fade(GOLD, fade));
+    DrawRectangleRec({MAP_BORDER_WIDTH, static_cast<float>(y) * unit_size + MAP_BORDER_WIDTH, static_cast<float>(unit_width * unit_size), static_cast<float>(unit_size)}, Fade(GOLD, fade));
   }
 }

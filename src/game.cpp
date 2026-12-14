@@ -27,6 +27,7 @@ void Game::reset() {
 
   score = 0;
   paused = false;
+  state = GameState::Active;
 }
 
 void Game::update() {
@@ -44,24 +45,25 @@ void Game::update() {
   if (transition != nullptr) {
     transition->update(ctx);
 
-    if (transition->removable()) transition = nullptr;
+    if (transition->removable()) {
+      transition = nullptr;
+      bus.send(Event{.kind = EventKind::GameTransitionOver});
+    }
   }
+
+  if (state == GameState::PostActiveWait) return;
 
   map.update(ctx);
   snake.update(ctx);
 
-  auto &events = bus.get_events();
-  while (!events.empty()) {
-    auto event = std::move(events.front());
-    events.pop_front();
-
+  for (const auto &event : bus.get_events()) {
     if (event.kind == EventKind::SnakeConsumeFood) {
       score += event.data_int;
-    } else if (event.kind == EventKind::SnakeDied) {
-      reset();
+    }
+
+    if (event.kind == EventKind::SnakeDied) {
+      state = GameState::PostActiveWait;
       transition = std::make_shared<SimpleScan>();
-    } else {
-      TraceLog(LOG_ERROR, "Unrecognized event");
     }
   }
 }

@@ -24,6 +24,10 @@ constexpr int DIR_KEYS[4] = {KEY_UP, KEY_RIGHT, KEY_DOWN, KEY_LEFT};
 
 constexpr int DIR_OFFSETS[4][2] = {{0, -1}, {1, 0}, {0, 1}, {-1, 0}};
 
+void log_va_list(const char *level, const char *fileName, int lineNo, const char *s, va_list args);
+void log(const char *level, const char *fileName, int lineNo, const char *s, ...);
+void log_and_panic(const char *fileName, int lineNo, const char *s, ...);
+
 struct Repeater {
   Repeater(double interval) : interval(interval) {}
 

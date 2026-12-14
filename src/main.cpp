@@ -6,6 +6,7 @@
 
 
 int main(void) {
+  SetTraceLogLevel(LOG_ALL);
   std::srand(std::time(nullptr));
 
   App app{};

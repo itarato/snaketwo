@@ -2,6 +2,7 @@
 
 #include <utility>
 
+#include "asset_manager.h"
 #include "consumable.h"
 #include "event_bus.h"
 #include "game_context.h"
@@ -115,7 +116,11 @@ void Snake::update_moving(GameContext &ctx) {
       return;
     }
 
-    if (grow_length >= 0) body.push_front(std::move(new_coord));
+    bool did_move_fwd{false};
+    if (grow_length >= 0) {
+      body.push_front(std::move(new_coord));
+      did_move_fwd = true;
+    }
 
     if (grow_length <= 0) {
       if (body.size() <= 1) {
@@ -132,6 +137,7 @@ void Snake::update_moving(GameContext &ctx) {
       if (pre_schedule_move) {
         // Pre schedule move cannot wait for passive shrinking.
         body.push_front(std::move(new_coord));
+        did_move_fwd = true;
         body.pop_back();
       }
     }
@@ -140,6 +146,10 @@ void Snake::update_moving(GameContext &ctx) {
 
     if (did_turn) {
       move_repeater.restart();
+    }
+
+    if (did_move_fwd) {
+      asset_manager.play_sound(AssetSound::Snup);
     }
   }
 }
@@ -159,11 +169,12 @@ void Snake::update_eating(GameContext &ctx) {
         ammo += consumable.get_value();
         break;
       default:
-        // PANIC("Unexpected consumable kind");
+        PANIC("Unexpected consumable kind");
         break;
     };
 
     bus.send(Event{.kind = EventKind::SnakeConsumeFood, .data_int = consumable.get_value()});
+    asset_manager.play_sound(AssetSound::Blip);
   }
 }
 

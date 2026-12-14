@@ -3,8 +3,8 @@
 #include "game_context.h"
 #include "util.h"
 
-constexpr double SIMPLE_SCAN_RATE{0.001};
-constexpr double SIMPLE_SCAN_LIFETIME{1.0};
+constexpr double SIMPLE_SCAN_RATE{0.01};
+constexpr double SIMPLE_SCAN_LIFETIME{0.3};
 
 struct Transition : Removable {
   Transition() = default;

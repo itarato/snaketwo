@@ -12,6 +12,11 @@
 constexpr int TOOLBAR_HEIGHT{36};
 constexpr int TOOLBAR_PADDING{8};
 
+enum class GameState {
+  Active,
+  PostActiveWait,
+};
+
 struct GameContext;
 
 struct Game {
@@ -32,6 +37,7 @@ struct Game {
   bool paused;
   std::vector<std::shared_ptr<Mod>> mods{};
   std::shared_ptr<Transition> transition{nullptr};
+  GameState state{GameState::Active};
 
   void draw_toolbar(const GameContext &ctx) const;
   constexpr int map_width() const;
