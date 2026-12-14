@@ -8,6 +8,8 @@
 enum class AssetSound {
   Blip,
   Snup,
+  Bang,
+  Pew,
 };
 
 struct AssetManager {
@@ -21,6 +23,12 @@ struct AssetManager {
 
     sounds[AssetSound::Snup] = LoadSound("assets/sound/snup.wav");
     SetSoundVolume(sounds[AssetSound::Snup], 0.3f);
+
+    sounds[AssetSound::Bang] = LoadSound("assets/sound/bang.wav");
+    SetSoundVolume(sounds[AssetSound::Bang], 0.8f);
+
+    sounds[AssetSound::Pew] = LoadSound("assets/sound/pew.wav");
+    SetSoundVolume(sounds[AssetSound::Pew], 0.8f);
   }
 
   void deinit() {

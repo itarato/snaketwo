@@ -184,6 +184,7 @@ void Snake::update_shooting(GameContext &ctx) {
   if (IsKeyPressed(KEY_SPACE)) {
     ctx.map.add_projectile(Projectile(body.front(), dir));
     ammo--;
+    asset_manager.play_sound(AssetSound::Pew);
   }
 }
 

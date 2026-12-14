@@ -3,6 +3,7 @@
 #include <memory>
 #include <utility>
 
+#include "asset_manager.h"
 #include "event_bus.h"
 #include "game_context.h"
 #include "mods/consumable_mod.h"
@@ -63,6 +64,7 @@ void Game::update() {
 
     if (event.kind == EventKind::SnakeDied) {
       state = GameState::PostActiveWait;
+      asset_manager.play_sound(AssetSound::Bang);
       transition = std::make_shared<SimpleScan>();
     }
   }
