@@ -41,5 +41,5 @@ void FogOfWar::update(GameContext &ctx) {
 }
 
 void FogOfWar::draw(const GameContext &ctx) const {
-  DrawTextureEx(texture.texture, Vector2{}, 0.f, 1.f, WHITE);
+  DrawTextureEx(texture.texture, Vector2{}, 0.f, static_cast<float>(ctx.setup.unit_size) / static_cast<float>(pixel_size), WHITE);
 }

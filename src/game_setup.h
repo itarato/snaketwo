@@ -1,7 +1,7 @@
 #pragma once
 
 struct GameSetup {
-  int unit_size{30};
+  int unit_size{32};
 
   void reset();
 };

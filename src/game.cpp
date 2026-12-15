@@ -32,7 +32,7 @@ void Game::reset() {
   paused = false;
   state = GameState::Active;
 
-  fog_of_war.reset(setup.unit_size, {map.get_unit_width(), map.get_unit_height()}, 3);
+  fog_of_war.reset(setup.unit_size / 32, {map.get_unit_width(), map.get_unit_height()}, 3);
 }
 
 void Game::update() {
