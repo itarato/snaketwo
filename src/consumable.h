@@ -1,5 +1,6 @@
 #pragma once
 
+#include "asset_manager.h"
 #include "game_context.h"
 #include "raylib.h"
 #include "util.h"
@@ -11,7 +12,8 @@ enum class ConsumableKind {
   Ammo,
 };
 
-constexpr Color CONSUMABE_BGR_COLORS[3] = {DARKGREEN, DARKPURPLE, DARKBROWN};
+constexpr Color CONSUMABE_BGR_COLORS[3] = {RED, DARKPURPLE, BEIGE};
+constexpr AssetImage CONSUMABLE_ICONS[3] = {AssetImage::Plus, AssetImage::Minus, AssetImage::Ammo};
 
 struct Consumable : Removable {
   Consumable(VectorInt2 coord, ConsumableKind kind, int value) : Removable(), coord(coord), kind(kind), value(value) {}

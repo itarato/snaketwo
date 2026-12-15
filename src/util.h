@@ -7,9 +7,7 @@
 
 #include "raylib.h"
 
-#define INFO(...) log("\x1b[90mINFO\x1b[0m", __FILE__, __LINE__, __VA_ARGS__)
-#define WARN(...) log("\x1b[93mWARN\x1b[0m", __FILE__, __LINE__, __VA_ARGS__)
-#define DEBUG(...) log("\x1b[94mDEBG\x1b[0m", __FILE__, __LINE__, __VA_ARGS__)
+#define LOG(...) log("\x1b[90mINFO\x1b[0m", __FILE__, __LINE__, __VA_ARGS__)
 #define PANIC(...) log_and_panic(__FILE__, __LINE__, __VA_ARGS__)
 
 constexpr int RAND_FINDER_MAX_TRY{16};

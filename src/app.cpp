@@ -24,7 +24,7 @@ void App::run() {
     update();
 
     BeginDrawing();
-    ClearBackground(DARKGRAY);
+    ClearBackground(DARKGREEN);
 
     draw();
 

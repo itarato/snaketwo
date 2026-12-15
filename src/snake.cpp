@@ -34,14 +34,23 @@ void Snake::draw(const GameContext &ctx) const {
     if (is_head) {
       color_border = PURPLE;
       color_fill = DARKPURPLE;
-      is_head = false;
     } else {
       color_border = BLUE;
       color_fill = DARKBLUE;
     }
 
-    DrawRectangleRounded({static_cast<float>(unit.x) * ctx.setup.unit_size, static_cast<float>(unit.y) * ctx.setup.unit_size, static_cast<float>(ctx.setup.unit_size), static_cast<float>(ctx.setup.unit_size)}, 0.5f, 4, color_fill);
-    DrawRectangleRoundedLinesEx({static_cast<float>(unit.x) * ctx.setup.unit_size, static_cast<float>(unit.y) * ctx.setup.unit_size, static_cast<float>(ctx.setup.unit_size), static_cast<float>(ctx.setup.unit_size)}, 0.5f, 4, 2.f, color_border);
+    Vector2 pos{static_cast<float>(unit.x) * ctx.setup.unit_size, static_cast<float>(unit.y) * ctx.setup.unit_size};
+    Rectangle rec{pos.x, pos.y, static_cast<float>(ctx.setup.unit_size), static_cast<float>(ctx.setup.unit_size)};
+
+    if (is_head) {
+      DrawRectangleRec(rec, BEIGE);
+      DrawTextureRec(asset_manager.image(AssetImage::Head), rec, pos, WHITE);
+    } else {
+      DrawRectangleLinesEx(rec, 4, BEIGE);
+      DrawRectangleRec({static_cast<float>(unit.x) * ctx.setup.unit_size + 8, static_cast<float>(unit.y) * ctx.setup.unit_size + 8, static_cast<float>(ctx.setup.unit_size) - 16, static_cast<float>(ctx.setup.unit_size) - 16}, BEIGE);
+    }
+
+    is_head = false;
   }
 }
 

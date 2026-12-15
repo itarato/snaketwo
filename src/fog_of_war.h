@@ -20,6 +20,8 @@ struct FogOfWar {
   }
 
   void reset(int pixel_size, VectorInt2 size, int rad) {
+    int tile_count = size.x * size.y;
+
     this->pixel_size = pixel_size;
     this->size = size;
     this->rad = rad;
@@ -29,7 +31,10 @@ struct FogOfWar {
     texture = LoadRenderTexture(size.x * pixel_size, size.y * pixel_size);
     SetTextureFilter(texture.texture, TEXTURE_FILTER_BILINEAR);
 
-    tiles.resize(size.x * size.y);
+    tiles.resize(tile_count);
+    for (int i = 0; i < tile_count; i++) {
+      tiles[i] = 0;
+    }
   }
 
   void update(GameContext &ctx);
