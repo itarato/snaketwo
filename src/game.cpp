@@ -34,6 +34,7 @@ void Game::reset() {
 void Game::update() {
   if (IsKeyPressed(KEY_R)) reset();
   if (IsKeyPressed(KEY_P)) paused = !paused;
+  if (IsKeyPressed(KEY_S)) asset_manager.toggle_sound();
 
   if (paused) return;
 

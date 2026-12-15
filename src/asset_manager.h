@@ -36,11 +36,18 @@ struct AssetManager {
   }
 
   void play_sound(AssetSound id) {
+    if (!sound_on) return;
+
     PlaySound(sounds[id]);
+  }
+
+  void toggle_sound() {
+    sound_on = !sound_on;
   }
 
   private:
   std::unordered_map<AssetSound, Sound> sounds{};
+  bool sound_on{true};
 };
 
 inline AssetManager asset_manager{};
