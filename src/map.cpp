@@ -7,11 +7,6 @@
 #include "snake.h"
 
 void Map::reset(GameSetup const &game_setup) {
-  camera.zoom = 1.0;
-  camera.rotation = 0.0;
-  camera.target = {0.0, 0.0};
-  camera.offset = {MAP_BORDER_WIDTH, MAP_BORDER_WIDTH};
-
   consumables.clear();
   obstacles.clear();
   portals.clear();
@@ -27,8 +22,6 @@ void Map::update(GameContext &ctx) {
 
 void Map::draw(const GameContext &ctx) const {
   int unit_size = ctx.setup.unit_size;
-
-  BeginMode2D(camera);
 
   DrawTexture(background_texture.texture, 0, 0, Fade(WHITE, 0.1f));
 
@@ -50,8 +43,6 @@ void Map::draw(const GameContext &ctx) const {
   for (const auto &projectile : projectiles) {
     projectile.draw(ctx);
   }
-
-  EndMode2D();
 }
 
 int Map::get_unit_width() const {

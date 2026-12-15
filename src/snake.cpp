@@ -10,11 +10,6 @@
 #include "map.h"
 
 void Snake::reset(Map &map) {
-  camera.zoom = 1.0;
-  camera.rotation = 0.0;
-  camera.target = {0.0, 0.0};
-  camera.offset = {0.0, 0.0};
-
   body.clear();
 
   body.emplace_back(map.get_unit_width() / 2, map.get_unit_width() / 2);
@@ -31,8 +26,6 @@ void Snake::update(GameContext &ctx) {
 }
 
 void Snake::draw(const GameContext &ctx) const {
-  BeginMode2D(camera);
-
   Color color_border;
   Color color_fill;
   bool is_head{true};
@@ -50,8 +43,6 @@ void Snake::draw(const GameContext &ctx) const {
     DrawRectangleRounded({static_cast<float>(unit.x) * ctx.setup.unit_size, static_cast<float>(unit.y) * ctx.setup.unit_size, static_cast<float>(ctx.setup.unit_size), static_cast<float>(ctx.setup.unit_size)}, 0.5f, 4, color_fill);
     DrawRectangleRoundedLinesEx({static_cast<float>(unit.x) * ctx.setup.unit_size, static_cast<float>(unit.y) * ctx.setup.unit_size, static_cast<float>(ctx.setup.unit_size), static_cast<float>(ctx.setup.unit_size)}, 0.5f, 4, 2.f, color_border);
   }
-
-  EndMode2D();
 }
 
 bool Snake::is_coord_on_body(VectorInt2 &coord) const {
@@ -190,4 +181,8 @@ void Snake::update_shooting(GameContext &ctx) {
 
 void Snake::mark_dead() {
   bus.send(Event{.kind = EventKind::SnakeDied, .data_int = 0});
+}
+
+VectorInt2 Snake::head() const {
+  return body.front();
 }

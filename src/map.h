@@ -16,8 +16,6 @@ struct GameContext;
 struct GameSetup;
 
 struct Map {
-  Camera2D camera{};
-
   Map() {
     background_texture = LoadRenderTexture(1, 1);
   }

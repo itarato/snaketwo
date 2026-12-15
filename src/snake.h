@@ -10,14 +10,13 @@ struct GameSetup;
 struct Map;
 
 struct Snake {
-  Camera2D camera{};
-
   void reset(Map &map);
   void update(GameContext &ctx);
   void draw(const GameContext &ctx) const;
   bool is_coord_on_body(VectorInt2 &coord) const;
-
   constexpr int get_ammo() const { return ammo; }
+  constexpr int get_dir() const { return dir; }
+  VectorInt2 head() const;
 
   private:
   int dir;

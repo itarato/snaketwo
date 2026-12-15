@@ -3,6 +3,7 @@
 #include <memory>
 #include <vector>
 
+#include "fog_of_war.h"
 #include "game_setup.h"
 #include "map.h"
 #include "mod.h"
@@ -38,6 +39,8 @@ struct Game {
   std::vector<std::shared_ptr<Mod>> mods{};
   std::shared_ptr<Transition> transition{nullptr};
   GameState state{GameState::Active};
+  FogOfWar fog_of_war{};
+  Camera2D camera{};
 
   void draw_toolbar(const GameContext &ctx) const;
   constexpr int map_width() const;

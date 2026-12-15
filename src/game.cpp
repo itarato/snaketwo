@@ -12,6 +12,11 @@
 #include "raylib.h"
 
 void Game::reset() {
+  camera.zoom = 1.0;
+  camera.rotation = 0.0;
+  camera.target = {0.0, 0.0};
+  camera.offset = {MAP_BORDER_WIDTH, MAP_BORDER_WIDTH};
+
   map.reset(setup);
   snake.reset(map);
   setup.reset();
@@ -23,12 +28,11 @@ void Game::reset() {
 
   SetWindowSize(map_width(), map_height() + TOOLBAR_HEIGHT);
 
-  snake.camera.offset.x = MAP_BORDER_WIDTH;
-  snake.camera.offset.y = MAP_BORDER_WIDTH;
-
   score = 0;
   paused = false;
   state = GameState::Active;
+
+  fog_of_war.reset(setup.unit_size, {map.get_unit_width(), map.get_unit_height()}, 3);
 }
 
 void Game::update() {
@@ -57,6 +61,7 @@ void Game::update() {
 
   map.update(ctx);
   snake.update(ctx);
+  fog_of_war.update(ctx);
 
   for (const auto &event : bus.get_events()) {
     if (event.kind == EventKind::SnakeConsumeFood) {
@@ -74,8 +79,13 @@ void Game::update() {
 void Game::draw() const {
   const GameContext ctx{const_cast<Map &>(map), const_cast<Snake &>(snake), const_cast<GameSetup &>(setup)};
 
+  BeginMode2D(camera);
+
   map.draw(ctx);
   snake.draw(ctx);
+  fog_of_war.draw(ctx);
+
+  EndMode2D();
 
   if (transition != nullptr) transition->draw(ctx);
 
