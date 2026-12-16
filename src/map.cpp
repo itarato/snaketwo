@@ -120,7 +120,7 @@ bool Map::is_coord_steppable(VectorInt2 coord) const {
   if (coord.x >= unit_width) return false;
   if (coord.y < 0) return false;
   if (coord.y >= unit_height) return false;
-  if (obstacles.contains(coord)) return false;
+  if (obstacles.contains(coord) && obstacles.at(coord).enabled()) return false;
 
   return true;
 }
