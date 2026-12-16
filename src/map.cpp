@@ -125,6 +125,11 @@ bool Map::is_coord_steppable(VectorInt2 coord) const {
   return true;
 }
 
+bool Map::is_coord_occuppied(VectorInt2 coord) const {
+  if (!is_coord_steppable(coord)) return false;
+  return false;
+}
+
 std::optional<VectorInt2> Map::check_portal_end(VectorInt2 coord) const {
   for (const auto &portal : portals) {
     if (portal.get_lhs() == coord) return portal.get_rhs();

@@ -35,6 +35,7 @@ struct Map {
   Consumable consume_at(VectorInt2 coord);
   void reload_background(GameSetup const &game_setup);
   bool is_coord_steppable(VectorInt2 coord) const;
+  bool is_coord_occuppied(VectorInt2 coord) const;
   std::optional<VectorInt2> check_portal_end(VectorInt2 coord) const;
   void add_projectile(Projectile &&projectile);
   bool out_of_map(VectorInt2 coord) const;
