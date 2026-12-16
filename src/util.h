@@ -60,6 +60,7 @@ struct VectorInt2 {
   VectorInt2(int x, int y) : x(x), y(y) {}
 
   bool operator==(const VectorInt2 &other) const;
+  int square_distance(const VectorInt2 &other) const;
 };
 
 struct Removable {

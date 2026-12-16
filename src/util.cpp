@@ -56,6 +56,10 @@ bool VectorInt2::operator==(const VectorInt2 &other) const {
   return x == other.x && y == other.y;
 }
 
+int VectorInt2::square_distance(const VectorInt2 &other) const {
+  return std::max(abs(x - other.x), abs(y - other.y));
+}
+
 double Stopwatch::elapsed() const {
   return GetTime() - start_time;
 }

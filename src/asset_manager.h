@@ -10,6 +10,8 @@ enum class AssetSound {
   Snup,
   Bang,
   Pew,
+  Zupp,
+  Pimbum,
 };
 
 enum class AssetImage {
@@ -17,6 +19,7 @@ enum class AssetImage {
   Minus,
   Ammo,
   Head,
+  Portal,
 };
 
 struct AssetManager {

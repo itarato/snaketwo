@@ -12,7 +12,7 @@ enum class ConsumableKind {
   Ammo,
 };
 
-constexpr Color CONSUMABE_BGR_COLORS[3] = {RED, DARKPURPLE, BEIGE};
+constexpr Color CONSUMABE_BGR_COLORS[3] = {RED, DARKBLUE, PURPLE};
 constexpr AssetImage CONSUMABLE_ICONS[3] = {AssetImage::Plus, AssetImage::Minus, AssetImage::Ammo};
 
 struct Consumable : Removable {

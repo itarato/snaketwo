@@ -7,7 +7,7 @@ void AssetManager::init() {
   SetSoundVolume(sounds[AssetSound::Blip], 0.8f);
 
   sounds[AssetSound::Snup] = LoadSound("assets/sound/snup.wav");
-  SetSoundVolume(sounds[AssetSound::Snup], 0.3f);
+  SetSoundVolume(sounds[AssetSound::Snup], 0.2f);
 
   sounds[AssetSound::Bang] = LoadSound("assets/sound/bang.wav");
   SetSoundVolume(sounds[AssetSound::Bang], 0.8f);
@@ -15,12 +15,19 @@ void AssetManager::init() {
   sounds[AssetSound::Pew] = LoadSound("assets/sound/pew.wav");
   SetSoundVolume(sounds[AssetSound::Pew], 0.8f);
 
+  sounds[AssetSound::Zupp] = LoadSound("assets/sound/zupp.wav");
+  SetSoundVolume(sounds[AssetSound::Zupp], 0.8f);
+
+  sounds[AssetSound::Pimbum] = LoadSound("assets/sound/pimbum.wav");
+  SetSoundVolume(sounds[AssetSound::Pimbum], 0.8f);
+
   // IMAGE //////////////////////////////////////////////////////////////////
 
   images[AssetImage::Ammo] = LoadTexture("assets/images/ammo.png");
   images[AssetImage::Plus] = LoadTexture("assets/images/plus.png");
   images[AssetImage::Minus] = LoadTexture("assets/images/minus.png");
   images[AssetImage::Head] = LoadTexture("assets/images/head.png");
+  images[AssetImage::Portal] = LoadTexture("assets/images/portal.png");
 }
 
 void AssetManager::deinit() {

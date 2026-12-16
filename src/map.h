@@ -6,6 +6,7 @@
 #include <vector>
 
 #include "consumable.h"
+#include "portal.h"
 #include "projectile.h"
 #include "raylib.h"
 #include "util.h"
@@ -27,7 +28,7 @@ struct Map {
   int get_unit_height() const;
   void add_consumable(Consumable &&);
   void add_random_obstacle(GameContext &ctx);
-  void add_random_portal(GameContext &ctx);
+  void add_portal(GameContext &ctx, VectorInt2 lhs, VectorInt2 rhs);
   std::optional<VectorInt2> get_free_coord(GameContext &ctx) const;
   int food_count() const;
   bool has_food(VectorInt2 coord) const;
@@ -39,6 +40,7 @@ struct Map {
   bool out_of_map(VectorInt2 coord) const;
   bool check_obstacle_hit_and_destroy(VectorInt2 coord);
   constexpr const std::unordered_map<VectorInt2, Consumable> &get_consumables() const { return consumables; }
+  constexpr const std::vector<Portal> &get_portals() const { return portals; }
 
   private:
   int unit_width{32};
@@ -46,6 +48,6 @@ struct Map {
   std::unordered_map<VectorInt2, Consumable> consumables{};
   std::unordered_map<VectorInt2, int> obstacles{};
   RenderTexture2D background_texture{};
-  std::vector<std::pair<VectorInt2, VectorInt2>> portals{};
+  std::vector<Portal> portals{};
   std::vector<Projectile> projectiles{};
 };

@@ -47,4 +47,6 @@ struct FogOfWar {
   std::vector<unsigned char> tiles{};
   int rad;
   Repeater fade_repeater{2.0};
+
+  void reveal_at(VectorInt2 coord);
 };

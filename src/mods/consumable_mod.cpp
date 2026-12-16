@@ -13,18 +13,18 @@ void ConsumableMod::update(GameContext &ctx) {
   if (counts[static_cast<int>(ConsumableKind::Increaser)] == 0) {
     auto maybe_coord = ctx.map.get_free_coord(ctx);
     if (maybe_coord.has_value()) {
-      ctx.map.add_consumable(Consumable{maybe_coord.value(), ConsumableKind::Increaser, rand() % 8 + 1});
+      ctx.map.add_consumable(Consumable{maybe_coord.value(), ConsumableKind::Increaser, rand() % 6 + 4});
     }
   }
 
   if (is_first_run) {
     is_first_run = false;
 
-    for (int i = 0; i < 3; i++) {
+    for (int i = 0; i < 16; i++) {
       auto maybe_coord = ctx.map.get_free_coord(ctx);
       if (!maybe_coord.has_value()) break;
 
-      ctx.map.add_consumable(Consumable{maybe_coord.value(), ConsumableKind::Decreaser, rand() % 8 + 1});
+      ctx.map.add_consumable(Consumable{maybe_coord.value(), ConsumableKind::Decreaser, rand() % 4 + 1});
     }
   }
 

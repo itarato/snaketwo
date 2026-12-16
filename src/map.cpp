@@ -17,6 +17,8 @@ void Map::reset(GameSetup const &game_setup) {
 
 void Map::update(GameContext &ctx) {
   for (auto &projectile : projectiles) projectile.update(ctx);
+  for (auto &portal : portals) portal.update(ctx);
+
   remove_removable(projectiles);
 }
 
@@ -35,9 +37,8 @@ void Map::draw(const GameContext &ctx) const {
     DrawRectangleRec({static_cast<float>(coord.x) * unit_size, static_cast<float>(coord.y) * unit_size, static_cast<float>(unit_size), static_cast<float>(unit_size)}, BLACK);
   }
 
-  for (const auto &coords : portals) {
-    DrawRectangleRec({static_cast<float>(coords.first.x) * unit_size, static_cast<float>(coords.first.y) * unit_size, static_cast<float>(unit_size), static_cast<float>(unit_size)}, YELLOW);
-    DrawRectangleRec({static_cast<float>(coords.second.x) * unit_size, static_cast<float>(coords.second.y) * unit_size, static_cast<float>(unit_size), static_cast<float>(unit_size)}, SKYBLUE);
+  for (const auto &portal : portals) {
+    portal.draw(ctx);
   }
 
   for (const auto &projectile : projectiles) {
@@ -64,19 +65,8 @@ void Map::add_random_obstacle(GameContext &ctx) {
   obstacles.emplace(maybe_coord.value(), 0 /* placeholder for obstacle objects */);
 }
 
-void Map::add_random_portal(GameContext &ctx) {
-  for (int i = 0; i < RAND_FINDER_MAX_TRY; i++) {
-    auto maybe_coord1 = ctx.map.get_free_coord(ctx);
-    auto maybe_coord2 = ctx.map.get_free_coord(ctx);
-
-    if (!maybe_coord1.has_value()) return;
-    if (!maybe_coord2.has_value()) return;
-
-    if (maybe_coord1.value() == maybe_coord2.value()) continue;
-
-    portals.emplace_back(maybe_coord1.value(), maybe_coord2.value());
-    return;
-  }
+void Map::add_portal(GameContext &ctx, VectorInt2 lhs, VectorInt2 rhs) {
+  portals.emplace_back(lhs, rhs);
 }
 
 std::optional<VectorInt2> Map::get_free_coord(GameContext &ctx) const {
@@ -136,9 +126,9 @@ bool Map::is_coord_steppable(VectorInt2 coord) const {
 }
 
 std::optional<VectorInt2> Map::check_portal_end(VectorInt2 coord) const {
-  for (const auto &coords : portals) {
-    if (coords.first == coord) return coords.second;
-    if (coords.second == coord) return coords.first;
+  for (const auto &portal : portals) {
+    if (portal.get_lhs() == coord) return portal.get_rhs();
+    if (portal.get_rhs() == coord) return portal.get_lhs();
   }
 
   return std::nullopt;

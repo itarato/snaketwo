@@ -1,5 +1,6 @@
 #include "fog_of_war.h"
 
+#include "map.h"
 #include "snake.h"
 
 void FogOfWar::update(GameContext &ctx) {
@@ -11,20 +12,17 @@ void FogOfWar::update(GameContext &ctx) {
     }
   }
 
-  VectorInt2 snake_pos = ctx.snake.head();
+  VectorInt2 snake_coord = ctx.snake.head();
+  VectorInt2 light_coord = snake_coord;
   int snake_dir = ctx.snake.get_dir();
-  snake_pos.x += DIR_OFFSETS[snake_dir][0] * rad;
-  snake_pos.y += DIR_OFFSETS[snake_dir][1] * rad;
+  light_coord.x += DIR_OFFSETS[snake_dir][0] * rad;
+  light_coord.y += DIR_OFFSETS[snake_dir][1] * rad;
 
-  for (int i = snake_pos.y - rad; i <= snake_pos.y + rad; i++) {
-    if (i < 0 || i >= size.y) continue;
+  reveal_at(light_coord);
 
-    for (int j = snake_pos.x - rad; j <= snake_pos.x + rad; j++) {
-      if (j < 0 || j >= size.x) continue;
-
-      int index = i * size.x + j;
-      tiles[index] = 255;
-    }
+  for (const auto &portal : ctx.map.get_portals()) {
+    if (portal.get_lhs().square_distance(snake_coord) <= rad) reveal_at(portal.get_rhs());
+    if (portal.get_rhs().square_distance(snake_coord) <= rad) reveal_at(portal.get_lhs());
   }
 
   BeginTextureMode(texture);
@@ -42,4 +40,17 @@ void FogOfWar::update(GameContext &ctx) {
 
 void FogOfWar::draw(const GameContext &ctx) const {
   DrawTextureEx(texture.texture, Vector2{}, 0.f, static_cast<float>(ctx.setup.unit_size) / static_cast<float>(pixel_size), WHITE);
+}
+
+void FogOfWar::reveal_at(VectorInt2 coord) {
+  for (int i = coord.y - rad; i <= coord.y + rad; i++) {
+    if (i < 0 || i >= size.y) continue;
+
+    for (int j = coord.x - rad; j <= coord.x + rad; j++) {
+      if (j < 0 || j >= size.x) continue;
+
+      int index = i * size.x + j;
+      tiles[index] = 255;
+    }
+  }
 }
