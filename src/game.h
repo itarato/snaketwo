@@ -41,6 +41,7 @@ struct Game {
   GameState state{GameState::Active};
   FogOfWar fog_of_war{};
   Camera2D camera{};
+  bool fog_of_war_enabled{true};
 
   void draw_toolbar(const GameContext &ctx) const;
   constexpr int map_width() const;

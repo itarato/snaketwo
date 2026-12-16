@@ -39,6 +39,7 @@ void Game::update() {
   if (IsKeyPressed(KEY_R)) reset();
   if (IsKeyPressed(KEY_P)) paused = !paused;
   if (IsKeyPressed(KEY_S)) asset_manager.toggle_sound();
+  if (IsKeyPressed(KEY_F)) fog_of_war_enabled = !fog_of_war_enabled;
 
   if (paused) return;
 
@@ -61,7 +62,10 @@ void Game::update() {
 
   map.update(ctx);
   snake.update(ctx);
-  fog_of_war.update(ctx);
+
+  if (fog_of_war_enabled) {
+    fog_of_war.update(ctx);
+  }
 
   for (const auto &event : bus.get_events()) {
     if (event.kind == EventKind::SnakeConsumeFood) {
@@ -83,7 +87,10 @@ void Game::draw() const {
 
   map.draw(ctx);
   snake.draw(ctx);
-  fog_of_war.draw(ctx);
+
+  if (fog_of_war_enabled) {
+    fog_of_war.draw(ctx);
+  }
 
   EndMode2D();
 
