@@ -12,6 +12,7 @@ enum class AssetSound {
   Pew,
   Zupp,
   Pimbum,
+  Muit,
 };
 
 enum class AssetImage {

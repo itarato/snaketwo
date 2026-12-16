@@ -21,6 +21,9 @@ void AssetManager::init() {
   sounds[AssetSound::Pimbum] = LoadSound("assets/sound/pimbum.wav");
   SetSoundVolume(sounds[AssetSound::Pimbum], 0.8f);
 
+  sounds[AssetSound::Muit] = LoadSound("assets/sound/muit.wav");
+  SetSoundVolume(sounds[AssetSound::Muit], 0.8f);
+
   // IMAGE //////////////////////////////////////////////////////////////////
 
   images[AssetImage::Ammo] = LoadTexture("assets/images/ammo.png");

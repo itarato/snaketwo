@@ -149,7 +149,11 @@ void Snake::update_moving(GameContext &ctx) {
     }
 
     if (did_move_fwd) {
-      asset_manager.play_sound(AssetSound::Snup);
+      if (just_entered_portal) {
+        asset_manager.play_sound(AssetSound::Muit);
+      } else {
+        asset_manager.play_sound(AssetSound::Snup);
+      }
     }
   }
 }
