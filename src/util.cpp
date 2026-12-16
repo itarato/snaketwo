@@ -52,6 +52,13 @@ bool Timeout::is_timed_out() const {
   return GetTime() >= deadline;
 }
 
+float Timeout::percentage() const {
+  double current_time = GetTime();
+  if (current_time >= deadline) return 1.f;
+
+  return (length - (deadline - current_time)) / length;
+}
+
 bool VectorInt2::operator==(const VectorInt2 &other) const {
   return x == other.x && y == other.y;
 }

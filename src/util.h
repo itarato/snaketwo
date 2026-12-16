@@ -46,6 +46,7 @@ struct Timeout {
 
   void reset();
   bool is_timed_out() const;
+  float percentage() const;
 
   private:
   double length;
