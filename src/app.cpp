@@ -30,10 +30,6 @@ void App::run() {
 
     EndDrawing();
   }
-
-  asset_manager.deinit();
-  CloseAudioDevice();
-  CloseWindow();
 }
 
 void App::reset() {

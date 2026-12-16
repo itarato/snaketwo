@@ -35,6 +35,10 @@ void Game::reset() {
   fog_of_war.reset(1, {map.get_unit_width(), map.get_unit_height()}, 3);
 }
 
+void Game::deinit() {
+  fog_of_war.deinit();
+}
+
 void Game::update() {
   if (IsKeyPressed(KEY_R)) reset();
   if (IsKeyPressed(KEY_P)) paused = !paused;

@@ -45,7 +45,7 @@ struct Timeout {
   }
 
   void reset();
-  bool is_timed_out();
+  bool is_timed_out() const;
 
   private:
   double length;

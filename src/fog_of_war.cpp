@@ -3,6 +3,10 @@
 #include "map.h"
 #include "snake.h"
 
+void FogOfWar::deinit() {
+  UnloadRenderTexture(texture);
+}
+
 void FogOfWar::update(GameContext &ctx) {
   int tile_count = size.x * size.y;
 

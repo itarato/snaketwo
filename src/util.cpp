@@ -48,7 +48,7 @@ void Timeout::reset() {
   deadline = GetTime() + length;
 }
 
-bool Timeout::is_timed_out() {
+bool Timeout::is_timed_out() const {
   return GetTime() >= deadline;
 }
 

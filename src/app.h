@@ -11,6 +11,13 @@ enum class AppState {
 
 struct App {
   App() = default;
+  ~App() {
+    game.deinit();
+    asset_manager.deinit();
+
+    CloseAudioDevice();
+    CloseWindow();
+  }
 
   void init();
   void run();

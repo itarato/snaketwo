@@ -18,6 +18,7 @@ void Map::reset(GameSetup const &game_setup) {
 void Map::update(GameContext &ctx) {
   for (auto &projectile : projectiles) projectile.update(ctx);
   for (auto &portal : portals) portal.update(ctx);
+  for (auto &[_, obstacle] : obstacles) obstacle.update(ctx);
 
   remove_removable(projectiles);
 }
@@ -33,9 +34,8 @@ void Map::draw(const GameContext &ctx) const {
     consumable.draw(ctx);
   }
 
-  for (const auto &[coord, _] : obstacles) {
-    DrawRectangleRec({static_cast<float>(coord.x) * unit_size, static_cast<float>(coord.y) * unit_size, static_cast<float>(unit_size), static_cast<float>(unit_size)}, BLACK);
-  }
+  for (const auto &[_, obstacle] : obstacles) obstacle.draw(ctx);
+
 
   for (const auto &portal : portals) {
     portal.draw(ctx);
@@ -62,7 +62,7 @@ void Map::add_random_obstacle(GameContext &ctx) {
   auto maybe_coord = get_free_coord(ctx);
   if (!maybe_coord.has_value()) return;
 
-  obstacles.emplace(maybe_coord.value(), 0 /* placeholder for obstacle objects */);
+  obstacles.emplace(maybe_coord.value(), Obstacle{maybe_coord.value()});
 }
 
 void Map::add_portal(GameContext &ctx, VectorInt2 lhs, VectorInt2 rhs) {

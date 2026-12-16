@@ -2,10 +2,10 @@
 
 #include <optional>
 #include <unordered_map>
-#include <utility>
 #include <vector>
 
 #include "consumable.h"
+#include "obstacle.h"
 #include "portal.h"
 #include "projectile.h"
 #include "raylib.h"
@@ -47,7 +47,7 @@ struct Map {
   int unit_width{32};
   int unit_height{32};
   std::unordered_map<VectorInt2, Consumable> consumables{};
-  std::unordered_map<VectorInt2, int> obstacles{};
+  std::unordered_map<VectorInt2, Obstacle> obstacles{};
   RenderTexture2D background_texture{};
   std::vector<Portal> portals{};
   std::vector<Projectile> projectiles{};

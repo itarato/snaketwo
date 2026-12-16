@@ -27,6 +27,7 @@ struct Game {
   Game &operator=(const Game &) = delete;
 
   void reset();
+  void deinit();
   void update();
   void draw() const;
 

@@ -15,9 +15,7 @@ struct FogOfWar {
   FogOfWar(const FogOfWar &) = delete;
   FogOfWar &operator=(const FogOfWar &) = delete;
 
-  ~FogOfWar() {
-    UnloadRenderTexture(texture);
-  }
+  void deinit();
 
   void reset(int pixel_size, VectorInt2 size, int rad) {
     int tile_count = size.x * size.y;
