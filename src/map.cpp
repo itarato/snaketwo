@@ -13,9 +13,6 @@ void Map::reset(GameSetup const &game_setup) {
   projectiles.clear();
   pushboxes.clear();
 
-  pushboxes.emplace_back(VectorInt2{10, 10}, VectorInt2{21, 21});
-  pushboxes.emplace_back(VectorInt2{10, 12}, VectorInt2{23, 21});
-
   reload_background(game_setup);
 }
 

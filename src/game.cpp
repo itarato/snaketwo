@@ -9,6 +9,7 @@
 #include "mods/consumable_mod.h"
 #include "mods/obstacle_mod.h"
 #include "mods/portal_mod.h"
+#include "mods/pushbox_mod.h"
 #include "pushbox_handler.h"
 #include "raylib.h"
 
@@ -26,6 +27,7 @@ void Game::reset() {
   mods.push_back(std::make_shared<ConsumableMod>());
   mods.push_back(std::make_shared<ObstacleMod>());
   mods.push_back(std::make_shared<PortalMod>());
+  mods.push_back(std::make_shared<PushBoxMod>());
 
   SetWindowSize(map_width(), map_height() + TOOLBAR_HEIGHT);
 
