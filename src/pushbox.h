@@ -12,6 +12,7 @@ struct PushBox {
 
   void update(GameContext &ctx);
   void draw(const GameContext &ctx) const;
+  constexpr bool is_solved() const { return target_coord == box_coord; }
 
   private:
   const char *mark;

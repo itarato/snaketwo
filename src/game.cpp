@@ -108,9 +108,9 @@ void Game::draw() const {
 }
 
 void Game::draw_toolbar(const GameContext &ctx) const {
-  DrawRectangleRec({0, static_cast<float>(GetScreenHeight()) - TOOLBAR_HEIGHT, static_cast<float>(GetScreenWidth()), TOOLBAR_HEIGHT}, BLACK);
+  DrawRectangleRec({0, static_cast<float>(GetScreenHeight()) - TOOLBAR_HEIGHT, static_cast<float>(GetScreenWidth()), TOOLBAR_HEIGHT}, COLOR_GREY);
 
-  DrawText(TextFormat("SCORE: %d  ::  AMMO: %d  ::  LENGTH: %d", score, ctx.snake.get_ammo(), ctx.snake.length()), MAP_BORDER_WIDTH + TOOLBAR_PADDING, map_height() + TOOLBAR_PADDING, 20, RAYWHITE);
+  DrawText(TextFormat("SCORE: %d  ::  AMMO: %d  ::  LENGTH: %d", score, ctx.snake.get_ammo(), ctx.snake.length()), MAP_BORDER_WIDTH + TOOLBAR_PADDING, map_height() + TOOLBAR_PADDING, 20, COLOR_ALMOND);
 }
 
 constexpr int Game::map_width() const {

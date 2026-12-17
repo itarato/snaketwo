@@ -10,6 +10,12 @@
 #define LOG(...) log("\x1b[90mINFO\x1b[0m", __FILE__, __LINE__, __VA_ARGS__)
 #define PANIC(...) log_and_panic(__FILE__, __LINE__, __VA_ARGS__)
 
+constexpr Color COLOR_GREY{0x1a, 0x14, 0x23, 0xff};
+constexpr Color COLOR_VIOLET{0x37, 0x25, 0x49, 0xff};
+constexpr Color COLOR_BROWN{0x77, 0x4c, 0x60, 0xff};
+constexpr Color COLOR_RED{0xb7, 0x5d, 0x69, 0xff};
+constexpr Color COLOR_ALMOND{0xea, 0xcd, 0xc2, 0xff};
+
 constexpr int RAND_FINDER_MAX_TRY{16};
 
 constexpr int DIR_NORTH{0};
