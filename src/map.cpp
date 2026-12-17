@@ -11,6 +11,10 @@ void Map::reset(GameSetup const &game_setup) {
   obstacles.clear();
   portals.clear();
   projectiles.clear();
+  pushboxes.clear();
+
+  pushboxes.emplace_back(VectorInt2{10, 10}, VectorInt2{21, 21});
+  pushboxes.emplace_back(VectorInt2{10, 12}, VectorInt2{23, 21});
 
   reload_background(game_setup);
 }
@@ -19,6 +23,7 @@ void Map::update(GameContext &ctx) {
   for (auto &projectile : projectiles) projectile.update(ctx);
   for (auto &portal : portals) portal.update(ctx);
   for (auto &[_, obstacle] : obstacles) obstacle.update(ctx);
+  for (auto &pushbox : pushboxes) pushbox.update(ctx);
 
   remove_removable(projectiles);
 }
@@ -30,20 +35,11 @@ void Map::draw(const GameContext &ctx) const {
 
   DrawRectangleLinesEx(Rectangle{-MAP_BORDER_WIDTH, -MAP_BORDER_WIDTH, static_cast<float>(unit_width) * unit_size + (MAP_BORDER_WIDTH * 2.f), static_cast<float>(unit_height) * unit_size + (MAP_BORDER_WIDTH * 2.f)}, MAP_BORDER_WIDTH, GOLD);
 
-  for (const auto &[coord, consumable] : consumables) {
-    consumable.draw(ctx);
-  }
-
+  for (const auto &[coord, consumable] : consumables) consumable.draw(ctx);
   for (const auto &[_, obstacle] : obstacles) obstacle.draw(ctx);
-
-
-  for (const auto &portal : portals) {
-    portal.draw(ctx);
-  }
-
-  for (const auto &projectile : projectiles) {
-    projectile.draw(ctx);
-  }
+  for (const auto &portal : portals) portal.draw(ctx);
+  for (const auto &projectile : projectiles) projectile.draw(ctx);
+  for (const auto &pushbox : pushboxes) pushbox.draw(ctx);
 }
 
 int Map::get_unit_width() const {
@@ -116,6 +112,8 @@ void Map::reload_background(GameSetup const &game_setup) {
 }
 
 bool Map::is_coord_steppable(VectorInt2 coord) const {
+  coord.debug("Steppable?");
+
   if (coord.x < 0) return false;
   if (coord.x >= unit_width) return false;
   if (coord.y < 0) return false;
@@ -127,6 +125,8 @@ bool Map::is_coord_steppable(VectorInt2 coord) const {
 
 bool Map::is_coord_occuppied(VectorInt2 coord) const {
   if (!is_coord_steppable(coord)) return false;
+  if (obstacles.contains(coord)) return false;
+
   return false;
 }
 

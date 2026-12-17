@@ -9,6 +9,7 @@
 #include "mods/consumable_mod.h"
 #include "mods/obstacle_mod.h"
 #include "mods/portal_mod.h"
+#include "pushbox_handler.h"
 #include "raylib.h"
 
 void Game::reset() {
@@ -66,6 +67,7 @@ void Game::update() {
 
   map.update(ctx);
   snake.update(ctx);
+  pushbox_handler_update(ctx);
 
   if (fog_of_war_enabled) {
     fog_of_war.update(ctx);
@@ -106,7 +108,7 @@ void Game::draw() const {
 void Game::draw_toolbar(const GameContext &ctx) const {
   DrawRectangleRec({0, static_cast<float>(GetScreenHeight()) - TOOLBAR_HEIGHT, static_cast<float>(GetScreenWidth()), TOOLBAR_HEIGHT}, BLACK);
 
-  DrawText(TextFormat("SCORE: %d  AMMO: %d", score, ctx.snake.get_ammo()), MAP_BORDER_WIDTH + TOOLBAR_PADDING, map_height() + TOOLBAR_PADDING, 20, RAYWHITE);
+  DrawText(TextFormat("SCORE: %d  ::  AMMO: %d  ::  LENGTH: %d", score, ctx.snake.get_ammo(), ctx.snake.length()), MAP_BORDER_WIDTH + TOOLBAR_PADDING, map_height() + TOOLBAR_PADDING, 20, RAYWHITE);
 }
 
 constexpr int Game::map_width() const {

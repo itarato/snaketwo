@@ -8,6 +8,7 @@
 #include "obstacle.h"
 #include "portal.h"
 #include "projectile.h"
+#include "pushbox.h"
 #include "raylib.h"
 #include "util.h"
 
@@ -17,6 +18,13 @@ struct GameContext;
 struct GameSetup;
 
 struct Map {
+  public:
+  std::unordered_map<VectorInt2, Consumable> consumables{};
+  std::unordered_map<VectorInt2, Obstacle> obstacles{};
+  std::vector<Portal> portals{};
+  std::vector<Projectile> projectiles{};
+  std::vector<PushBox> pushboxes{};
+
   Map() {
     background_texture = LoadRenderTexture(1, 1);
   }
@@ -46,9 +54,5 @@ struct Map {
   private:
   int unit_width{32};
   int unit_height{32};
-  std::unordered_map<VectorInt2, Consumable> consumables{};
-  std::unordered_map<VectorInt2, Obstacle> obstacles{};
   RenderTexture2D background_texture{};
-  std::vector<Portal> portals{};
-  std::vector<Projectile> projectiles{};
 };

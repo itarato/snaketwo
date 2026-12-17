@@ -112,7 +112,7 @@ void Snake::update_moving(GameContext &ctx) {
     }
 
     if (hit_something) {
-      mark_dead();
+      mark_dead("hit rock");
       return;
     }
 
@@ -124,7 +124,7 @@ void Snake::update_moving(GameContext &ctx) {
 
     if (grow_length <= 0) {
       if (body.size() <= 1) {
-        mark_dead();
+        mark_dead("shrunk to death");
         return;
       }
 
@@ -156,6 +156,9 @@ void Snake::update_moving(GameContext &ctx) {
       }
     }
   }
+}
+
+void Snake::update_pushboxes(GameContext &ctx) {
 }
 
 void Snake::update_eating(GameContext &ctx) {
@@ -194,7 +197,8 @@ void Snake::update_shooting(GameContext &ctx) {
   }
 }
 
-void Snake::mark_dead() {
+void Snake::mark_dead(const char *reason) {
+  LOG("Snake died: %s", reason);
   bus.send(Event{.kind = EventKind::SnakeDied, .data_int = 0});
 }
 

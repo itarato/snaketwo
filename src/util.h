@@ -62,6 +62,10 @@ struct VectorInt2 {
 
   bool operator==(const VectorInt2 &other) const;
   int square_distance(const VectorInt2 &other) const;
+
+  void debug(const char *s) {
+    LOG("%s: <VectorInt2 x:%d y:%d>", s, x, y);
+  }
 };
 
 struct Removable {

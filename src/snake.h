@@ -17,6 +17,8 @@ struct Snake {
   constexpr int get_ammo() const { return ammo; }
   constexpr int get_dir() const { return dir; }
   VectorInt2 head() const;
+  void mark_dead(const char *reason);
+  constexpr size_t length() const { return body.size(); }
 
   private:
   int dir;
@@ -28,7 +30,7 @@ struct Snake {
   int ammo{5};
 
   void update_moving(GameContext &ctx);
+  void update_pushboxes(GameContext &ctx);
   void update_eating(GameContext &ctx);
   void update_shooting(GameContext &ctx);
-  void mark_dead();
 };
