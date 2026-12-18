@@ -10,8 +10,8 @@
 #include "snake.h"
 #include "transition.h"
 
-constexpr int TOOLBAR_HEIGHT{36};
-constexpr int TOOLBAR_PADDING{8};
+constexpr int TOOLBAR_HEIGHT{46};
+constexpr int TOOLBAR_PADDING{16};
 
 enum class GameState {
   Active,

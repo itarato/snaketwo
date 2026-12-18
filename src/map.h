@@ -12,7 +12,7 @@
 #include "raylib.h"
 #include "util.h"
 
-constexpr float MAP_BORDER_WIDTH{4.f};
+constexpr float MAP_BORDER_WIDTH{16.f};
 
 struct GameContext;
 struct GameSetup;

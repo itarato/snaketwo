@@ -108,8 +108,6 @@ void Map::reload_background(GameSetup const &game_setup) {
 }
 
 bool Map::is_coord_steppable(VectorInt2 coord) const {
-  coord.debug("Steppable?");
-
   if (coord.x < 0) return false;
   if (coord.x >= unit_width) return false;
   if (coord.y < 0) return false;
