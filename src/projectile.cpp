@@ -7,10 +7,7 @@
 void Projectile::update(GameContext &ctx) {
   if (move_repeater.update_and_check()) {
     // Move.
-    VectorInt2 new_coord{
-            coord.x + DIR_OFFSETS[dir][0],
-            coord.y + DIR_OFFSETS[dir][1],
-    };
+    VectorInt2 new_coord{coord.x + DIR_OFFSETS[dir][0], coord.y + DIR_OFFSETS[dir][1]};
 
     if (ctx.map.out_of_map(new_coord)) {
       mark_removable();
@@ -28,5 +25,5 @@ void Projectile::update(GameContext &ctx) {
 
 void Projectile::draw(const GameContext &ctx) const {
   int unit_size = ctx.setup.unit_size;
-  DrawRectangleRec({static_cast<float>(coord.x) * unit_size, static_cast<float>(coord.y) * unit_size, static_cast<float>(unit_size), static_cast<float>(unit_size)}, MAGENTA);
+  DrawRectangleRec({static_cast<float>(coord.x) * unit_size, static_cast<float>(coord.y) * unit_size, static_cast<float>(unit_size), static_cast<float>(unit_size)}, COLOR_BULLET);
 }

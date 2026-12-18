@@ -10,15 +10,17 @@
 #define LOG(...) log("\x1b[90mINFO\x1b[0m", __FILE__, __LINE__, __VA_ARGS__)
 #define PANIC(...) log_and_panic(__FILE__, __LINE__, __VA_ARGS__)
 
-constexpr Color COLOR_GREY{0x1a, 0x14, 0x23, 0xff};
-constexpr Color COLOR_VIOLET{0x37, 0x25, 0x49, 0xff};
-constexpr Color COLOR_BROWN{0x77, 0x4c, 0x60, 0xff};
-constexpr Color COLOR_RED{0xb7, 0x5d, 0x69, 0xff};
-constexpr Color COLOR_ALMOND{0xea, 0xcd, 0xc2, 0xff};
-constexpr Color COLOR_VELVET{0xef, 0x43, 0x53, 0xff};
-constexpr Color COLOR_BLUE{0x45, 0x84, 0xd2, 0xff};
-constexpr Color COLOR_GREEN{0x38, 0xd3, 0x62, 0xff};
-constexpr Color COLOR_HERBERT{0x88, 0x23, 0xa2, 0xff};
+constexpr Color COLOR_UI_BACKGROUND{RAYWHITE};
+constexpr Color COLOR_UI_DARK{DARKBLUE};
+constexpr Color COLOR_UI_TEXT{RAYWHITE};
+constexpr Color COLOR_PUSHBOX{ORANGE};
+constexpr Color COLOR_PUSHBOX_CONTRAST{YELLOW};
+constexpr Color COLOR_CONSUMABLE_INC{MAROON};
+constexpr Color COLOR_CONSUMABLE_DEC{BLUE};
+constexpr Color COLOR_CONSUMABLE_AMMO{DARKGREEN};
+constexpr Color COLOR_OBSTACLE{BLACK};
+constexpr Color COLOR_SNAKE{MAROON};
+constexpr Color COLOR_BULLET{PINK};
 
 constexpr int RAND_FINDER_MAX_TRY{16};
 

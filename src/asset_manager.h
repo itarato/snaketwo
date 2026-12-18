@@ -21,6 +21,8 @@ enum class AssetImage {
   Ammo,
   Head,
   Portal,
+  Move,
+  Obstacle,
 };
 
 struct AssetManager {

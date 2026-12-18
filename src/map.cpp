@@ -28,9 +28,8 @@ void Map::update(GameContext &ctx) {
 void Map::draw(const GameContext &ctx) const {
   int unit_size = ctx.setup.unit_size;
 
-  DrawTexture(background_texture.texture, 0, 0, Fade(WHITE, 0.1f));
-
-  DrawRectangleLinesEx(Rectangle{-MAP_BORDER_WIDTH, -MAP_BORDER_WIDTH, static_cast<float>(unit_width) * unit_size + (MAP_BORDER_WIDTH * 2.f), static_cast<float>(unit_height) * unit_size + (MAP_BORDER_WIDTH * 2.f)}, MAP_BORDER_WIDTH, COLOR_GREY);
+  DrawTexture(background_texture.texture, 0, 0, Fade(WHITE, 0.05f));
+  DrawRectangleLinesEx(Rectangle{-MAP_BORDER_WIDTH, -MAP_BORDER_WIDTH, static_cast<float>(unit_width) * unit_size + (MAP_BORDER_WIDTH * 2.f), static_cast<float>(unit_height) * unit_size + (MAP_BORDER_WIDTH * 2.f)}, MAP_BORDER_WIDTH, COLOR_UI_DARK);
 
   for (const auto &[coord, consumable] : consumables) consumable.draw(ctx);
   for (const auto &[_, obstacle] : obstacles) obstacle.draw(ctx);
@@ -99,10 +98,10 @@ void Map::reload_background(GameSetup const &game_setup) {
   BeginTextureMode(background_texture);
 
   for (int i = 0; i <= unit_width; i++) {
-    DrawLineEx({static_cast<float>(game_setup.unit_size) * i, 0.f}, {static_cast<float>(game_setup.unit_size) * i, static_cast<float>(unit_height) * game_setup.unit_size}, 2.0, COLOR_RED);
+    DrawLineEx({static_cast<float>(game_setup.unit_size) * i, 0.f}, {static_cast<float>(game_setup.unit_size) * i, static_cast<float>(unit_height) * game_setup.unit_size}, 2.0, COLOR_UI_DARK);
   }
   for (int i = 0; i <= unit_height; i++) {
-    DrawLineEx({0.f, static_cast<float>(game_setup.unit_size) * i}, {static_cast<float>(unit_width) * game_setup.unit_size, static_cast<float>(game_setup.unit_size) * i}, 2.0, COLOR_RED);
+    DrawLineEx({0.f, static_cast<float>(game_setup.unit_size) * i}, {static_cast<float>(unit_width) * game_setup.unit_size, static_cast<float>(game_setup.unit_size) * i}, 2.0, COLOR_UI_DARK);
   }
 
   EndTextureMode();

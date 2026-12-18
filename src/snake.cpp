@@ -17,6 +17,7 @@ void Snake::reset(Map &map) {
 
   grow_length = 2;
   dir = DIR_NORTH;
+  ammo = 5;
 }
 
 void Snake::update(GameContext &ctx) {
@@ -33,11 +34,11 @@ void Snake::draw(const GameContext &ctx) const {
     Rectangle rec{pos.x, pos.y, static_cast<float>(ctx.setup.unit_size), static_cast<float>(ctx.setup.unit_size)};
 
     if (is_head) {
-      DrawRectangleRec(rec, COLOR_BROWN);
+      DrawRectangleRec(rec, COLOR_SNAKE);
       DrawTextureRec(asset_manager.image(AssetImage::Head), rec, pos, WHITE);
     } else {
-      DrawRectangleLinesEx(rec, 4, COLOR_BROWN);
-      DrawRectangleRec({static_cast<float>(unit.x) * ctx.setup.unit_size + 8, static_cast<float>(unit.y) * ctx.setup.unit_size + 8, static_cast<float>(ctx.setup.unit_size) - 16, static_cast<float>(ctx.setup.unit_size) - 16}, COLOR_BROWN);
+      DrawRectangleLinesEx(rec, 4, COLOR_SNAKE);
+      DrawRectangleRec({static_cast<float>(unit.x) * ctx.setup.unit_size + 8, static_cast<float>(unit.y) * ctx.setup.unit_size + 8, static_cast<float>(ctx.setup.unit_size) - 16, static_cast<float>(ctx.setup.unit_size) - 16}, COLOR_SNAKE);
     }
 
     is_head = false;

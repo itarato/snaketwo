@@ -27,7 +27,7 @@ struct Snake {
   Repeater move_repeater{0.2};
   Timeout booster_delay{0.3};
   bool just_entered_portal{false};
-  int ammo{5};
+  int ammo;
 
   void update_moving(GameContext &ctx);
   void update_pushboxes(GameContext &ctx);

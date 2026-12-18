@@ -24,7 +24,7 @@ void App::run() {
     update();
 
     BeginDrawing();
-    ClearBackground(COLOR_ALMOND);
+    ClearBackground(COLOR_UI_BACKGROUND);
 
     draw();
 
