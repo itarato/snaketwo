@@ -2,6 +2,7 @@
 
 #include <cstdlib>
 
+#include "effects.h"
 #include "game_context.h"
 #include "game_setup.h"
 #include "snake.h"
@@ -141,9 +142,12 @@ bool Map::out_of_map(VectorInt2 coord) const {
   return coord.x < 0 || coord.y < 0 || coord.x >= unit_width || coord.y >= unit_height;
 }
 
-bool Map::check_obstacle_hit_and_destroy(VectorInt2 coord) {
+bool Map::check_obstacle_hit_and_destroy(VectorInt2 coord, GameContext &ctx) {
   if (!obstacles.contains(coord)) return false;
 
   obstacles.extract(coord);
+  asset_manager.play_sound(AssetSound::Explosion);
+  ctx.interactors.push_back(std::make_shared<Explosion>(coord));
+
   return true;
 }

@@ -4,6 +4,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <functional>
+#include <memory>
 
 #include "raylib.h"
 
@@ -124,4 +125,10 @@ template<typename T>
   requires std::derived_from<T, Removable>
 void remove_removable(std::vector<T> &items) {
   std::erase_if(items, [](const auto &e) { return e.removable(); });
+}
+
+template<typename T>
+  requires std::derived_from<T, Removable>
+void remove_removable_sptr(std::vector<std::shared_ptr<T>> &items) {
+  std::erase_if(items, [](const auto &e) { return e->removable(); });
 }

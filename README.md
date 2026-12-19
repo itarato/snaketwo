@@ -13,4 +13,15 @@ Feature request:
 
 Todo
 
-- Swallow animation
+- Obstable limit (ratio to map)
+- Decreaser limit (ratio to map)
+- Map free coord to exclude all (portal, pushbox, etc)
+- Levels
+- Shooting starts in front of the snake
+- Animations
+  - eat
+  - decrease
+  - win
+  - ammo
+  - obstacle destroy
+  - shoot

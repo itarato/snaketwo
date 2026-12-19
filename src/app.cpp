@@ -48,7 +48,7 @@ void App::update() {
   }
 
   for (const auto &event : bus.get_events()) {
-    if (event.kind == EventKind::GameTransitionOver) {
+    if (event.kind == EventKind::TransitionOver) {
       state = AppState::Game;
       game.reset();
     }

@@ -5,10 +5,10 @@
 
 #include "fog_of_war.h"
 #include "game_setup.h"
+#include "interactor.h"
 #include "map.h"
 #include "mod.h"
 #include "snake.h"
-#include "transition.h"
 
 constexpr int TOOLBAR_HEIGHT{46};
 constexpr int TOOLBAR_PADDING{16};
@@ -38,7 +38,7 @@ struct Game {
   int score;
   bool paused;
   std::vector<std::shared_ptr<Mod>> mods{};
-  std::shared_ptr<Transition> transition{nullptr};
+  std::vector<std::shared_ptr<Interactor>> interactors{};
   GameState state{GameState::Active};
   FogOfWar fog_of_war{};
   Camera2D camera{};

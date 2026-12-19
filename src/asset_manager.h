@@ -13,6 +13,8 @@ enum class AssetSound {
   Zupp,
   Pimbum,
   Muit,
+  Explosion,
+  NoAmmo,
 };
 
 enum class AssetImage {

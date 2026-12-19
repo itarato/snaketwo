@@ -12,7 +12,7 @@
 void Snake::reset(Map &map) {
   body.clear();
 
-  body.emplace_back(map.get_unit_width() / 2, map.get_unit_width() / 2);
+  body.emplace_back(map.get_unit_width() / 2, map.get_unit_height() / 2);
   // body.emplace_back(0, i);
 
   grow_length = 2;
@@ -179,9 +179,12 @@ void Snake::update_eating(GameContext &ctx) {
 }
 
 void Snake::update_shooting(GameContext &ctx) {
-  if (ammo <= 0) return;
-
   if (IsKeyPressed(KEY_SPACE)) {
+    if (ammo <= 0) {
+      asset_manager.play_sound(AssetSound::NoAmmo);
+      return;
+    }
+
     ctx.map.add_projectile(Projectile(body.front(), dir));
     ammo--;
     asset_manager.play_sound(AssetSound::Pew);

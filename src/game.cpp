@@ -4,6 +4,7 @@
 #include <utility>
 
 #include "asset_manager.h"
+#include "effects.h"
 #include "event_bus.h"
 #include "game_context.h"
 #include "mods/consumable_mod.h"
@@ -12,6 +13,7 @@
 #include "mods/pushbox_mod.h"
 #include "pushbox_handler.h"
 #include "raylib.h"
+#include "util.h"
 
 void Game::reset() {
   camera.zoom = 1.0;
@@ -28,6 +30,8 @@ void Game::reset() {
   mods.push_back(std::make_shared<ObstacleMod>());
   mods.push_back(std::make_shared<PortalMod>());
   mods.push_back(std::make_shared<PushBoxMod>());
+
+  interactors.clear();
 
   SetWindowSize(map_width(), map_height() + TOOLBAR_HEIGHT);
 
@@ -50,20 +54,12 @@ void Game::update() {
 
   if (paused) return;
 
-  GameContext ctx{map, snake, setup};
+  GameContext ctx{map, snake, setup, interactors};
 
-  for (auto &interaction : mods) {
-    interaction->update(ctx);
-  }
+  for (auto &mod : mods) mod->update(ctx);
+  for (auto &interactor : interactors) interactor->update(ctx);
 
-  if (transition != nullptr) {
-    transition->update(ctx);
-
-    if (transition->removable()) {
-      transition = nullptr;
-      bus.send(Event{.kind = EventKind::GameTransitionOver});
-    }
-  }
+  remove_removable_sptr(interactors);
 
   if (state == GameState::PostActiveWait) return;
 
@@ -83,13 +79,13 @@ void Game::update() {
     if (event.kind == EventKind::SnakeDied) {
       state = GameState::PostActiveWait;
       asset_manager.play_sound(AssetSound::Bang);
-      transition = std::make_shared<SimpleScan>();
+      interactors.push_back(std::make_shared<SimpleScan>());
     }
   }
 }
 
 void Game::draw() const {
-  const GameContext ctx{const_cast<Map &>(map), const_cast<Snake &>(snake), const_cast<GameSetup &>(setup)};
+  const GameContext ctx{const_cast<Map &>(map), const_cast<Snake &>(snake), const_cast<GameSetup &>(setup), const_cast<std::vector<std::shared_ptr<Interactor>> &>(interactors)};
 
   BeginMode2D(camera);
 
@@ -100,9 +96,9 @@ void Game::draw() const {
     fog_of_war.draw(ctx);
   }
 
-  EndMode2D();
+  for (const auto &interactor : interactors) interactor->draw(ctx);
 
-  if (transition != nullptr) transition->draw(ctx);
+  EndMode2D();
 
   draw_toolbar(ctx);
 }
