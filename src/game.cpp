@@ -32,6 +32,7 @@ void Game::reset() {
   setup.reset();
 
   SetWindowSize(map_width(), map_height() + TOOLBAR_HEIGHT);
+  SetWindowPosition((GetMonitorWidth(GetCurrentMonitor()) - GetScreenWidth()) / 2, (GetMonitorHeight(GetCurrentMonitor()) - GetScreenHeight()) / 2);
 
   fog_of_war.reset(1, {map.get_unit_width(), map.get_unit_height()}, 3);
 }
@@ -81,7 +82,7 @@ void Game::update() {
   if (level.goal->is_goal_reached(ctx)) {
     current_level = (current_level + 1) % level_manager.levels.size();
     state = GameState::PostActiveWait;
-    interactors.push_back(std::make_shared<SimpleScan>());
+    interactors.push_back(std::make_shared<ModTransition>());
   }
 }
 

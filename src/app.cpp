@@ -7,7 +7,7 @@
 #include "util.h"
 
 void App::init() {
-  SetConfigFlags(FLAG_WINDOW_UNDECORATED | FLAG_BORDERLESS_WINDOWED_MODE);
+  SetConfigFlags(0 /* | FLAG_WINDOW_UNDECORATED | FLAG_BORDERLESS_WINDOWED_MODE */);
 
   InitWindow(config.window_width, config.window_height, "Snake Two");
   InitAudioDevice();

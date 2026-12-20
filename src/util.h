@@ -100,10 +100,11 @@ struct Removable {
 
 struct Stopwatch {
   Stopwatch() {
-    start_time = GetTime();
+    reset();
   }
 
   double elapsed() const;
+  void reset() { start_time = GetTime(); }
 
   private:
   double start_time;

@@ -42,7 +42,7 @@ struct LevelManager {
   std::vector<LevelMaker> levels{};
 
   LevelManager() {
-    levels.emplace_back(std::make_shared<LevelGoal__SnakeLength>(16, "Reach length of 16"));
+    levels.emplace_back(std::make_shared<LevelGoal__SnakeLength>(8, "Reach length of 8"));
     levels[0].map_size = VectorInt2{24, 12};
     levels[0].mods.emplace_back(std::make_shared<SameCountConsumableMod>(ConsumableKind::Increaser, 1, 2, 4));
 

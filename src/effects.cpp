@@ -42,6 +42,50 @@ void SimpleScan::draw(const GameContext &ctx) const {
   }
 }
 
+// MOD TRANSITION /////////////////////////////////////////////////////////////
+
+constexpr int MOD_TRANSITION_MOD{32};
+constexpr double MOD_TRANSITION_LIFETIME{0.03};
+
+void ModTransition::update(GameContext &ctx) {
+  int curr_mod = static_cast<int>(stopwatch.elapsed() / MOD_TRANSITION_LIFETIME);
+
+  if (is_phase_start) {
+    if (curr_mod >= MOD_TRANSITION_MOD) {
+      is_phase_start = false;
+      stopwatch.reset();
+    }
+  } else {
+    if (curr_mod >= MOD_TRANSITION_MOD) {
+      bus.send(Event{.kind = EventKind::TransitionOver, .data_int = 0});
+      mark_removable();
+    }
+  }
+}
+
+void ModTransition::draw(const GameContext &ctx) const {
+  int unit_size = ctx.setup.unit_size;
+
+  for (int y = 0; y < ctx.map.get_unit_height(); y++) {
+    for (int x = 0; x < ctx.map.get_unit_width(); x++) {
+      int tile_mod = (y * x) % MOD_TRANSITION_MOD;
+      int curr_mod = static_cast<int>(stopwatch.elapsed() / MOD_TRANSITION_LIFETIME);
+
+      bool should_draw{false};
+
+      if (is_phase_start) {
+        should_draw = tile_mod < curr_mod;
+      } else {
+        should_draw = tile_mod > curr_mod;
+      }
+
+      if (should_draw) {
+        DrawRectangleRec({1.f * x * unit_size, 1.f * y * unit_size, 1.f * unit_size, 1.f * unit_size}, GOLD);
+      }
+    }
+  }
+}
+
 // EXPLOSION //////////////////////////////////////////////////////////////////
 
 void Explosion::update(GameContext &) {

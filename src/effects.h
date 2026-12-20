@@ -20,6 +20,17 @@ struct SimpleScan : Interactor {
   Stopwatch stopwatch{};
 };
 
+struct ModTransition : Interactor {
+  ModTransition() = default;
+
+  void update(GameContext &ctx);
+  void draw(const GameContext &ctx) const;
+
+  private:
+  Stopwatch stopwatch{};
+  bool is_phase_start{true};
+};
+
 struct Explosion : Interactor {
   Explosion(VectorInt2 coord) : Interactor(), coord(coord) {};
 
