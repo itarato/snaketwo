@@ -16,28 +16,22 @@
 #include "util.h"
 
 void Game::reset() {
-  camera.zoom = 1.0;
-  camera.rotation = 0.0;
-  camera.target = {0.0, 0.0};
-  camera.offset = {MAP_BORDER_WIDTH, MAP_BORDER_WIDTH};
-
-  map.reset(setup);
-  snake.reset(map);
-  setup.reset();
-
   mods.clear();
-  mods.push_back(std::make_shared<ConsumableMod>());
-  mods.push_back(std::make_shared<ObstacleMod>());
-  mods.push_back(std::make_shared<PortalMod>());
-  mods.push_back(std::make_shared<PushBoxMod>());
-
   interactors.clear();
-
-  SetWindowSize(map_width(), map_height() + TOOLBAR_HEIGHT);
 
   score = 0;
   paused = false;
   state = GameState::Active;
+
+  auto &level = level_manager.levels.at(current_level);
+  fog_of_war_enabled = level.has_fog_of_war;
+  mods = level.mods;
+
+  map.reset(setup, level.map_size);
+  snake.reset(map);
+  setup.reset();
+
+  SetWindowSize(map_width(), map_height() + TOOLBAR_HEIGHT);
 
   fog_of_war.reset(1, {map.get_unit_width(), map.get_unit_height()}, 3);
 }

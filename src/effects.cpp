@@ -15,7 +15,7 @@ void SimpleScan::update(GameContext &ctx) {
   int lhs = std::max(static_cast<int>(std::floor((t - SIMPLE_SCAN_LIFETIME) / SIMPLE_SCAN_RATE)), 0);
 
   if (lhs >= line_count) {
-    bus.send(Event{.kind = EventKind::TransitionOver});
+    bus.send(Event{.kind = EventKind::TransitionOver, .data_int = 0});
     mark_removable();
     return;
   }
@@ -44,7 +44,7 @@ void SimpleScan::draw(const GameContext &ctx) const {
 
 // EXPLOSION //////////////////////////////////////////////////////////////////
 
-void Explosion::update(GameContext &ctx) {
+void Explosion::update(GameContext &) {
   if (timeout.is_timed_out()) mark_removable();
 }
 

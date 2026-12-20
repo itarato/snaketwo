@@ -7,7 +7,7 @@
 
 constexpr int PUSHBOX_MARK_FONT_SIZE{20};
 
-void PushBox::update(GameContext &ctx) {
+void PushBox::update(GameContext &) {
 }
 
 void PushBox::draw(const GameContext &ctx) const {

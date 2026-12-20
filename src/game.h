@@ -6,6 +6,7 @@
 #include "fog_of_war.h"
 #include "game_setup.h"
 #include "interactor.h"
+#include "level.h"
 #include "map.h"
 #include "mod.h"
 #include "snake.h"
@@ -21,7 +22,12 @@ enum class GameState {
 struct GameContext;
 
 struct Game {
-  Game() = default;
+  Game() {
+    camera.zoom = 1.0;
+    camera.rotation = 0.0;
+    camera.target = {0.0, 0.0};
+    camera.offset = {MAP_BORDER_WIDTH, MAP_BORDER_WIDTH};
+  }
 
   Game(const Game &) = delete;
   Game &operator=(const Game &) = delete;
@@ -43,6 +49,8 @@ struct Game {
   FogOfWar fog_of_war{};
   Camera2D camera{};
   bool fog_of_war_enabled{false};
+  LevelManager level_manager{};
+  int current_level{0};
 
   void draw_toolbar(const GameContext &ctx) const;
   constexpr int map_width() const;

@@ -30,7 +30,7 @@ struct Map {
     background_texture = LoadRenderTexture(1, 1);
   }
 
-  void reset(GameSetup const &game_setup);
+  void reset(GameSetup const &game_setup, VectorInt2 size);
   void update(GameContext &ctx);
   void draw(const GameContext &ctx) const;
   int get_unit_width() const;

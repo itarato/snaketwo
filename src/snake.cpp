@@ -149,9 +149,6 @@ void Snake::update_moving(GameContext &ctx) {
   }
 }
 
-void Snake::update_pushboxes(GameContext &ctx) {
-}
-
 void Snake::update_eating(GameContext &ctx) {
   if (ctx.map.has_food(body.front())) {
     Consumable consumable = ctx.map.consume_at(body.front());

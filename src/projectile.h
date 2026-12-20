@@ -12,5 +12,5 @@ struct Projectile : Removable {
   private:
   VectorInt2 coord;
   int dir;
-  Repeater move_repeater{0.1};
+  Repeater move_repeater{0.02};
 };

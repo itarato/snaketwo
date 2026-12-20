@@ -3,7 +3,7 @@
 #include "asset_manager.h"
 #include "raylib.h"
 
-void Consumable::update(GameContext &ctx) {}
+void Consumable::update(GameContext &) {}
 
 void Consumable::draw(const GameContext &ctx) const {
   int unit_size = ctx.setup.unit_size;

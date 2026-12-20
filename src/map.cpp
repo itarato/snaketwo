@@ -6,8 +6,12 @@
 #include "game_context.h"
 #include "game_setup.h"
 #include "snake.h"
+#include "util.h"
 
-void Map::reset(GameSetup const &game_setup) {
+void Map::reset(GameSetup const &game_setup, VectorInt2 size) {
+  unit_width = size.x;
+  unit_height = size.y;
+
   consumables.clear();
   obstacles.clear();
   portals.clear();
@@ -58,7 +62,7 @@ void Map::add_random_obstacle(GameContext &ctx) {
   obstacles.emplace(maybe_coord.value(), Obstacle{maybe_coord.value()});
 }
 
-void Map::add_portal(GameContext &ctx, VectorInt2 lhs, VectorInt2 rhs) {
+void Map::add_portal(GameContext &, VectorInt2 lhs, VectorInt2 rhs) {
   portals.emplace_back(lhs, rhs);
 }
 

@@ -30,7 +30,6 @@ struct Snake {
   int ammo;
 
   void update_moving(GameContext &ctx);
-  void update_pushboxes(GameContext &ctx);
   void update_eating(GameContext &ctx);
   void update_shooting(GameContext &ctx);
 };

@@ -8,7 +8,7 @@ bool Obstacle::enabled() const {
   return enable_timeout.is_timed_out();
 }
 
-void Obstacle::update(GameContext &ctx) {
+void Obstacle::update(GameContext &) {
 }
 
 void Obstacle::draw(const GameContext &ctx) const {
