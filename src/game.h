@@ -13,8 +13,11 @@
 
 constexpr int TOOLBAR_HEIGHT{46};
 constexpr int TOOLBAR_PADDING{16};
+constexpr int LEVEL_TITLE_FONT_SIZE{20};
+constexpr int LEVEL_TITLE_BGR_PADDING{16};
 
 enum class GameState {
+  LevelTitle,
   Active,
   PostActiveWait,
 };
@@ -45,12 +48,13 @@ struct Game {
   bool paused;
   std::vector<std::shared_ptr<Mod>> mods{};
   std::vector<std::shared_ptr<Interactor>> interactors{};
-  GameState state{GameState::Active};
+  GameState state{GameState::LevelTitle};
   FogOfWar fog_of_war{};
   Camera2D camera{};
   bool fog_of_war_enabled{false};
   LevelManager level_manager{};
   int current_level{0};
+  Timeout level_title_timeout{2.0};
 
   void draw_toolbar(const GameContext &ctx) const;
   constexpr int map_width() const;

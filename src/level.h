@@ -11,14 +11,16 @@
 #include "util.h"
 
 struct LevelGoal {
-  LevelGoal() = default;
+  std::string title{};
+
+  LevelGoal(std::string title) : title(title) {}
   ~LevelGoal() = default;
 
   virtual bool is_goal_reached(const GameContext &ctx) const = 0;
 };
 
 struct LevelGoal__SnakeLength : LevelGoal {
-  LevelGoal__SnakeLength(size_t length, std::string title) : LevelGoal(), length(length), title(title) {}
+  LevelGoal__SnakeLength(size_t length, std::string title) : LevelGoal(title), length(length) {}
 
   bool is_goal_reached(const GameContext &ctx) const {
     return ctx.snake.length() >= length;
@@ -26,7 +28,6 @@ struct LevelGoal__SnakeLength : LevelGoal {
 
   private:
   size_t length;
-  std::string title{};
 };
 
 struct LevelMaker {
@@ -42,7 +43,7 @@ struct LevelManager {
   std::vector<LevelMaker> levels{};
 
   LevelManager() {
-    levels.emplace_back(std::make_shared<LevelGoal__SnakeLength>(8, "Reach length of 8"));
+    levels.emplace_back(std::make_shared<LevelGoal__SnakeLength>(16, "Reach length of 16"));
     levels[0].map_size = VectorInt2{24, 12};
     levels[0].mods.emplace_back(std::make_shared<SameCountConsumableMod>(ConsumableKind::Increaser, 1, 2, 4));
 

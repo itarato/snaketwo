@@ -21,7 +21,8 @@ void Game::reset() {
 
   score = 0;
   paused = false;
-  state = GameState::Active;
+  level_title_timeout.reset();
+  state = GameState::LevelTitle;
 
   auto &level = level_manager.levels.at(current_level);
   fog_of_war_enabled = level.has_fog_of_war;
@@ -57,6 +58,10 @@ void Game::update() {
   remove_removable_sptr(interactors);
 
   if (state == GameState::PostActiveWait) return;
+  if (state == GameState::LevelTitle) {
+    if (level_title_timeout.is_timed_out()) state = GameState::Active;
+    return;
+  }
 
   map.update(ctx);
   snake.update(ctx);
@@ -101,6 +106,21 @@ void Game::draw() const {
   for (const auto &interactor : interactors) interactor->draw(ctx);
 
   EndMode2D();
+
+
+  if (state == GameState::LevelTitle) {
+    const auto &level = level_manager.levels.at(current_level);
+    int title_width = MeasureText(level.goal->title.c_str(), LEVEL_TITLE_FONT_SIZE);
+    int bgr_width = title_width + LEVEL_TITLE_BGR_PADDING * 2 + (level_title_timeout.percentage() * 20.f);
+    int bgr_height = LEVEL_TITLE_FONT_SIZE + LEVEL_TITLE_BGR_PADDING * 2 + (level_title_timeout.percentage() * 5.f);
+
+    DrawRectanglePro(
+            {0.5f * GetScreenWidth(), 0.5f * GetScreenHeight(), 1.f * bgr_width, 1.f * bgr_height},
+            {0.5f * bgr_width, 0.5f * bgr_height},
+            level_title_timeout.percentage() * 3.f,
+            COLOR_UI_DARK);
+    DrawText(level.goal->title.c_str(), (GetScreenWidth() - title_width) / 2, (GetScreenHeight() - LEVEL_TITLE_FONT_SIZE) / 2, LEVEL_TITLE_FONT_SIZE, COLOR_UI_TEXT);
+  }
 
   draw_toolbar(ctx);
 }
