@@ -76,6 +76,13 @@ void Game::update() {
       interactors.push_back(std::make_shared<SimpleScan>());
     }
   }
+
+  auto &level = level_manager.levels.at(current_level);
+  if (level.goal->is_goal_reached(ctx)) {
+    current_level = (current_level + 1) % level_manager.levels.size();
+    state = GameState::PostActiveWait;
+    interactors.push_back(std::make_shared<SimpleScan>());
+  }
 }
 
 void Game::draw() const {
