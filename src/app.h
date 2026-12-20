@@ -19,7 +19,7 @@ struct App {
     CloseWindow();
   }
 
-  void init();
+  void init(const int start_level);
   void run();
 
   private:

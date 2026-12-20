@@ -6,7 +6,7 @@
 #include "raylib.h"
 #include "util.h"
 
-void App::init() {
+void App::init(const int start_level) {
   SetConfigFlags(0 /* | FLAG_WINDOW_UNDECORATED | FLAG_BORDERLESS_WINDOWED_MODE */);
 
   InitWindow(config.window_width, config.window_height, "Snake Two");
@@ -16,6 +16,7 @@ void App::init() {
 
   asset_manager.init();
 
+  game.set_start_level(start_level);
   reset();
 }
 

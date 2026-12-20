@@ -20,7 +20,7 @@ debug: exe
 run:
 	$(MAKE) clean
 	$(MAKE) exe
-	./$(BIN)
+	./$(BIN) $(ARGS)
 
 compile:
 	$(MAKE) clean

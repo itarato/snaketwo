@@ -29,7 +29,7 @@ void Game::reset() {
   mods = level.mods;
 
   map.reset(setup, level.map_size);
-  snake.reset(map);
+  snake.reset(map, level.snake_size);
   setup.reset();
 
   SetWindowSize(map_width(), map_height() + TOOLBAR_HEIGHT);

@@ -39,6 +39,7 @@ struct Game {
   void deinit();
   void update();
   void draw() const;
+  void set_start_level(const int i) { current_level = i; }
 
   private:
   Map map{};
