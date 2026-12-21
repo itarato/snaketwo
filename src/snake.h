@@ -10,7 +10,7 @@ struct GameSetup;
 struct Map;
 
 struct Snake {
-  void reset(Map &map, int init_length);
+  void reset(Map &map, int init_length, int grow_length);
   void update(GameContext &ctx);
   void draw(const GameContext &ctx) const;
   bool is_coord_on_body(VectorInt2 &coord) const;
@@ -19,7 +19,6 @@ struct Snake {
   VectorInt2 head() const;
   void mark_dead(const char *reason);
   constexpr size_t length() const { return body.size(); }
-  constexpr size_t predicted_length() const { return body.size() + grow_length; }
   void clear_state();
 
   private:

@@ -27,7 +27,7 @@ struct LevelGoal__SnakeLength : LevelGoal {
     if (is_gte) {
       return ctx.snake.length() >= length;
     } else {
-      return ctx.snake.predicted_length() <= length;
+      return ctx.snake.length() <= length;
     }
   }
 

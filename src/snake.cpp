@@ -9,12 +9,14 @@
 #include "game_setup.h"
 #include "map.h"
 
-void Snake::reset(Map &map, int init_length) {
+void Snake::reset(Map &map, int init_length, int grow_length) {
   clear_state();
 
-  body.emplace_back(map.get_unit_width() / 2, map.get_unit_height() / 2);
+  for (int i = 0; i < init_length; i++) {
+    body.emplace_back(map.get_unit_width() / 2, map.get_unit_height() / 2 + i);
+  }
 
-  grow_length = init_length - 1;
+  this->grow_length = grow_length;
   dir = DIR_NORTH;
   ammo = 5;
 }
