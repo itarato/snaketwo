@@ -9,16 +9,20 @@
 #include "util.h"
 
 void Map::reset(GameSetup const &game_setup, VectorInt2 size) {
+  clear_state();
+
   unit_width = size.x;
   unit_height = size.y;
 
+  reload_background(game_setup);
+}
+
+void Map::clear_state() {
   consumables.clear();
   obstacles.clear();
   portals.clear();
   projectiles.clear();
   pushboxes.clear();
-
-  reload_background(game_setup);
 }
 
 void Map::update(GameContext &ctx) {

@@ -20,6 +20,7 @@ struct Snake {
   void mark_dead(const char *reason);
   constexpr size_t length() const { return body.size(); }
   constexpr size_t predicted_length() const { return body.size() + grow_length; }
+  void clear_state();
 
   private:
   int dir;

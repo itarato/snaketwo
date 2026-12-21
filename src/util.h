@@ -16,7 +16,7 @@ constexpr Color COLOR_UI_DARK{DARKBLUE};
 constexpr Color COLOR_UI_TEXT{RAYWHITE};
 constexpr Color COLOR_PUSHBOX{DARKGREEN};
 constexpr Color COLOR_PUSHBOX_CONTRAST{WHITE};
-constexpr Color COLOR_CONSUMABLE_INC{MAROON};
+constexpr Color COLOR_CONSUMABLE_INC{RED};
 constexpr Color COLOR_CONSUMABLE_DEC{BLUE};
 constexpr Color COLOR_CONSUMABLE_AMMO{VIOLET};
 constexpr Color COLOR_OBSTACLE{BLACK};
@@ -24,6 +24,8 @@ constexpr Color COLOR_SNAKE{MAROON};
 constexpr Color COLOR_BULLET{PINK};
 constexpr Color COLOR_PORTAL{DARKBROWN};
 constexpr Color COLOR_PORTAL_CONTRAST{BEIGE};
+constexpr Color COLOR_GAME_TITLE_VICTORY{ORANGE};
+constexpr Color COLOR_GAME_TITLE_DEATH{BLACK};
 
 constexpr int RAND_FINDER_MAX_TRY{16};
 

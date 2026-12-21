@@ -51,6 +51,7 @@ struct Map {
   bool check_obstacle_hit_and_destroy(VectorInt2 coord, GameContext &ctx);
   constexpr const std::unordered_map<VectorInt2, Consumable> &get_consumables() const { return consumables; }
   constexpr const std::vector<Portal> &get_portals() const { return portals; }
+  void clear_state();
 
   private:
   int unit_width{32};
