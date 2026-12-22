@@ -25,6 +25,7 @@ void Game::reset() {
   change_state(GameState::ShowLevelTitle);
 
   auto &level = level_manager.levels.at(current_level);
+  level.goal->reset();
   fog_of_war_enabled = level.has_fog_of_war;
   mods = level.mods;
   map.is_wrapping_mode = level.is_wrapping_mode;
@@ -116,7 +117,7 @@ void Game::draw() const {
 
   if (state == GameState::ShowLevelTitle) {
     const auto &level = level_manager.levels.at(current_level);
-    draw_title(level.goal->title.c_str(), level_title_timeout, COLOR_UI_DARK);
+    draw_title(level.title.c_str(), level_title_timeout, COLOR_UI_DARK);
   }
 
   if (state == GameState::GameOverWait) {
@@ -164,6 +165,7 @@ void Game::change_state(GameState new_state) {
       break;
 
     case GameState::Play:
+      level_manager.levels[current_level].goal->reset();
       break;
 
     case GameState::ShowLevelTitle:
