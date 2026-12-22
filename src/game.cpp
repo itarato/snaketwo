@@ -79,10 +79,6 @@ void Game::update() {
   }
 
   for (const auto &event : bus.get_events()) {
-    if (event.kind == EventKind::SnakeConsumeFood) {
-      score += event.data_int;
-    }
-
     if (event.kind == EventKind::SnakeDied) {
       is_victory = false;
       change_state(GameState::GameOverWait);

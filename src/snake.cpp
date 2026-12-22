@@ -84,6 +84,10 @@ void Snake::update_moving(GameContext &ctx) {
 
   if (move_is_scheduled || did_turn) {
     VectorInt2 new_coord = VectorInt2(body.front().x + DIR_OFFSETS[dir][0], body.front().y + DIR_OFFSETS[dir][1]);
+    if (ctx.map.is_wrapping_mode) {
+      new_coord.x = (new_coord.x + ctx.map.get_unit_width()) % ctx.map.get_unit_width();
+      new_coord.y = (new_coord.y + ctx.map.get_unit_height()) % ctx.map.get_unit_height();
+    }
 
     if (just_entered_portal) {
       // Prevent looping on portals.
@@ -162,6 +166,7 @@ void Snake::update_eating(GameContext &ctx) {
       case ConsumableKind::Increaser:
         grow_length += consumable.get_value();
         asset_manager.play_sound(AssetSound::Blip);
+        ctx.score += consumable.get_value();
         break;
       case ConsumableKind::Decreaser:
         grow_length -= consumable.get_value();
@@ -175,8 +180,6 @@ void Snake::update_eating(GameContext &ctx) {
         PANIC("Unexpected consumable kind");
         break;
     };
-
-    bus.send(Event{.kind = EventKind::SnakeConsumeFood, .data_int = consumable.get_value()});
   }
 }
 

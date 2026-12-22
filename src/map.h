@@ -25,6 +25,7 @@ struct Map {
   std::vector<Portal> portals{};
   std::vector<Projectile> projectiles{};
   std::vector<PushBox> pushboxes{};
+  bool is_wrapping_mode{true};
 
   Map() {
     background_texture = LoadRenderTexture(1, 1);

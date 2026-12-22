@@ -15,6 +15,7 @@ void Projectile::update(GameContext &ctx) {
     }
 
     if (ctx.map.check_obstacle_hit_and_destroy(new_coord, ctx)) {
+      ctx.score++;
       mark_removable();
       return;
     }

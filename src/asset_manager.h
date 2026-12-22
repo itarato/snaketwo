@@ -25,6 +25,7 @@ enum class AssetImage {
   Portal,
   Move,
   Obstacle,
+  SideArrow,
 };
 
 struct AssetManager {
