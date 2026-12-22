@@ -53,7 +53,7 @@ struct LevelMaker {
   VectorInt2 map_size{32, 32};
   int snake_size{3};
   std::shared_ptr<LevelGoal> goal;
-  bool is_wrapping_mode{true};
+  bool is_wrapping_mode{false};
 
   LevelMaker(std::shared_ptr<LevelGoal> goal) : goal(goal) {}
 };

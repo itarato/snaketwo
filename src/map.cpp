@@ -101,30 +101,34 @@ Consumable Map::consume_at(VectorInt2 coord) {
 }
 
 void Map::reload_background(GameSetup const &game_setup) {
+  int unit_size = game_setup.unit_size;
+
   UnloadRenderTexture(background_texture);
-  background_texture = LoadRenderTexture((unit_width + 2) * game_setup.unit_size, (unit_height + 2) * game_setup.unit_size);
+  background_texture = LoadRenderTexture((unit_width + 2) * unit_size, (unit_height + 2) * unit_size);
 
   BeginTextureMode(background_texture);
 
   ClearBackground(BLANK);
 
   for (int i = 0; i <= unit_width; i++) {
-    DrawLineEx({static_cast<float>(game_setup.unit_size) * (i + 1), 1.f * game_setup.unit_size}, {static_cast<float>(game_setup.unit_size) * (i + 1), static_cast<float>(unit_height + 1) * game_setup.unit_size}, 2.0, Fade(COLOR_UI_DARK, 0.5f));
+    DrawLineEx({static_cast<float>(unit_size) * (i + 1), 1.f * unit_size}, {static_cast<float>(unit_size) * (i + 1), static_cast<float>(unit_height + 1) * unit_size}, 2.0, Fade(COLOR_UI_DARK, 0.5f));
   }
   for (int i = 0; i <= unit_height; i++) {
-    DrawLineEx({1.f * game_setup.unit_size, static_cast<float>(game_setup.unit_size) * (i + 1)}, {static_cast<float>(unit_width + 1) * game_setup.unit_size, static_cast<float>(game_setup.unit_size) * (i + 1)}, 2.0, Fade(COLOR_UI_DARK, 0.5f));
+    DrawLineEx({1.f * unit_size, static_cast<float>(unit_size) * (i + 1)}, {static_cast<float>(unit_width + 1) * unit_size, static_cast<float>(unit_size) * (i + 1)}, 2.0, Fade(COLOR_UI_DARK, 0.5f));
   }
 
   if (is_wrapping_mode) {
     for (int i = 0; i < unit_width; i++) {
-      DrawTextureEx(asset_manager.image(AssetImage::SideArrow), {1.f * game_setup.unit_size * (i + 1), 0.f}, 0.f, 1.f, WHITE);
-      DrawTextureEx(asset_manager.image(AssetImage::SideArrow), {1.f * game_setup.unit_size * (i + 2), 1.f * game_setup.unit_size * (unit_height + 2)}, 180.f, 1.f, WHITE);
+      DrawTextureEx(asset_manager.image(AssetImage::SideArrow), {1.f * unit_size * (i + 1), 0.f}, 0.f, 1.f, WHITE);
+      DrawTextureEx(asset_manager.image(AssetImage::SideArrow), {1.f * unit_size * (i + 2), 1.f * unit_size * (unit_height + 2)}, 180.f, 1.f, WHITE);
     }
     for (int i = 0; i < unit_height; i++) {
-      DrawTextureEx(asset_manager.image(AssetImage::SideArrow), {0.f, 1.f * game_setup.unit_size * (i + 2)}, 270.f, 1.f, WHITE);
-      DrawTextureEx(asset_manager.image(AssetImage::SideArrow), {1.f * game_setup.unit_size * (unit_width + 2), 1.f * game_setup.unit_size * (i + 1)}, 90.f, 1.f, WHITE);
+      DrawTextureEx(asset_manager.image(AssetImage::SideArrow), {0.f, 1.f * unit_size * (i + 2)}, 270.f, 1.f, WHITE);
+      DrawTextureEx(asset_manager.image(AssetImage::SideArrow), {1.f * unit_size * (unit_width + 2), 1.f * unit_size * (i + 1)}, 90.f, 1.f, WHITE);
     }
   } else {
+    static const int border_size{4};
+    DrawRectangleLinesEx(Rectangle{-1.f * border_size + unit_size, -1.f * border_size + unit_size, static_cast<float>(unit_width) * unit_size + (border_size * 2.f), static_cast<float>(unit_height) * unit_size + (border_size * 2.f)}, border_size, BLACK);
   }
 
   EndTextureMode();

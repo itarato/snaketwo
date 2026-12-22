@@ -27,6 +27,7 @@ void Game::reset() {
   auto &level = level_manager.levels.at(current_level);
   fog_of_war_enabled = level.has_fog_of_war;
   mods = level.mods;
+  map.is_wrapping_mode = level.is_wrapping_mode;
 
   map.reset(setup, level.map_size);
   snake.reset(map, level.snake_size, 0);
