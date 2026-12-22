@@ -115,6 +115,8 @@ void Game::draw() const {
 
   EndMode2D();
 
+  draw_toolbar(ctx);
+
   if (state == GameState::ShowLevelTitle) {
     const auto &level = level_manager.levels.at(current_level);
     draw_title(level.title.c_str(), level_title_timeout, COLOR_UI_DARK);
@@ -127,8 +129,6 @@ void Game::draw() const {
       draw_title("Death", game_over_wait_timeout, COLOR_GAME_TITLE_DEATH);
     }
   }
-
-  draw_toolbar(ctx);
 }
 
 void Game::clear_state() {
@@ -184,6 +184,8 @@ void Game::draw_title(const char *title, const Timeout &timeout, const Color bgr
   int title_width = MeasureText(title, GAME_TITLE_FONT_SIZE);
   int bgr_width = title_width + GAME_TITLE_BGR_PADDING * 2 + (timeout.percentage() * 20.f);
   int bgr_height = GAME_TITLE_FONT_SIZE + GAME_TITLE_BGR_PADDING * 2 + (timeout.percentage() * 5.f);
+
+  DrawRectangle(0, 0, GetScreenWidth(), GetScreenHeight(), Fade(BLACK, 0.5f));
 
   DrawRectanglePro(
           {0.5f * GetScreenWidth(), 0.5f * GetScreenHeight(), 1.f * bgr_width, 1.f * bgr_height},

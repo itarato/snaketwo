@@ -44,19 +44,19 @@ void SimpleScan::draw(const GameContext &ctx) const {
 
 // MOD TRANSITION /////////////////////////////////////////////////////////////
 
-constexpr int MOD_TRANSITION_MOD{32};
 constexpr double MOD_TRANSITION_LIFETIME{0.03};
 
 void ModTransition::update(GameContext &ctx) {
+  int mod = std::min(ctx.map.get_unit_width(), ctx.map.get_unit_height());
   int curr_mod = static_cast<int>(stopwatch.elapsed() / MOD_TRANSITION_LIFETIME);
 
   if (is_phase_start) {
-    if (curr_mod >= MOD_TRANSITION_MOD) {
+    if (curr_mod >= mod) {
       is_phase_start = false;
       stopwatch.reset();
     }
   } else {
-    if (curr_mod >= MOD_TRANSITION_MOD) {
+    if (curr_mod >= mod) {
       bus.send(Event{.kind = EventKind::TransitionOver, .data_int = 0});
       mark_removable();
     }
@@ -64,11 +64,12 @@ void ModTransition::update(GameContext &ctx) {
 }
 
 void ModTransition::draw(const GameContext &ctx) const {
+  int mod = std::min(ctx.map.get_unit_width(), ctx.map.get_unit_height());
   int unit_size = ctx.setup.unit_size;
 
   for (int y = 0; y < ctx.map.get_unit_height(); y++) {
     for (int x = 0; x < ctx.map.get_unit_width(); x++) {
-      int tile_mod = (y * x) % MOD_TRANSITION_MOD;
+      int tile_mod = (y * x) % mod;
       int curr_mod = static_cast<int>(stopwatch.elapsed() / MOD_TRANSITION_LIFETIME);
 
       bool should_draw{false};
