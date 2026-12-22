@@ -42,3 +42,19 @@ struct Explosion : Interactor {
   Timeout timeout{0.5};
   Stopwatch stopwatch{};
 };
+
+struct Lightning : Interactor {
+  Lightning(VectorInt2 coord) : Interactor(), coord(coord) {
+    seed = rand() % 1000;
+  }
+
+  void update(GameContext &ctx);
+  void draw(const GameContext &ctx) const;
+
+  private:
+  VectorInt2 coord;
+  Repeater repeater{0.03};
+  std::vector<VectorInt2> units_list[4]{};
+  Timeout timeout{1.0};
+  unsigned int seed;
+};

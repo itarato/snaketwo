@@ -4,6 +4,7 @@
 
 #include "asset_manager.h"
 #include "consumable.h"
+#include "effects.h"
 #include "event_bus.h"
 #include "game_context.h"
 #include "game_setup.h"
@@ -112,6 +113,7 @@ void Snake::update_moving(GameContext &ctx) {
     }
 
     if (hit_something) {
+      ctx.interactors.push_back(std::make_shared<Lightning>(head()));
       mark_dead("hit rock");
       return;
     }

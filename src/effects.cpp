@@ -109,3 +109,33 @@ void Explosion::draw(const GameContext &ctx) const {
     }
   }
 }
+
+// LIGHTNING //////////////////////////////////////////////////////////////////
+
+void Lightning::update(GameContext &ctx) {
+  if (timeout.is_timed_out()) mark_removable();
+
+  if (repeater.update_and_check()) {
+    for (int i = 0; i < 4; i++) {
+      for (auto &coord : units_list[i]) {
+        int offs = rand() % 2;
+        int dir = (i + offs) % 4;
+        coord.x += DIR_OFFSETS[dir][0];
+        coord.y += DIR_OFFSETS[dir][1];
+      }
+      units_list[i].emplace_back(coord.x + DIR_OFFSETS[i][0], coord.y + DIR_OFFSETS[i][1]);
+    }
+  }
+}
+
+void Lightning::draw(const GameContext &ctx) const {
+  int unit_size = ctx.setup.unit_size;
+
+  for (const auto &units : units_list) {
+    for (const auto &unit : units) {
+      if (ctx.map.out_of_map(unit)) continue;
+
+      DrawRectangleRec({1.f * unit.x * unit_size, 1.f * unit.y * unit_size, 1.f * unit_size, 1.f * unit_size}, GOLD);
+    }
+  }
+}
