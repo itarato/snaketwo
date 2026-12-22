@@ -91,6 +91,11 @@ void Game::update() {
     current_level = (current_level + 1) % level_manager.levels.size();
     change_state(GameState::GameOverWait);
   }
+
+  if (level.goal->is_goal_failed(ctx)) {
+    is_victory = false;
+    change_state(GameState::GameOverWait);
+  }
 }
 
 void Game::draw() const {

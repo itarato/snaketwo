@@ -8,6 +8,7 @@
 #include "mod.h"
 #include "mods/consumable_mod.h"
 #include "mods/obstacle_mod.h"
+#include "mods/portal_mod.h"
 #include "snake.h"
 #include "util.h"
 
@@ -18,6 +19,7 @@ struct LevelGoal {
   ~LevelGoal() = default;
 
   virtual bool is_goal_reached(const GameContext &ctx) const = 0;
+  virtual bool is_goal_failed(const GameContext &ctx) const = 0;
 };
 
 struct LevelGoal__SnakeLength : LevelGoal {
@@ -29,6 +31,10 @@ struct LevelGoal__SnakeLength : LevelGoal {
     } else {
       return ctx.snake.length() <= length;
     }
+  }
+
+  bool is_goal_failed(const GameContext &) const {
+    return false;
   }
 
   private:
@@ -43,8 +49,57 @@ struct LevelGoal__Score : LevelGoal {
     return ctx.score >= score;
   }
 
+  bool is_goal_failed(const GameContext &) const {
+    return false;
+  }
+
   private:
   int score;
+};
+
+enum class LevelGoalTimeoutMode {
+  AchieveBefore,
+  SurviveAfter,
+};
+
+struct LevelGoal__Timeout : LevelGoal {
+  LevelGoal__Timeout(double t, LevelGoalTimeoutMode mode, std::string title) : LevelGoal(title), timeout(t), mode(mode) {}
+
+  bool is_goal_reached(const GameContext &) const {
+    if (mode == LevelGoalTimeoutMode::AchieveBefore) {
+      return !timeout.is_timed_out();
+    } else if (mode == LevelGoalTimeoutMode::SurviveAfter) {
+      return timeout.is_timed_out();
+    }
+  }
+
+  bool is_goal_failed(const GameContext &) const {
+    if (mode == LevelGoalTimeoutMode::AchieveBefore) {
+      return timeout.is_timed_out();
+    }
+
+    return false;
+  }
+
+  private:
+  Timeout timeout;
+  LevelGoalTimeoutMode mode;
+};
+
+struct LevelGoal__And : LevelGoal {
+  LevelGoal__And(std::shared_ptr<LevelGoal> lhs, std::shared_ptr<LevelGoal> rhs, std::string title) : LevelGoal(title), lhs(lhs), rhs(rhs) {}
+
+  bool is_goal_reached(const GameContext &ctx) const {
+    return lhs->is_goal_reached(ctx) && rhs->is_goal_reached(ctx);
+  }
+
+  bool is_goal_failed(const GameContext &ctx) const {
+    return lhs->is_goal_failed(ctx) || rhs->is_goal_failed(ctx);
+  }
+
+  private:
+  std::shared_ptr<LevelGoal> lhs;
+  std::shared_ptr<LevelGoal> rhs;
 };
 
 struct LevelMaker {
@@ -53,7 +108,7 @@ struct LevelMaker {
   VectorInt2 map_size{32, 32};
   int snake_size{3};
   std::shared_ptr<LevelGoal> goal;
-  bool is_wrapping_mode{false};
+  bool is_wrapping_mode{true};
 
   LevelMaker(std::shared_ptr<LevelGoal> goal) : goal(goal) {}
 };
@@ -80,5 +135,13 @@ struct LevelManager {
     levels[3].map_size = VectorInt2{20, 30};
     levels[3].mods.emplace_back(std::make_shared<SameCountConsumableMod>(ConsumableKind::Ammo, 1, 3, 3));
     levels[3].mods.emplace_back(std::make_shared<ObstacleMod>());
+    levels[3].is_wrapping_mode = false;
+
+    levels.emplace_back(std::make_shared<LevelGoal__Score>(12, "Hit 12 rocks"));
+    levels[4].map_size = VectorInt2{64, 32};
+    levels[4].mods.emplace_back(std::make_shared<SameCountConsumableMod>(ConsumableKind::Increaser, 1, 2, 4));
+    levels[4].mods.emplace_back(std::make_shared<ObstacleMod>());
+    levels[4].mods.emplace_back(std::make_shared<PortalMod>());
+    levels[4].is_wrapping_mode = false;
   }
 };
