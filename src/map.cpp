@@ -106,6 +106,8 @@ void Map::reload_background(GameSetup const &game_setup) {
 
   BeginTextureMode(background_texture);
 
+  ClearBackground(BLANK);
+
   for (int i = 0; i <= unit_width; i++) {
     DrawLineEx({static_cast<float>(game_setup.unit_size) * (i + 1), 1.f * game_setup.unit_size}, {static_cast<float>(game_setup.unit_size) * (i + 1), static_cast<float>(unit_height + 1) * game_setup.unit_size}, 2.0, Fade(COLOR_UI_DARK, 0.5f));
   }
