@@ -142,11 +142,11 @@ void Game::draw_toolbar(const GameContext &ctx) const {
   DrawText(TextFormat("SCORE %d  ::  AMMO %d  ::  LENGTH %d", score, ctx.snake.get_ammo(), ctx.snake.length()), MAP_BORDER_WIDTH + TOOLBAR_PADDING, map_height(), 30, COLOR_UI_TEXT);
 }
 
-constexpr int Game::map_width() const {
+int Game::map_width() const {
   return map.get_unit_width() * setup.unit_size + MAP_BORDER_WIDTH * 2;
 }
 
-constexpr int Game::map_height() const {
+int Game::map_height() const {
   return map.get_unit_height() * setup.unit_size + MAP_BORDER_WIDTH * 2;
 }
 

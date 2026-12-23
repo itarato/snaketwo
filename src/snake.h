@@ -18,7 +18,7 @@ struct Snake {
   constexpr int get_dir() const { return dir; }
   VectorInt2 head() const;
   void mark_dead(const char *reason);
-  constexpr size_t length() const { return body.size(); }
+  size_t length() const { return body.size(); }
   void clear_state();
 
   private:
