@@ -8,6 +8,10 @@ struct AllConsumableMod : Mod {
   AllConsumableMod() = default;
 
   void update(GameContext &ctx) override;
+  void reset() {
+    is_first_run = true;
+    ammo_repeater.restart();
+  }
 
   private:
   bool is_first_run{true};
@@ -19,6 +23,9 @@ struct TimedReleaseConsumableMod : Mod {
   }
 
   void update(GameContext &ctx) override;
+  void reset() {
+    repeater.restart();
+  }
 
   private:
   ConsumableKind kind;
@@ -32,6 +39,7 @@ struct SameCountConsumableMod : Mod {
   }
 
   void update(GameContext &ctx) override;
+  void reset() {}
 
   private:
   ConsumableKind kind;

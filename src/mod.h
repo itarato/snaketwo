@@ -7,4 +7,5 @@ struct Mod {
   ~Mod() = default;
 
   virtual void update(GameContext &ctx) = 0;
+  virtual void reset() = 0;
 };

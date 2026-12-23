@@ -25,7 +25,7 @@ void Game::reset() {
   change_state(GameState::ShowLevelTitle);
 
   auto &level = level_manager.levels.at(current_level);
-  level.goal->reset();
+  level.reset();
   fog_of_war_enabled = level.has_fog_of_war;
   mods = level.mods;
   map.is_wrapping_mode = level.is_wrapping_mode;

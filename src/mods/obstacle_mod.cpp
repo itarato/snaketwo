@@ -8,3 +8,13 @@ void ObstacleMod::update(GameContext &ctx) {
     ctx.map.add_random_obstacle(ctx);
   }
 }
+
+void OneTimeObstacleMod::update(GameContext &ctx) {
+  if (is_first) {
+    is_first = false;
+
+    for (int i = 0; i < count; i++) {
+      ctx.map.add_random_obstacle(ctx);
+    }
+  }
+}

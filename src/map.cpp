@@ -72,12 +72,29 @@ void Map::add_portal(GameContext &, VectorInt2 lhs, VectorInt2 rhs) {
 
 std::optional<VectorInt2> Map::get_free_coord(GameContext &ctx) const {
   for (int _ = 0; _ < RAND_FINDER_MAX_TRY; _++) {
-    VectorInt2 coord{rand() % unit_width, rand() % unit_height};
+    VectorInt2 coord{(rand() % (unit_width - 2)) + 1, (rand() % (unit_height - 2)) + 1};
 
     // Check availability;
     if (consumables.contains(coord)) continue;
     if (obstacles.contains(coord)) continue;
     if (ctx.snake.is_coord_on_body(coord)) continue;
+
+    bool is_occuppied{false};
+    for (const auto &pb : pushboxes) {
+      if (pb.box_coord == coord || pb.target_coord == coord) {
+        is_occuppied = true;
+        break;
+      }
+    }
+    if (is_occuppied) continue;
+
+    for (const auto &p : portals) {
+      if (p.get_lhs() == coord || p.get_rhs() == coord) {
+        is_occuppied = true;
+        break;
+      }
+    }
+    if (is_occuppied) continue;
 
     return coord;
   }

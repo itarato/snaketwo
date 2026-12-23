@@ -33,6 +33,10 @@ struct FogOfWar {
     for (int i = 0; i < tile_count; i++) {
       tiles[i] = 0;
     }
+
+    BeginTextureMode(texture);
+    ClearBackground(BLACK);
+    EndTextureMode();
   }
 
   void update(GameContext &ctx);
