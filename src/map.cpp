@@ -37,6 +37,7 @@ void Map::update(GameContext &ctx) {
 void Map::draw(const GameContext &ctx) const {
   int unit_size = ctx.setup.unit_size;
 
+  DrawRectangleRec(Rectangle{-MAP_BORDER_WIDTH, -MAP_BORDER_WIDTH, static_cast<float>(unit_width) * unit_size + (MAP_BORDER_WIDTH * 2.f), static_cast<float>(unit_height) * unit_size + (MAP_BORDER_WIDTH * 2.f)}, RAYWHITE);
   DrawRectangleLinesEx(Rectangle{-MAP_BORDER_WIDTH, -MAP_BORDER_WIDTH, static_cast<float>(unit_width) * unit_size + (MAP_BORDER_WIDTH * 2.f), static_cast<float>(unit_height) * unit_size + (MAP_BORDER_WIDTH * 2.f)}, MAP_BORDER_WIDTH, COLOR_UI_DARK);
   DrawTexture(background_texture.texture, -unit_size, -unit_size, Fade(WHITE, 0.2f));
 

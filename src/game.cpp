@@ -207,6 +207,7 @@ void Game::update_camera() {
   if (snake.length() <= 0) return;
 
   Vector2 center{(-snake.head().x - 0.5f) * setup.unit_size + GetScreenWidth() / 2, (-snake.head().y - 0.5f) * setup.unit_size + GetScreenHeight() / 2};
-  LOG("Cam: %.2f : %.2f -- Center: %.2f : %.2f", camera.offset.x, camera.offset.y, center.x, center.y);
-  camera.offset = Vector2Lerp(camera.offset, center, 4.f);
+  Vector2 new_offset = Vector2Lerp(camera.offset, center, 0.01f);
+  // LOG("Cam: %.2f : %.2f -- Center: %.2f : %.2f =>  %.2f : %.2f", camera.offset.x, camera.offset.y, center.x, center.y, new_offset.x, new_offset.y);
+  camera.offset = new_offset;
 }

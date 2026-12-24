@@ -11,7 +11,7 @@
 #define LOG(...) log("\x1b[90mINFO\x1b[0m", __FILE__, __LINE__, __VA_ARGS__)
 #define PANIC(...) log_and_panic(__FILE__, __LINE__, __VA_ARGS__)
 
-constexpr Color COLOR_UI_BACKGROUND{RAYWHITE};
+constexpr Color COLOR_UI_BACKGROUND{BLACK};
 constexpr Color COLOR_UI_DARK{DARKBLUE};
 constexpr Color COLOR_UI_TEXT{RAYWHITE};
 constexpr Color COLOR_PUSHBOX{DARKGREEN};
