@@ -11,7 +11,7 @@
 #include "mod.h"
 #include "snake.h"
 
-constexpr int TOOLBAR_HEIGHT{46};
+constexpr int TOOLBAR_FONT_SIZE{30};
 constexpr int TOOLBAR_PADDING{16};
 constexpr int GAME_TITLE_FONT_SIZE{20};
 constexpr int GAME_TITLE_BGR_PADDING{16};
@@ -30,7 +30,7 @@ struct Game {
     camera.zoom = 1.0;
     camera.rotation = 0.0;
     camera.target = {0.0, 0.0};
-    camera.offset = {MAP_BORDER_WIDTH, MAP_BORDER_WIDTH};
+    camera.offset = {-1.f * GetScreenWidth() / 2, -1.f * GetScreenHeight() / 2};
   }
 
   Game(const Game &) = delete;
@@ -66,4 +66,5 @@ struct Game {
   int map_height() const;
   void change_state(GameState state);
   void draw_title(const char *title, const Timeout &timeout, const Color bgr_color) const;
+  void update_camera();
 };

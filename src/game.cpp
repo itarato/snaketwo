@@ -13,6 +13,7 @@
 #include "mods/pushbox_mod.h"
 #include "pushbox_handler.h"
 #include "raylib.h"
+#include "raymath.h"
 #include "util.h"
 
 void Game::reset() {
@@ -34,9 +35,6 @@ void Game::reset() {
   snake.reset(map, level.snake_size, 0);
   setup.reset();
 
-  SetWindowSize(map_width(), map_height() + TOOLBAR_HEIGHT);
-  SetWindowPosition((GetMonitorWidth(GetCurrentMonitor()) - GetScreenWidth()) / 2, (GetMonitorHeight(GetCurrentMonitor()) - GetScreenHeight()) / 2);
-
   fog_of_war.reset(1, {map.get_unit_width(), map.get_unit_height()}, 3);
   is_victory = true;
 }
@@ -50,6 +48,17 @@ void Game::update() {
   if (IsKeyPressed(KEY_P)) paused = !paused;
   if (IsKeyPressed(KEY_S)) asset_manager.toggle_sound();
   if (IsKeyPressed(KEY_F)) fog_of_war_enabled = !fog_of_war_enabled;
+
+  if (IsKeyPressed(KEY_COMMA)) {
+    current_level = (current_level + level_manager.levels.size() - 1) % level_manager.levels.size();
+    reset();
+    change_state(GameState::Play);
+  }
+  if (IsKeyPressed(KEY_PERIOD)) {
+    current_level = (current_level + level_manager.levels.size() + 1) % level_manager.levels.size();
+    reset();
+    change_state(GameState::Play);
+  }
 
   if (paused) return;
 
@@ -97,6 +106,8 @@ void Game::update() {
     is_victory = false;
     change_state(GameState::GameOverWait);
   }
+
+  update_camera();
 }
 
 void Game::draw() const {
@@ -106,11 +117,7 @@ void Game::draw() const {
 
   map.draw(ctx);
   snake.draw(ctx);
-
-  if (fog_of_war_enabled) {
-    fog_of_war.draw(ctx);
-  }
-
+  if (fog_of_war_enabled) fog_of_war.draw(ctx);
   for (const auto &interactor : interactors) interactor->draw(ctx);
 
   EndMode2D();
@@ -138,8 +145,9 @@ void Game::clear_state() {
 }
 
 void Game::draw_toolbar(const GameContext &ctx) const {
-  DrawRectangleRec({0, static_cast<float>(GetScreenHeight()) - TOOLBAR_HEIGHT, static_cast<float>(GetScreenWidth()), TOOLBAR_HEIGHT}, COLOR_UI_DARK);
-  DrawText(TextFormat("SCORE %d  ::  AMMO %d  ::  LENGTH %d", score, ctx.snake.get_ammo(), ctx.snake.length()), MAP_BORDER_WIDTH + TOOLBAR_PADDING, map_height(), 30, COLOR_UI_TEXT);
+  float height = TOOLBAR_FONT_SIZE + TOOLBAR_PADDING * 2;
+  DrawRectangleRec({0, static_cast<float>(GetScreenHeight()) - height, static_cast<float>(GetScreenWidth()), height}, COLOR_UI_DARK);
+  DrawText(TextFormat("SCORE %d  ::  AMMO %d  ::  LENGTH %d", score, ctx.snake.get_ammo(), ctx.snake.length()), TOOLBAR_PADDING, GetScreenHeight() - TOOLBAR_FONT_SIZE - TOOLBAR_PADDING, TOOLBAR_FONT_SIZE, COLOR_UI_TEXT);
 }
 
 int Game::map_width() const {
@@ -193,4 +201,12 @@ void Game::draw_title(const char *title, const Timeout &timeout, const Color bgr
           timeout.percentage() * 3.f,
           bgr_color);
   DrawText(title, (GetScreenWidth() - title_width) / 2, (GetScreenHeight() - GAME_TITLE_FONT_SIZE) / 2, GAME_TITLE_FONT_SIZE, COLOR_UI_TEXT);
+}
+
+void Game::update_camera() {
+  if (snake.length() <= 0) return;
+
+  Vector2 center{(-snake.head().x - 0.5f) * setup.unit_size + GetScreenWidth() / 2, (-snake.head().y - 0.5f) * setup.unit_size + GetScreenHeight() / 2};
+  LOG("Cam: %.2f : %.2f -- Center: %.2f : %.2f", camera.offset.x, camera.offset.y, center.x, center.y);
+  camera.offset = Vector2Lerp(camera.offset, center, 4.f);
 }
