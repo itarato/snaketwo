@@ -150,12 +150,12 @@ void Game::draw_toolbar(const GameContext &ctx) const {
   DrawText(TextFormat("SCORE %d  ::  AMMO %d  ::  LENGTH %d", score, ctx.snake.get_ammo(), ctx.snake.length()), TOOLBAR_PADDING, GetScreenHeight() - TOOLBAR_FONT_SIZE - TOOLBAR_PADDING, TOOLBAR_FONT_SIZE, COLOR_UI_TEXT);
 }
 
-int Game::map_width() const {
+int Game::min_width() const {
   return map.get_unit_width() * setup.unit_size + MAP_BORDER_WIDTH * 2;
 }
 
-int Game::map_height() const {
-  return map.get_unit_height() * setup.unit_size + MAP_BORDER_WIDTH * 2;
+int Game::min_height() const {
+  return map.get_unit_height() * setup.unit_size + MAP_BORDER_WIDTH * 2 + TOOLBAR_FONT_SIZE + TOOLBAR_PADDING * 2;
 }
 
 void Game::change_state(GameState new_state) {
@@ -209,5 +209,17 @@ void Game::update_camera() {
   Vector2 center{(-snake.head().x - 0.5f) * setup.unit_size + GetScreenWidth() / 2, (-snake.head().y - 0.5f) * setup.unit_size + GetScreenHeight() / 2};
   Vector2 new_offset = Vector2Lerp(camera.offset, center, 0.01f);
   // LOG("Cam: %.2f : %.2f -- Center: %.2f : %.2f =>  %.2f : %.2f", camera.offset.x, camera.offset.y, center.x, center.y, new_offset.x, new_offset.y);
+
   camera.offset = new_offset;
+  if (min_width() <= GetScreenWidth()) {
+    camera.offset.x = (GetScreenWidth() - min_width()) / 2 + setup.unit_size / 2;
+  } else {
+    camera.offset.x = Clamp(camera.offset.x, GetScreenWidth() - min_width() + MAP_BORDER_WIDTH, MAP_BORDER_WIDTH);
+  }
+
+  if (min_height() <= GetScreenHeight()) {
+    camera.offset.y = (GetScreenHeight() - min_height()) / 2 + setup.unit_size / 2;
+  } else {
+    camera.offset.y = Clamp(camera.offset.y, GetScreenHeight() - min_height() + MAP_BORDER_WIDTH, MAP_BORDER_WIDTH);
+  }
 }

@@ -62,8 +62,8 @@ struct Game {
   bool is_victory{true};
 
   void draw_toolbar(const GameContext &ctx) const;
-  int map_width() const;
-  int map_height() const;
+  int min_width() const;
+  int min_height() const;
   void change_state(GameState state);
   void draw_title(const char *title, const Timeout &timeout, const Color bgr_color) const;
   void update_camera();
