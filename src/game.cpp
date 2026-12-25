@@ -44,6 +44,8 @@ void Game::deinit() {
 }
 
 void Game::update() {
+  update_camera();
+
   if (IsKeyPressed(KEY_R)) reset();
   if (IsKeyPressed(KEY_P)) paused = !paused;
   if (IsKeyPressed(KEY_S)) asset_manager.toggle_sound();
@@ -106,8 +108,6 @@ void Game::update() {
     is_victory = false;
     change_state(GameState::GameOverWait);
   }
-
-  update_camera();
 }
 
 void Game::draw() const {
@@ -207,8 +207,14 @@ void Game::update_camera() {
   if (snake.length() <= 0) return;
 
   Vector2 center{(-snake.head().x - 0.5f) * setup.unit_size + GetScreenWidth() / 2, (-snake.head().y - 0.5f) * setup.unit_size + GetScreenHeight() / 2};
-  Vector2 new_offset = Vector2Lerp(camera.offset, center, 0.01f);
-  // LOG("Cam: %.2f : %.2f -- Center: %.2f : %.2f =>  %.2f : %.2f", camera.offset.x, camera.offset.y, center.x, center.y, new_offset.x, new_offset.y);
+  float dist = Vector2Distance(center, camera.offset);
+
+  Vector2 new_offset;
+  if (dist < 10.f * setup.unit_size) {
+    new_offset = Vector2Lerp(camera.offset, center, 0.01f);
+  } else {
+    new_offset = center;
+  }
 
   camera.offset = new_offset;
   if (min_width() <= GetScreenWidth()) {
