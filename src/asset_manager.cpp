@@ -30,6 +30,9 @@ void AssetManager::init() {
   sounds[AssetSound::NoAmmo] = LoadSound("assets/sound/no_ammo.wav");
   SetSoundVolume(sounds[AssetSound::NoAmmo], 0.8f);
 
+  sounds[AssetSound::Victory] = LoadSound("assets/sound/victory.wav");
+  SetSoundVolume(sounds[AssetSound::Victory], 0.8f);
+
   // IMAGE //////////////////////////////////////////////////////////////////
 
   images[AssetImage::Ammo] = LoadTexture("assets/images/ammo.png");

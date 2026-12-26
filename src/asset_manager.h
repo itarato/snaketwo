@@ -15,6 +15,7 @@ enum class AssetSound {
   Muit,
   Explosion,
   NoAmmo,
+  Victory,
 };
 
 enum class AssetImage {

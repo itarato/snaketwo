@@ -168,7 +168,7 @@ void Game::change_state(GameState new_state) {
       game_over_wait_timeout.reset();
 
       if (is_victory) {
-        // TODO: add victory sound.
+        asset_manager.play_sound(AssetSound::Victory);
       } else {
         asset_manager.play_sound(AssetSound::Bang);
       }
