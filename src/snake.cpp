@@ -100,6 +100,8 @@ void Snake::update_moving(GameContext &ctx) {
       if (maybe_portal_coord.has_value()) {
         new_coord = maybe_portal_coord.value();
         just_entered_portal = true;
+
+        bus.send(Event{.kind = EventKind::PortalWasUsed, .data_int = 0});
       }
     }
 

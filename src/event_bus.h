@@ -3,9 +3,9 @@
 #include <deque>
 
 enum class EventKind {
-  SnakeConsumeFood,
   SnakeDied,
   TransitionOver,
+  PortalWasUsed,
 };
 
 struct Event {

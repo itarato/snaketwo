@@ -95,6 +95,8 @@ void Game::update() {
     if (event.kind == EventKind::SnakeDied) {
       is_victory = false;
       change_state(GameState::GameOverWait);
+    } else if (event.kind == EventKind::PortalWasUsed) {
+      camera_follow_speed_fast = true;
     }
   }
 
@@ -210,10 +212,11 @@ void Game::update_camera() {
   float dist = Vector2Distance(center, camera.offset);
 
   Vector2 new_offset;
-  if (dist < 10.f * setup.unit_size) {
-    new_offset = Vector2Lerp(camera.offset, center, 0.01f);
+  if (camera_follow_speed_fast) {
+    new_offset = Vector2Lerp(camera.offset, center, 0.06f);
+    if (dist < 1.f * setup.unit_size) camera_follow_speed_fast = false;
   } else {
-    new_offset = center;
+    new_offset = Vector2Lerp(camera.offset, center, 0.01f);
   }
 
   camera.offset = new_offset;

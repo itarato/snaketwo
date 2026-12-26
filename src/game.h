@@ -60,6 +60,7 @@ struct Game {
   Timeout game_over_wait_timeout{2.0};
   void clear_state();
   bool is_victory{true};
+  bool camera_follow_speed_fast{false};
 
   void draw_toolbar(const GameContext &ctx) const;
   int min_width() const;
