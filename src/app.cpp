@@ -8,17 +8,15 @@
 
 void App::init(const int start_level) {
   SetConfigFlags(FLAG_WINDOW_RESIZABLE);
-
   InitWindow(config.window_width, config.window_height, "Snake Two");
   InitAudioDevice();
-
   SetWindowPosition((GetMonitorWidth(GetCurrentMonitor()) - GetScreenWidth()) / 2, (GetMonitorHeight(GetCurrentMonitor()) - GetScreenHeight()) / 2);
-
   SetTargetFPS(GetMonitorRefreshRate(GetCurrentMonitor()));
 
   asset_manager.init();
-
+  game.init();
   game.set_start_level(start_level);
+
   reset();
 }
 

@@ -6,8 +6,11 @@
 
 void Portal::update(GameContext &ctx) {
   highlighted = false;
-  if (ctx.snake.head().square_distance(lhs) <= 4) highlighted = true;
-  if (ctx.snake.head().square_distance(rhs) <= 4) highlighted = true;
+
+  for (const auto &snake : ctx.snakes) {
+    if (snake.head().square_distance(lhs) <= 4) highlighted = true;
+    if (snake.head().square_distance(rhs) <= 4) highlighted = true;
+  }
 }
 
 void Portal::draw(const GameContext &ctx) const {

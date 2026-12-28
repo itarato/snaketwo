@@ -18,12 +18,13 @@ void Snake::reset(Map &map, int init_length, int grow_length) {
   }
 
   this->grow_length = grow_length;
-  dir = DIR_NORTH;
-  ammo = 5;
 }
 
 void Snake::clear_state() {
   body.clear();
+  score = 0;
+  dir = DIR_NORTH;
+  ammo = 5;
 }
 
 void Snake::update(GameContext &ctx) {
@@ -170,7 +171,7 @@ void Snake::update_eating(GameContext &ctx) {
       case ConsumableKind::Increaser:
         grow_length += consumable.get_value();
         asset_manager.play_sound(AssetSound::Blip);
-        ctx.score += consumable.get_value();
+        score += consumable.get_value();
         break;
       case ConsumableKind::Decreaser:
         grow_length -= consumable.get_value();

@@ -16,17 +16,19 @@ void FogOfWar::update(GameContext &ctx) {
     }
   }
 
-  VectorInt2 snake_coord = ctx.snake.head();
-  VectorInt2 light_coord = snake_coord;
-  int snake_dir = ctx.snake.get_dir();
-  light_coord.x += DIR_OFFSETS[snake_dir][0] * rad;
-  light_coord.y += DIR_OFFSETS[snake_dir][1] * rad;
+  for (const auto &snake : ctx.snakes) {
+    VectorInt2 snake_coord = snake.head();
+    VectorInt2 light_coord = snake_coord;
+    int snake_dir = snake.get_dir();
+    light_coord.x += DIR_OFFSETS[snake_dir][0] * rad;
+    light_coord.y += DIR_OFFSETS[snake_dir][1] * rad;
 
-  reveal_at(light_coord);
+    reveal_at(light_coord);
 
-  for (const auto &portal : ctx.map.get_portals()) {
-    if (portal.get_lhs().square_distance(snake_coord) <= rad) reveal_at(portal.get_rhs());
-    if (portal.get_rhs().square_distance(snake_coord) <= rad) reveal_at(portal.get_lhs());
+    for (const auto &portal : ctx.map.get_portals()) {
+      if (portal.get_lhs().square_distance(snake_coord) <= rad) reveal_at(portal.get_rhs());
+      if (portal.get_rhs().square_distance(snake_coord) <= rad) reveal_at(portal.get_lhs());
+    }
   }
 
   BeginTextureMode(texture);

@@ -10,6 +10,8 @@ struct GameSetup;
 struct Map;
 
 struct Snake {
+  int score;
+
   void reset(Map &map, int init_length, int grow_length);
   void update(GameContext &ctx);
   void draw(const GameContext &ctx) const;

@@ -37,6 +37,7 @@ struct Game {
   Game &operator=(const Game &) = delete;
 
   void reset();
+  void init();
   void deinit();
   void update();
   void draw() const;
@@ -44,9 +45,8 @@ struct Game {
 
   private:
   Map map{};
-  Snake snake{};
+  std::vector<Snake> snakes{};
   GameSetup setup{};
-  int score;
   bool paused;
   std::vector<std::shared_ptr<Mod>> mods{};
   std::vector<std::shared_ptr<Interactor>> map_interactors{};

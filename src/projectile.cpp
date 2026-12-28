@@ -2,6 +2,7 @@
 
 #include "game_context.h"
 #include "map.h"
+#include "snake.h"
 #include "util.h"
 
 void Projectile::update(GameContext &ctx) {
@@ -15,7 +16,8 @@ void Projectile::update(GameContext &ctx) {
     }
 
     if (ctx.map.check_obstacle_hit_and_destroy(new_coord, ctx)) {
-      ctx.score++;
+      // Let's store the snake reference. But how? PTR is not safe. Is reference safe?
+      ctx.snake.score++;
       mark_removable();
       return;
     }

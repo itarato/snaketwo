@@ -11,10 +11,9 @@ struct Interactor;
 
 struct GameContext {
   Map &map;
-  Snake &snake;
+  std::vector<Snake> &snakes;
   GameSetup &setup;
   std::vector<std::shared_ptr<Interactor>> &map_interactors;
-  int &score;
 
-  GameContext(Map &map, Snake &snake, GameSetup &game_setup, std::vector<std::shared_ptr<Interactor>> &map_interactors, int &score) : map(map), snake(snake), setup(game_setup), map_interactors(map_interactors), score(score) {}
+  GameContext(Map &map, std::vector<Snake> &snakes, GameSetup &game_setup, std::vector<std::shared_ptr<Interactor>> &map_interactors) : map(map), snakes(snakes), setup(game_setup), map_interactors(map_interactors) {}
 };

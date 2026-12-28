@@ -20,7 +20,6 @@ void Game::reset() {
   mods.clear();
   map_interactors.clear();
 
-  score = 0;
   paused = false;
   level_title_timeout.reset();
   change_state(GameState::ShowLevelTitle);
@@ -31,12 +30,16 @@ void Game::reset() {
   mods = level.mods;
   map.is_wrapping_mode = level.is_wrapping_mode;
 
-  map.reset(setup, level.map_size);
-  snake.reset(map, level.snake_size, 0);
+  map.reset(setup);
+  for (auto &snake : snakes) snake.reset(map, level.snake_size, 0);
   setup.reset();
 
   fog_of_war.reset(1, {map.get_unit_width(), map.get_unit_height()}, 3);
   is_victory = true;
+}
+
+void Game::init() {
+  snakes.emplace_back();
 }
 
 void Game::deinit() {
@@ -64,7 +67,7 @@ void Game::update() {
 
   if (paused) return;
 
-  GameContext ctx{map, snake, setup, map_interactors, score};
+  GameContext ctx{map, snakes, setup, map_interactors};
 
   for (auto &mod : mods) mod->update(ctx);
   for (auto &interactor : map_interactors) interactor->update(ctx);
@@ -86,7 +89,7 @@ void Game::update() {
   }
 
   map.update(ctx);
-  snake.update(ctx);
+  for (auto &snake : snakes) snake.update(ctx);
   pushbox_handler_update(ctx);
 
   if (fog_of_war_enabled) {
@@ -115,12 +118,12 @@ void Game::update() {
 }
 
 void Game::draw() const {
-  const GameContext ctx{const_cast<Map &>(map), const_cast<Snake &>(snake), const_cast<GameSetup &>(setup), const_cast<std::vector<std::shared_ptr<Interactor>> &>(map_interactors), const_cast<int &>(score)};
+  const GameContext ctx{const_cast<Map &>(map), const_cast<std::vector<Snake> &>(snakes), const_cast<GameSetup &>(setup), const_cast<std::vector<std::shared_ptr<Interactor>> &>(map_interactors)};
 
   BeginMode2D(camera);
 
   map.draw(ctx);
-  snake.draw(ctx);
+  for (const auto &snake : snakes) snake.draw(ctx);
   if (fog_of_war_enabled) fog_of_war.draw(ctx);
   for (const auto &interactor : map_interactors) interactor->draw(ctx);
 
@@ -146,14 +149,14 @@ void Game::draw() const {
 
 void Game::clear_state() {
   map.clear_state();
-  snake.clear_state();
+  for (auto &snake : snakes) snake.clear_state();
   mods.clear();
 }
 
 void Game::draw_toolbar(const GameContext &ctx) const {
   float height = TOOLBAR_FONT_SIZE + TOOLBAR_PADDING * 2;
   DrawRectangleRec({0, static_cast<float>(GetScreenHeight()) - height, static_cast<float>(GetScreenWidth()), height}, COLOR_UI_DARK);
-  DrawText(TextFormat("SCORE %d  ::  AMMO %d  ::  LENGTH %d", score, ctx.snake.get_ammo(), ctx.snake.length()), TOOLBAR_PADDING, GetScreenHeight() - TOOLBAR_FONT_SIZE - TOOLBAR_PADDING, TOOLBAR_FONT_SIZE, COLOR_UI_TEXT);
+  // DrawText(TextFormat("SCORE %d  ::  AMMO %d  ::  LENGTH %d", snake.score, ctx.snake.get_ammo(), ctx.snake.length()), TOOLBAR_PADDING, GetScreenHeight() - TOOLBAR_FONT_SIZE - TOOLBAR_PADDING, TOOLBAR_FONT_SIZE, COLOR_UI_TEXT);
 }
 
 int Game::min_width() const {
@@ -207,32 +210,4 @@ void Game::draw_title(const char *title, const Timeout &timeout, const Color bgr
           timeout.percentage() * 3.f,
           bgr_color);
   DrawText(title, (GetScreenWidth() - title_width) / 2, (GetScreenHeight() - GAME_TITLE_FONT_SIZE) / 2, GAME_TITLE_FONT_SIZE, COLOR_UI_TEXT);
-}
-
-void Game::update_camera() {
-  if (snake.length() <= 0) return;
-
-  Vector2 center{(-snake.head().x - 0.5f) * setup.unit_size + GetScreenWidth() / 2, (-snake.head().y - 0.5f) * setup.unit_size + GetScreenHeight() / 2};
-  float dist = Vector2Distance(center, camera.offset);
-
-  Vector2 new_offset;
-  if (camera_follow_speed_fast) {
-    new_offset = Vector2Lerp(camera.offset, center, 0.06f);
-    if (dist < 1.f * setup.unit_size) camera_follow_speed_fast = false;
-  } else {
-    new_offset = Vector2Lerp(camera.offset, center, 0.01f);
-  }
-
-  camera.offset = new_offset;
-  if (min_width() <= GetScreenWidth()) {
-    camera.offset.x = (GetScreenWidth() - min_width()) / 2 + setup.unit_size / 2;
-  } else {
-    camera.offset.x = Clamp(camera.offset.x, GetScreenWidth() - min_width() + MAP_BORDER_WIDTH, MAP_BORDER_WIDTH);
-  }
-
-  if (min_height() <= GetScreenHeight()) {
-    camera.offset.y = (GetScreenHeight() - min_height()) / 2 + setup.unit_size / 2;
-  } else {
-    camera.offset.y = Clamp(camera.offset.y, GetScreenHeight() - min_height() + MAP_BORDER_WIDTH, MAP_BORDER_WIDTH);
-  }
 }

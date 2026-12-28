@@ -28,11 +28,13 @@ struct LevelGoal__SnakeLength : LevelGoal {
   LevelGoal__SnakeLength(size_t length, bool is_gte) : LevelGoal(), length(length), is_gte(is_gte) {}
 
   bool is_goal_reached(const GameContext &ctx) const {
-    if (is_gte) {
-      return ctx.snake.length() >= length;
-    } else {
-      return ctx.snake.length() <= length;
-    }
+    return false;
+    // TODO
+    // if (is_gte) {
+    //   return ctx.snake.length() >= length;
+    // } else {
+    //   return ctx.snake.length() <= length;
+    // }
   }
 
   bool is_goal_failed(const GameContext &) const {
@@ -48,7 +50,9 @@ struct LevelGoal__Score : LevelGoal {
   LevelGoal__Score(int score) : LevelGoal(), score(score) {}
 
   bool is_goal_reached(const GameContext &ctx) const {
-    return ctx.score >= score;
+    return false;
+    // TODO
+    // return ctx.snake.score >= score;
   }
 
   bool is_goal_failed(const GameContext &) const {

@@ -8,12 +8,8 @@
 #include "snake.h"
 #include "util.h"
 
-void Map::reset(GameSetup const &game_setup, VectorInt2 size) {
+void Map::reset(GameSetup const &game_setup) {
   clear_state();
-
-  unit_width = size.x;
-  unit_height = size.y;
-
   reload_background(game_setup);
 }
 
@@ -78,7 +74,15 @@ std::optional<VectorInt2> Map::get_free_coord(GameContext &ctx) const {
     // Check availability;
     if (consumables.contains(coord)) continue;
     if (obstacles.contains(coord)) continue;
-    if (ctx.snake.is_coord_on_body(coord)) continue;
+
+    bool is_on_snake{false};
+    for (const auto &snake : ctx.snakes) {
+      if (snake.is_coord_on_body(coord)) {
+        is_on_snake = true;
+        break;
+      }
+    }
+    if (is_on_snake) continue;
 
     bool is_occuppied{false};
     for (const auto &pb : pushboxes) {
