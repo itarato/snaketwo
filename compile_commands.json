@@ -1,0 +1,210 @@
+[
+  {
+    "file": "src/main.cpp",
+    "arguments": [
+      "/usr/bin/g++",
+      "-std=c++23",
+      "-pedantic",
+      "-Wformat",
+      "-Werror",
+      "-c",
+      "-o",
+      "src/main.o",
+      "src/main.cpp"
+    ],
+    "directory": "/home/itarato/CODE/C++/snaketwo",
+    "output": "src/main.o"
+  },
+  {
+    "file": "src/mods/obstacle_mod.cpp",
+    "arguments": [
+      "/usr/bin/g++",
+      "-std=c++23",
+      "-pedantic",
+      "-Wformat",
+      "-Werror",
+      "-c",
+      "-o",
+      "src/mods/obstacle_mod.o",
+      "src/mods/obstacle_mod.cpp"
+    ],
+    "directory": "/home/itarato/CODE/C++/snaketwo",
+    "output": "src/mods/obstacle_mod.o"
+  },
+  {
+    "file": "src/mods/portal_mod.cpp",
+    "arguments": [
+      "/usr/bin/g++",
+      "-std=c++23",
+      "-pedantic",
+      "-Wformat",
+      "-Werror",
+      "-c",
+      "-o",
+      "src/mods/portal_mod.o",
+      "src/mods/portal_mod.cpp"
+    ],
+    "directory": "/home/itarato/CODE/C++/snaketwo",
+    "output": "src/mods/portal_mod.o"
+  },
+  {
+    "file": "src/mods/consumable_mod.cpp",
+    "arguments": [
+      "/usr/bin/g++",
+      "-std=c++23",
+      "-pedantic",
+      "-Wformat",
+      "-Werror",
+      "-c",
+      "-o",
+      "src/mods/consumable_mod.o",
+      "src/mods/consumable_mod.cpp"
+    ],
+    "directory": "/home/itarato/CODE/C++/snaketwo",
+    "output": "src/mods/consumable_mod.o"
+  },
+  {
+    "file": "src/mods/pushbox_mod.cpp",
+    "arguments": [
+      "/usr/bin/g++",
+      "-std=c++23",
+      "-pedantic",
+      "-Wformat",
+      "-Werror",
+      "-c",
+      "-o",
+      "src/mods/pushbox_mod.o",
+      "src/mods/pushbox_mod.cpp"
+    ],
+    "directory": "/home/itarato/CODE/C++/snaketwo",
+    "output": "src/mods/pushbox_mod.o"
+  },
+  {
+    "file": "src/game_context.cpp",
+    "arguments": [
+      "/usr/bin/g++",
+      "-std=c++23",
+      "-pedantic",
+      "-Wformat",
+      "-Werror",
+      "-c",
+      "-o",
+      "src/game_context.o",
+      "src/game_context.cpp"
+    ],
+    "directory": "/home/itarato/CODE/C++/snaketwo",
+    "output": "src/game_context.o"
+  },
+  {
+    "file": "src/game_setup.cpp",
+    "arguments": [
+      "/usr/bin/g++",
+      "-std=c++23",
+      "-pedantic",
+      "-Wformat",
+      "-Werror",
+      "-c",
+      "-o",
+      "src/game_setup.o",
+      "src/game_setup.cpp"
+    ],
+    "directory": "/home/itarato/CODE/C++/snaketwo",
+    "output": "src/game_setup.o"
+  },
+  {
+    "file": "src/config.cpp",
+    "arguments": [
+      "/usr/bin/g++",
+      "-std=c++23",
+      "-pedantic",
+      "-Wformat",
+      "-Werror",
+      "-c",
+      "-o",
+      "src/config.o",
+      "src/config.cpp"
+    ],
+    "directory": "/home/itarato/CODE/C++/snaketwo",
+    "output": "src/config.o"
+  },
+  {
+    "file": "src/event_bus.cpp",
+    "arguments": [
+      "/usr/bin/g++",
+      "-std=c++23",
+      "-pedantic",
+      "-Wformat",
+      "-Werror",
+      "-c",
+      "-o",
+      "src/event_bus.o",
+      "src/event_bus.cpp"
+    ],
+    "directory": "/home/itarato/CODE/C++/snaketwo",
+    "output": "src/event_bus.o"
+  },
+  {
+    "file": "src/mod.cpp",
+    "arguments": [
+      "/usr/bin/g++",
+      "-std=c++23",
+      "-pedantic",
+      "-Wformat",
+      "-Werror",
+      "-c",
+      "-o",
+      "src/mod.o",
+      "src/mod.cpp"
+    ],
+    "directory": "/home/itarato/CODE/C++/snaketwo",
+    "output": "src/mod.o"
+  },
+  {
+    "file": "src/projectile.cpp",
+    "arguments": [
+      "/usr/bin/g++",
+      "-std=c++23",
+      "-pedantic",
+      "-Wformat",
+      "-Werror",
+      "-c",
+      "-o",
+      "src/projectile.o",
+      "src/projectile.cpp"
+    ],
+    "directory": "/home/itarato/CODE/C++/snaketwo",
+    "output": "src/projectile.o"
+  },
+  {
+    "file": "src/consumable.cpp",
+    "arguments": [
+      "/usr/bin/g++",
+      "-std=c++23",
+      "-pedantic",
+      "-Wformat",
+      "-Werror",
+      "-c",
+      "-o",
+      "src/consumable.o",
+      "src/consumable.cpp"
+    ],
+    "directory": "/home/itarato/CODE/C++/snaketwo",
+    "output": "src/consumable.o"
+  },
+  {
+    "file": "src/portal.cpp",
+    "arguments": [
+      "/usr/bin/g++",
+      "-std=c++23",
+      "-pedantic",
+      "-Wformat",
+      "-Werror",
+      "-c",
+      "-o",
+      "src/portal.o",
+      "src/portal.cpp"
+    ],
+    "directory": "/home/itarato/CODE/C++/snaketwo",
+    "output": "src/portal.o"
+  }
+]

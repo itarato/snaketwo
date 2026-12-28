@@ -195,7 +195,7 @@ void Snake::update_shooting(GameContext &ctx) {
       return;
     }
 
-    ctx.map.add_projectile(Projectile(body.front(), dir));
+    ctx.map.add_projectile(Projectile(id, body.front(), dir));
     ammo--;
     asset_manager.play_sound(AssetSound::Pew);
   }

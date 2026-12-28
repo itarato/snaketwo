@@ -16,7 +16,7 @@ void FogOfWar::update(GameContext &ctx) {
     }
   }
 
-  for (const auto &snake : ctx.snakes) {
+  for (const auto &[_, snake] : ctx.snakes) {
     VectorInt2 snake_coord = snake.head();
     VectorInt2 light_coord = snake_coord;
     int snake_dir = snake.get_dir();

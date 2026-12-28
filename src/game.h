@@ -1,6 +1,7 @@
 #pragma once
 
 #include <memory>
+#include <unordered_map>
 #include <vector>
 
 #include "fog_of_war.h"
@@ -30,7 +31,7 @@ struct Game {
     camera.zoom = 1.0;
     camera.rotation = 0.0;
     camera.target = {0.0, 0.0};
-    camera.offset = {-1.f * GetScreenWidth() / 2, -1.f * GetScreenHeight() / 2};
+    camera.offset = {1.f * MAP_BORDER_WIDTH, 1.f * MAP_BORDER_WIDTH};
   }
 
   Game(const Game &) = delete;
@@ -45,7 +46,7 @@ struct Game {
 
   private:
   Map map{};
-  std::vector<Snake> snakes{};
+  std::unordered_map<int, Snake> snakes{};
   GameSetup setup{};
   bool paused;
   std::vector<std::shared_ptr<Mod>> mods{};
@@ -68,5 +69,4 @@ struct Game {
   int min_height() const;
   void change_state(GameState state);
   void draw_title(const char *title, const Timeout &timeout, const Color bgr_color) const;
-  void update_camera();
 };

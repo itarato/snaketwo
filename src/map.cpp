@@ -76,7 +76,7 @@ std::optional<VectorInt2> Map::get_free_coord(GameContext &ctx) const {
     if (obstacles.contains(coord)) continue;
 
     bool is_on_snake{false};
-    for (const auto &snake : ctx.snakes) {
+    for (const auto &[_, snake] : ctx.snakes) {
       if (snake.is_coord_on_body(coord)) {
         is_on_snake = true;
         break;

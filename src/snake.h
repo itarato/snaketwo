@@ -2,7 +2,6 @@
 
 #include <deque>
 
-#include "raylib.h"
 #include "util.h"
 
 struct GameContext;
@@ -10,7 +9,20 @@ struct GameSetup;
 struct Map;
 
 struct Snake {
+  int id;
   int score;
+
+
+  Snake() {
+    static int __id{0};
+
+    id = __id++;
+  }
+
+  Snake(const Snake &) = delete;
+  Snake &operator=(const Snake &) = delete;
+  Snake(Snake &&) = default;
+  Snake &operator=(Snake &&) = default;
 
   void reset(Map &map, int init_length, int grow_length);
   void update(GameContext &ctx);
