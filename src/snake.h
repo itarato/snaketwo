@@ -12,11 +12,8 @@ struct Snake {
   int id;
   int score;
 
-
-  Snake() {
-    static int __id{0};
-
-    id = __id++;
+  Snake(int id, VectorInt2 start_coord) : id(id), start_coord(start_coord) {
+    if (id >= 4) PANIC("Max snake count is 4");
   }
 
   Snake(const Snake &) = delete;
@@ -36,6 +33,7 @@ struct Snake {
   void clear_state();
 
   private:
+  VectorInt2 start_coord;
   int dir;
   std::deque<VectorInt2> body{};
   int grow_length;

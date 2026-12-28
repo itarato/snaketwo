@@ -14,7 +14,7 @@ void Snake::reset(Map &map, int init_length, int grow_length) {
   clear_state();
 
   for (int i = 0; i < init_length; i++) {
-    body.emplace_back(map.get_unit_width() / 2, map.get_unit_height() / 2 + i);
+    body.emplace_back(start_coord.x, start_coord.y + i);
   }
 
   this->grow_length = grow_length;

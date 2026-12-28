@@ -34,8 +34,11 @@ void Game::reset() {
 }
 
 void Game::init() {
-  Snake snake{};
-  snakes.emplace(snake.id, std::move(snake));
+  const int snake_count{2};
+  for (int i = 0; i < snake_count; i++) {
+    Snake snake{i, {(map.get_unit_width() * (i + 1)) / (snake_count + 1), map.get_unit_height() / 2}};
+    snakes.emplace(i, std::move(snake));
+  }
 }
 
 void Game::deinit() {
