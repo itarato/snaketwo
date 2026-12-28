@@ -2,6 +2,7 @@
 
 #include <deque>
 
+#include "control.h"
 #include "util.h"
 
 struct GameContext;
@@ -12,7 +13,7 @@ struct Snake {
   int id;
   int score;
 
-  Snake(int id, VectorInt2 start_coord) : id(id), start_coord(start_coord) {
+  Snake(int id, VectorInt2 start_coord) : id(id), start_coord(start_coord), control(id) {
     if (id >= 4) PANIC("Max snake count is 4");
   }
 
@@ -41,6 +42,7 @@ struct Snake {
   Timeout booster_delay{0.3};
   bool just_entered_portal{false};
   int ammo;
+  Control control;
 
   void update_moving(GameContext &ctx);
   void update_eating(GameContext &ctx);

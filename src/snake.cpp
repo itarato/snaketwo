@@ -66,7 +66,7 @@ void Snake::update_moving(GameContext &ctx) {
   static float speed_boost{6.0};
 
   for (int i = 0; i < 4; i++) {
-    if (IsKeyDown(DIR_KEYS[i]) && dir == DIRS[i] && booster_delay.is_timed_out()) {
+    if (control.is_key_down(DIR_KEYS[i]) && dir == DIRS[i] && booster_delay.is_timed_out()) {
       move_repeater.advance(GetFrameTime() * speed_boost);
     }
   }
@@ -74,7 +74,7 @@ void Snake::update_moving(GameContext &ctx) {
   bool did_turn{false};
 
   for (int i = 0; i < 4; i++) {
-    if (IsKeyPressed(DIR_KEYS[i]) && dir % 2 != DIRS[i] % 2) {
+    if (control.is_key_pressed(DIR_KEYS[i]) && dir % 2 != DIRS[i] % 2) {
       dir = DIRS[i];
       did_turn = true;
       booster_delay.reset();
@@ -189,7 +189,7 @@ void Snake::update_eating(GameContext &ctx) {
 }
 
 void Snake::update_shooting(GameContext &ctx) {
-  if (IsKeyPressed(KEY_SPACE)) {
+  if (control.is_key_pressed(Key::Shoot)) {
     if (ammo <= 0) {
       asset_manager.play_sound(AssetSound::NoAmmo);
       return;
