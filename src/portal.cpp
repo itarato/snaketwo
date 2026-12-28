@@ -27,7 +27,7 @@ void Portal::draw(const GameContext &ctx) const {
     DrawRectangleLinesEx({static_cast<float>(lhs.x) * unit_size + offs, static_cast<float>(lhs.y) * unit_size + offs, static_cast<float>(unit_size - offs * 2), static_cast<float>(unit_size - offs * 2)}, 4.f, COLOR_PORTAL);
     DrawRectangleLinesEx({static_cast<float>(rhs.x) * unit_size + offs, static_cast<float>(rhs.y) * unit_size + offs, static_cast<float>(unit_size - offs * 2), static_cast<float>(unit_size - offs * 2)}, 4.f, COLOR_PORTAL);
 
-    offs = static_cast<int>(GetTime() * 20 + unit_size / 4) % (unit_size / 2 + 1);
+    offs = static_cast<int>(GetTime() * 20.0 + unit_size / 4.0) % (unit_size / 2 + 1);
     DrawRectangleLinesEx({static_cast<float>(lhs.x) * unit_size + offs, static_cast<float>(lhs.y) * unit_size + offs, static_cast<float>(unit_size - offs * 2), static_cast<float>(unit_size - offs * 2)}, 4.f, COLOR_PORTAL);
     DrawRectangleLinesEx({static_cast<float>(rhs.x) * unit_size + offs, static_cast<float>(rhs.y) * unit_size + offs, static_cast<float>(unit_size - offs * 2), static_cast<float>(unit_size - offs * 2)}, 4.f, COLOR_PORTAL);
   } else {

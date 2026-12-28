@@ -43,6 +43,8 @@ struct Game {
   void update();
   void draw() const;
   void set_start_level(const int i) { current_level = i; }
+  int min_width() const;
+  int min_height() const;
 
   private:
   Map map{};
@@ -65,8 +67,6 @@ struct Game {
   bool camera_follow_speed_fast{false};
 
   void draw_toolbar(const GameContext &ctx) const;
-  int min_width() const;
-  int min_height() const;
   void change_state(GameState state);
   void draw_title(const char *title, const Timeout &timeout, const Color bgr_color) const;
 };
