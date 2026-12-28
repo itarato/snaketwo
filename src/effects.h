@@ -10,16 +10,6 @@ constexpr double SIMPLE_SCAN_LIFETIME{0.3};
 constexpr double EXPLOSION_SCAN_RATE{0.02};
 constexpr double EXPLOSION_SCAN_LIFETIME{0.08};
 
-struct SimpleScan : Interactor {
-  SimpleScan() = default;
-
-  void update(GameContext &ctx);
-  void draw(const GameContext &ctx) const;
-
-  private:
-  Stopwatch stopwatch{};
-};
-
 struct ModTransition : Interactor {
   ModTransition() = default;
 

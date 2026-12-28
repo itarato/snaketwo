@@ -18,7 +18,7 @@
 
 void Game::reset() {
   mods.clear();
-  interactors.clear();
+  map_interactors.clear();
 
   score = 0;
   paused = false;
@@ -64,15 +64,17 @@ void Game::update() {
 
   if (paused) return;
 
-  GameContext ctx{map, snake, setup, interactors, score};
+  GameContext ctx{map, snake, setup, map_interactors, score};
 
   for (auto &mod : mods) mod->update(ctx);
-  for (auto &interactor : interactors) interactor->update(ctx);
+  for (auto &interactor : map_interactors) interactor->update(ctx);
+  for (auto &interactor : game_interactors) interactor->update(ctx);
 
-  remove_removable_sptr(interactors);
+  remove_removable_sptr(map_interactors);
+  remove_removable_sptr(game_interactors);
 
   if (state == GameState::GameOverWait && (game_over_wait_timeout.is_timed_out() || IsKeyPressed(KEY_ENTER))) {
-    interactors.push_back(std::make_shared<ModTransition>());
+    game_interactors.push_back(std::make_shared<ModTransition>());
     change_state(GameState::TransitionScreen);
   }
 
@@ -113,14 +115,14 @@ void Game::update() {
 }
 
 void Game::draw() const {
-  const GameContext ctx{const_cast<Map &>(map), const_cast<Snake &>(snake), const_cast<GameSetup &>(setup), const_cast<std::vector<std::shared_ptr<Interactor>> &>(interactors), const_cast<int &>(score)};
+  const GameContext ctx{const_cast<Map &>(map), const_cast<Snake &>(snake), const_cast<GameSetup &>(setup), const_cast<std::vector<std::shared_ptr<Interactor>> &>(map_interactors), const_cast<int &>(score)};
 
   BeginMode2D(camera);
 
   map.draw(ctx);
   snake.draw(ctx);
   if (fog_of_war_enabled) fog_of_war.draw(ctx);
-  for (const auto &interactor : interactors) interactor->draw(ctx);
+  for (const auto &interactor : map_interactors) interactor->draw(ctx);
 
   EndMode2D();
 
@@ -138,6 +140,8 @@ void Game::draw() const {
       draw_title("Death", game_over_wait_timeout, COLOR_GAME_TITLE_DEATH);
     }
   }
+
+  for (const auto &interactor : game_interactors) interactor->draw(ctx);
 }
 
 void Game::clear_state() {

@@ -191,7 +191,7 @@ bool Map::check_obstacle_hit_and_destroy(VectorInt2 coord, GameContext &ctx) {
 
   obstacles.extract(coord);
   asset_manager.play_sound(AssetSound::Explosion);
-  ctx.interactors.push_back(std::make_shared<Explosion>(coord));
+  ctx.map_interactors.push_back(std::make_shared<Explosion>(coord));
 
   return true;
 }

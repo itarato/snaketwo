@@ -115,7 +115,7 @@ void Snake::update_moving(GameContext &ctx) {
     }
 
     if (hit_something) {
-      ctx.interactors.push_back(std::make_shared<Lightning>(head()));
+      ctx.map_interactors.push_back(std::make_shared<Lightning>(head()));
       mark_dead("hit rock");
       return;
     }

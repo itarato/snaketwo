@@ -49,7 +49,8 @@ struct Game {
   int score;
   bool paused;
   std::vector<std::shared_ptr<Mod>> mods{};
-  std::vector<std::shared_ptr<Interactor>> interactors{};
+  std::vector<std::shared_ptr<Interactor>> map_interactors{};
+  std::vector<std::shared_ptr<Interactor>> game_interactors{};
   GameState state{GameState::ShowLevelTitle};
   FogOfWar fog_of_war{};
   Camera2D camera{};

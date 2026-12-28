@@ -7,56 +7,21 @@
 #include "map.h"
 #include "raylib.h"
 
-// SIMPLE SCAN ////////////////////////////////////////////////////////////////
-
-void SimpleScan::update(GameContext &ctx) {
-  double t = stopwatch.elapsed();
-  int line_count{ctx.map.get_unit_height()};
-  int lhs = std::max(static_cast<int>(std::floor((t - SIMPLE_SCAN_LIFETIME) / SIMPLE_SCAN_RATE)), 0);
-
-  if (lhs >= line_count) {
-    bus.send(Event{.kind = EventKind::TransitionOver, .data_int = 0});
-    mark_removable();
-    return;
-  }
-}
-
-void SimpleScan::draw(const GameContext &ctx) const {
-  int line_count{ctx.map.get_unit_height()};
-  int unit_size = ctx.setup.unit_size;
-  int unit_width = ctx.map.get_unit_width();
-
-  double t = stopwatch.elapsed();
-
-  int lhs = std::max(static_cast<int>(std::floor((t - SIMPLE_SCAN_LIFETIME) / SIMPLE_SCAN_RATE)), 0);
-  int rhs = std::min(static_cast<int>(std::floor(t / SIMPLE_SCAN_RATE)), line_count);
-
-  float midpoint = static_cast<float>((lhs + rhs) / 2);
-  float r = static_cast<float>(rhs) - midpoint;
-
-  for (int y = lhs; y < rhs; y++) {
-    float dist{std::fabs(midpoint - y)};
-    float fade{1.f - (dist / r)};
-
-    DrawRectangleRec({0, static_cast<float>(y) * unit_size, static_cast<float>(unit_width * unit_size), static_cast<float>(unit_size)}, Fade(GOLD, fade));
-  }
-}
-
 // MOD TRANSITION /////////////////////////////////////////////////////////////
 
-constexpr double MOD_TRANSITION_LIFETIME{0.03};
+constexpr int MOD_TRANSITION_GRID_DIV{128};
+constexpr double MOD_TRANSITION_LIFETIME{0.01};
 
 void ModTransition::update(GameContext &ctx) {
-  int mod = std::min(ctx.map.get_unit_width(), ctx.map.get_unit_height());
   int curr_mod = static_cast<int>(stopwatch.elapsed() / MOD_TRANSITION_LIFETIME);
 
   if (is_phase_start) {
-    if (curr_mod >= mod) {
+    if (curr_mod >= MOD_TRANSITION_GRID_DIV) {
       is_phase_start = false;
       stopwatch.reset();
     }
   } else {
-    if (curr_mod >= mod) {
+    if (curr_mod >= MOD_TRANSITION_GRID_DIV) {
       bus.send(Event{.kind = EventKind::TransitionOver, .data_int = 0});
       mark_removable();
     }
@@ -64,12 +29,12 @@ void ModTransition::update(GameContext &ctx) {
 }
 
 void ModTransition::draw(const GameContext &ctx) const {
-  int mod = std::min(ctx.map.get_unit_width(), ctx.map.get_unit_height());
-  int unit_size = ctx.setup.unit_size;
+  float w = (1.f * GetScreenWidth()) / MOD_TRANSITION_GRID_DIV;
+  float h = (1.f * GetScreenHeight()) / MOD_TRANSITION_GRID_DIV;
 
-  for (int y = 0; y < ctx.map.get_unit_height(); y++) {
-    for (int x = 0; x < ctx.map.get_unit_width(); x++) {
-      int tile_mod = (y * x) % mod;
+  for (int y = 0; y < MOD_TRANSITION_GRID_DIV; y++) {
+    for (int x = 0; x < MOD_TRANSITION_GRID_DIV; x++) {
+      int tile_mod = (y * x) % MOD_TRANSITION_GRID_DIV;
       int curr_mod = static_cast<int>(stopwatch.elapsed() / MOD_TRANSITION_LIFETIME);
 
       bool should_draw{false};
@@ -81,7 +46,7 @@ void ModTransition::draw(const GameContext &ctx) const {
       }
 
       if (should_draw) {
-        DrawRectangleRec({1.f * x * unit_size, 1.f * y * unit_size, 1.f * unit_size, 1.f * unit_size}, GOLD);
+        DrawRectangleRec({x * w, y * h, w, h}, GOLD);
       }
     }
   }
