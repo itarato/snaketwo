@@ -108,7 +108,7 @@ void Snake::update_moving(GameContext &ctx) {
     }
 
     bool hit_something{false};
-    if (!ctx.map.is_coord_steppable(new_coord)) {
+    if (!ctx.map.is_coord_steppable(new_coord, ctx)) {
       mark_dead("hit obstacle");
       hit_something = true;
     } else {
@@ -205,7 +205,7 @@ void Snake::update_shooting(GameContext &ctx) {
 
 void Snake::mark_dead(const char *reason) {
   LOG("Snake died: %s", reason);
-  bus.send(Event{.kind = EventKind::SnakeDied, .data_int = 0});
+  bus.send(Event{.kind = EventKind::SnakeDied, .data_int = id});
 }
 
 VectorInt2 Snake::head() const {

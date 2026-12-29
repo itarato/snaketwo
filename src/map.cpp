@@ -156,21 +156,18 @@ void Map::reload_background(GameSetup const &game_setup) {
   EndTextureMode();
 }
 
-bool Map::is_coord_steppable(VectorInt2 coord) const {
+bool Map::is_coord_steppable(VectorInt2 coord, const GameContext &ctx) const {
   if (coord.x < 0) return false;
   if (coord.x >= unit_width) return false;
   if (coord.y < 0) return false;
   if (coord.y >= unit_height) return false;
   if (obstacles.contains(coord) && obstacles.at(coord).enabled()) return false;
 
+  for (const auto &[_, snake] : ctx.snakes) {
+    if (snake.is_coord_on_body(coord)) return false;
+  }
+
   return true;
-}
-
-bool Map::is_coord_occuppied(VectorInt2 coord) const {
-  if (!is_coord_steppable(coord)) return false;
-  if (obstacles.contains(coord)) return false;
-
-  return false;
 }
 
 std::optional<VectorInt2> Map::check_portal_end(VectorInt2 coord) const {

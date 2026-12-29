@@ -33,7 +33,7 @@ void pushbox_handler_update(GameContext &ctx) {
       }
 
       // Box squash check.
-      if (!ctx.map.is_coord_steppable(next_coord)) {
+      if (!ctx.map.is_coord_steppable(next_coord, ctx)) {
         snake.mark_dead("squashed a box");
         return;
       }
