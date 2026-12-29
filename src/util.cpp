@@ -2,6 +2,8 @@
 
 #include <algorithm>
 
+#include "asset_manager.h"
+
 void log_va_list(const char *level, const char *fileName, int lineNo, const char *s, va_list args) {
   printf("[%s][\x1b[93m%s\x1b[39m:\x1b[96m%d\x1b[0m] \x1b[94m", level, fileName, lineNo);
   vprintf(s, args);
@@ -69,4 +71,11 @@ int VectorInt2::square_distance(const VectorInt2 &other) const {
 
 double Stopwatch::elapsed() const {
   return GetTime() - start_time;
+}
+
+void draw_text_hcenter(int font_size, const char *text, Color color, int y) {
+  auto font = asset_manager.font(font_size);
+  Vector2 frame = MeasureTextEx(font, text, font_size, 1.f);
+  Vector2 pos{(1.f * GetScreenWidth() - frame.x) / 2.f, 1.f * y};
+  DrawTextEx(font, text, pos, font_size, 1.f, color);
 }

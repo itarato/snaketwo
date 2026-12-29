@@ -11,11 +11,14 @@ struct GameContext;
 struct GameSetup;
 struct Map;
 
-constexpr Color SNAKE_COLORS[4] = {
+constexpr int SNAKE_MAX_COUNT{6};
+constexpr Color SNAKE_COLORS[SNAKE_MAX_COUNT] = {
         RED,
         BLUE,
         ORANGE,
         LIME,
+        VIOLET,
+        BROWN,
 };
 
 enum class SnakeResult {
@@ -30,7 +33,7 @@ struct Snake {
   SnakeResult result{SnakeResult::Failed};
 
   Snake(int id, VectorInt2 start_coord, std::shared_ptr<Control> control) : id(id), start_coord(start_coord), control(control) {
-    if (id >= 4) PANIC("Max snake count is 4");
+    if (id >= SNAKE_MAX_COUNT) PANIC("Max snake count is %d", SNAKE_MAX_COUNT);
   }
 
   Snake(const Snake &) = delete;

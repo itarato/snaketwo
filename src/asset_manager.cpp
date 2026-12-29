@@ -47,6 +47,8 @@ void AssetManager::init() {
   images[AssetImage::SnakeResultSuccess] = LoadTexture("assets/images/result_success.png");
   images[AssetImage::SnakeResultFailure] = LoadTexture("assets/images/result_failure.png");
   images[AssetImage::SnakeResultDeath] = LoadTexture("assets/images/result_death.png");
+
+  // FONT /////////////////////////////////////////////////////////////////////
 }
 
 void AssetManager::deinit() {
@@ -66,4 +68,12 @@ void AssetManager::toggle_sound() {
 
 const Texture2D &AssetManager::image(AssetImage id) const {
   return images.at(id);
+}
+
+Font &AssetManager::font(int size) {
+  if (!fonts.contains(size)) {
+    fonts[size] = LoadFontEx("assets/font/font.ttf", size, 0, 0);
+  }
+
+  return fonts.at(size);
 }

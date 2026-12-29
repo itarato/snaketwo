@@ -42,10 +42,12 @@ struct AssetManager {
   void play_sound(AssetSound id);
   void toggle_sound();
   const Texture2D &image(AssetImage id) const;
+  Font &font(int size);
 
   private:
   std::unordered_map<AssetSound, Sound> sounds{};
   std::unordered_map<AssetImage, Texture2D> images{};
+  std::unordered_map<int, Font> fonts{};
   bool sound_on{true};
 };
 

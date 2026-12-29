@@ -69,25 +69,34 @@ void App::update() {
 
 void App::draw() const {
   if (state == AppState::Init) {
+    ClearBackground(DARKGRAY);
+    int joined_idx{0};
+
     for (int i = 0; i < CONTROL_KEYBOARD_SETUP_COUNT; i++) {
       const char *label;
+      Color color;
       if (keyboard_control_joins.contains(i)) {
-        label = TextFormat("Keyboard %d has joined", i);
+        color = SNAKE_COLORS[joined_idx];
+        label = TextFormat("Player %d has joined", ++joined_idx);
       } else {
-        label = TextFormat("Keyboard %d - press %s to join", i, CONTROL_SHOOT_KEY_NAMES[i]);
+        color = RAYWHITE;
+        label = TextFormat("Keyboard [%d] - press %s to join", i, CONTROL_SHOOT_KEY_NAMES[i]);
       }
-      DrawText(label, 100, 100 + i * (GAME_TEXT_SIZE + GAME_TEXT_PADDING), GAME_TEXT_SIZE, BLACK);
+      draw_text_hcenter(GAME_TEXT_SIZE, label, color, 100 + i * (GAME_TEXT_SIZE + GAME_TEXT_PADDING));
     }
 
     int gamepad_id{0};
     while (IsGamepadAvailable(gamepad_id)) {
       const char *label;
+      Color color;
       if (gamepad_control_joins.contains(gamepad_id)) {
-        label = TextFormat("Gamepad %d has joined", gamepad_id);
+        color = SNAKE_COLORS[joined_idx];
+        label = TextFormat("Player %d has joined", ++joined_idx);
       } else {
-        label = TextFormat("Gamepad %d - press button to join", gamepad_id);
+        color = RAYWHITE;
+        label = TextFormat("Gamepad [%d] - press button to join", gamepad_id);
       }
-      DrawText(label, 100, 100 + (gamepad_id + 2) * (GAME_TEXT_SIZE + GAME_TEXT_PADDING), GAME_TEXT_SIZE, BLACK);
+      draw_text_hcenter(GAME_TEXT_SIZE, label, color, 100 + (gamepad_id + 2) * (GAME_TEXT_SIZE + GAME_TEXT_PADDING));
 
       gamepad_id++;
     }
@@ -95,7 +104,7 @@ void App::draw() const {
 
     int controllers_joined = keyboard_control_joins.size() + gamepad_control_joins.size();
     if (controllers_joined >= 1) {
-      DrawText("Press ENTER to play", 100, 100 + (gamepad_id + 3) * (GAME_TEXT_SIZE + GAME_TEXT_PADDING), GAME_TEXT_SIZE, MAGENTA);
+      draw_text_hcenter(GAME_TEXT_SIZE, "Press ENTER to play", GOLD, 100 + (gamepad_id + 3) * (GAME_TEXT_SIZE + GAME_TEXT_PADDING));
     }
   } else if (state == AppState::Game) {
     game.draw();
