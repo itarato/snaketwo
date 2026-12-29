@@ -26,7 +26,7 @@ void Game::reset() {
   map.is_wrapping_mode = level.is_wrapping_mode;
 
   map.reset(setup);
-  for (auto &[_, snake] : snakes) snake.reset(map, level.snake_size, 0);
+  for (auto &[_, snake] : snakes) snake.reset(level.snake_size, 0);
   setup.reset();
 
   fog_of_war.reset(1, {map.get_unit_width(), map.get_unit_height()}, 3);

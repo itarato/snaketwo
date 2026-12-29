@@ -18,6 +18,13 @@ constexpr Color SNAKE_COLORS[4] = {
         LIME,
 };
 
+enum class SnakeResult {
+  Default,
+  Dead,
+  Failed,
+  Succeeded,
+};
+
 struct Snake {
   int id;
   int score;
@@ -32,7 +39,7 @@ struct Snake {
   Snake(Snake &&) = default;
   Snake &operator=(Snake &&) = default;
 
-  void reset(Map &map, int init_length, int grow_length);
+  void reset(int init_length, int grow_length);
   void update(GameContext &ctx);
   void draw(const GameContext &ctx) const;
   bool is_coord_on_body(VectorInt2 &coord) const;

@@ -178,7 +178,6 @@ struct LevelMaker {
   std::string title;
   bool has_fog_of_war{false};
   std::vector<std::shared_ptr<Mod>> mods{};
-  VectorInt2 map_size{32, 32};
   int snake_size{3};
   bool is_wrapping_mode{true};
 
@@ -196,24 +195,20 @@ struct LevelManager {
     int i = 0;
 
     levels.emplace_back(std::make_shared<LevelGoal__SnakeLength>(16, true), "Grow to length of 16");
-    levels[i].map_size = VectorInt2{24, 12};
     levels[i].mods.emplace_back(std::make_shared<SameCountConsumableMod>(ConsumableKind::Increaser, 1, 2, 4));
     i++;
 
     levels.emplace_back(std::make_shared<LevelGoal__SnakeLength>(32, true), "Grow to length of 32");
-    levels[i].map_size = VectorInt2{20, 8};
     levels[i].mods.emplace_back(std::make_shared<SameCountConsumableMod>(ConsumableKind::Increaser, 1, 2, 4));
     levels[i].snake_size = 1;
     i++;
 
     levels.emplace_back(std::make_shared<LevelGoal__SnakeLength>(3, false), "Shrink to length of 3");
-    levels[i].map_size = VectorInt2{20, 16};
     levels[i].mods.emplace_back(std::make_shared<SameCountConsumableMod>(ConsumableKind::Decreaser, 1, 2, 4));
     levels[i].snake_size = 32;
     i++;
 
     levels.emplace_back(std::make_shared<LevelGoal__Score>(12), "Hit 12 rocks");
-    levels[i].map_size = VectorInt2{20, 30};
     levels[i].mods.emplace_back(std::make_shared<SameCountConsumableMod>(ConsumableKind::Ammo, 1, 3, 3));
     levels[i].mods.emplace_back(std::make_shared<ObstacleMod>());
     levels[i].is_wrapping_mode = false;
@@ -222,7 +217,6 @@ struct LevelManager {
     levels.emplace_back(
             std::make_shared<LevelGoal__And>(std::make_shared<LevelGoal__Score>(16), std::make_shared<LevelGoal__Timeout>(30.0, LevelGoalTimeoutMode::AchieveBefore)),
             "Get 16 points under 30 seconds");
-    levels[i].map_size = VectorInt2{64, 32};
     levels[i].mods.emplace_back(std::make_shared<SameCountConsumableMod>(ConsumableKind::Increaser, 1, 2, 4));
     levels[i].mods.emplace_back(std::make_shared<ObstacleMod>());
     levels[i].mods.emplace_back(std::make_shared<PortalMod>());
@@ -232,7 +226,6 @@ struct LevelManager {
     levels.emplace_back(
             std::make_shared<LevelGoal__PushboxesInPlace>(),
             "Put the box to its place");
-    levels[i].map_size = VectorInt2{20, 20};
     levels[i].mods.emplace_back(std::make_shared<PushBoxMod>(1));
     levels[i].is_wrapping_mode = false;
     i++;
@@ -240,8 +233,7 @@ struct LevelManager {
     levels.emplace_back(
             std::make_shared<LevelGoal__SnakeLength>(2, true),
             "Find the food");
-    levels[i].map_size = VectorInt2{96, 48};
-    levels[i].mods.emplace_back(std::make_shared<OneTimeObstacleMod>(576));
+    levels[i].mods.emplace_back(std::make_shared<OneTimeObstacleMod>(300));
     levels[i].mods.emplace_back(std::make_shared<SameCountConsumableMod>(ConsumableKind::Increaser, 1, 1, 1));
     levels[i].is_wrapping_mode = false;
     levels[i].has_fog_of_war = true;
@@ -251,7 +243,6 @@ struct LevelManager {
     levels.emplace_back(
             std::make_shared<LevelGoal__PushboxesInPlace>(),
             "Put all boxes to its place");
-    levels[i].map_size = VectorInt2{32, 32};
     levels[i].mods.emplace_back(std::make_shared<PushBoxMod>(3));
     levels[i].mods.emplace_back(std::make_shared<ObstacleMod>());
     levels[i].mods.emplace_back(std::make_shared<PortalMod>());

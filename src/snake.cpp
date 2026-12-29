@@ -10,7 +10,7 @@
 #include "game_setup.h"
 #include "map.h"
 
-void Snake::reset(Map &map, int init_length, int grow_length) {
+void Snake::reset(int init_length, int grow_length) {
   clear_state();
 
   for (int i = 0; i < init_length; i++) {

@@ -12,7 +12,7 @@
 constexpr int MOD_TRANSITION_GRID_DIV{128};
 constexpr double MOD_TRANSITION_LIFETIME{0.01};
 
-void ModTransition::update(GameContext &ctx) {
+void ModTransition::update(GameContext &) {
   int curr_mod = static_cast<int>(stopwatch.elapsed() / MOD_TRANSITION_LIFETIME);
 
   if (is_phase_start) {
@@ -28,7 +28,7 @@ void ModTransition::update(GameContext &ctx) {
   }
 }
 
-void ModTransition::draw(const GameContext &ctx) const {
+void ModTransition::draw(const GameContext &) const {
   float w = (1.f * GetScreenWidth()) / MOD_TRANSITION_GRID_DIV;
   float h = (1.f * GetScreenHeight()) / MOD_TRANSITION_GRID_DIV;
 
@@ -77,7 +77,7 @@ void Explosion::draw(const GameContext &ctx) const {
 
 // LIGHTNING //////////////////////////////////////////////////////////////////
 
-void Lightning::update(GameContext &ctx) {
+void Lightning::update(GameContext &) {
   if (timeout.is_timed_out()) mark_removable();
 
   if (repeater.update_and_check()) {
