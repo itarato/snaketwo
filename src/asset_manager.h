@@ -27,6 +27,9 @@ enum class AssetImage {
   Move,
   Obstacle,
   SideArrow,
+  SnakeResultSuccess,
+  SnakeResultFailure,
+  SnakeResultDeath,
 };
 
 struct AssetManager {

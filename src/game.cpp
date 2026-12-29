@@ -9,6 +9,7 @@
 #include "game_context.h"
 #include "pushbox_handler.h"
 #include "raylib.h"
+#include "raymath.h"
 #include "util.h"
 
 void Game::reset() {
@@ -121,7 +122,6 @@ void Game::update__snake_check() {
     change_state(GameState::GameOverWait);
   }
 }
-
 void Game::draw() const {
   const GameContext ctx{const_cast<Map &>(map), const_cast<std::unordered_map<int, Snake> &>(snakes), const_cast<GameSetup &>(setup), const_cast<std::vector<std::shared_ptr<Interactor>> &>(map_interactors)};
 
@@ -142,14 +142,47 @@ void Game::draw() const {
   }
 
   if (state == GameState::GameOverWait) {
-    if (is_victory) {
-      draw_title("Victory", game_over_wait_timeout, COLOR_GAME_TITLE_VICTORY);
-    } else {
-      draw_title("Death", game_over_wait_timeout, COLOR_GAME_TITLE_DEATH);
-    }
+    draw__state__game_over_wait(ctx);
   }
 
   for (const auto &interactor : game_interactors) interactor->draw(ctx);
+}
+
+void Game::draw__state__game_over_wait(const GameContext &ctx) const {
+  if (is_victory) {
+    draw_title("VICTORY", game_over_wait_timeout, COLOR_GAME_TITLE_VICTORY);
+  } else {
+    draw_title("FAILED", game_over_wait_timeout, COLOR_GAME_TITLE_DEATH);
+  }
+
+  static const int snake_pledge_rad{64};
+  static const int snake_pledge_padding{16};
+  size_t snake_count{ctx.snakes.size()};
+
+  int i{0};
+  for (const auto &[id, snake] : ctx.snakes) {
+    Vector2 pos{1.f * (GetScreenWidth() - (snake_pledge_rad * 2 + snake_pledge_padding * 2) * (snake_count - 1)) / 2 + (snake_pledge_rad * 2 + snake_pledge_padding * 2) * i,
+                1.f * GetScreenHeight() * 2 / 3};
+    DrawCircle(
+            pos.x,
+            pos.y,
+            snake_pledge_rad,
+            SNAKE_COLORS[id]);
+
+    AssetImage img;
+    if (snake.result == SnakeResult::Dead) {
+      img = AssetImage::SnakeResultDeath;
+    } else if (snake.result == SnakeResult::Succeeded) {
+      img = AssetImage::SnakeResultSuccess;
+    } else if (snake.result == SnakeResult::Failed) {
+      img = AssetImage::SnakeResultFailure;
+    } else {
+      PANIC("Unexpected snake result");
+    }
+    DrawTextureEx(asset_manager.image(img), Vector2Subtract(pos, {32, 32}), 0.f, 1.f * snake_pledge_rad / 16, WHITE);
+
+    i++;
+  }
 }
 
 void Game::clear_state() {

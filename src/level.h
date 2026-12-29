@@ -135,8 +135,8 @@ struct LevelGoal__And : LevelGoal {
   std::unordered_set<int> failed(const GameContext &ctx) const {
     std::unordered_set<int> out{};
 
-    const auto lhs_result = lhs->succeeded(ctx);
-    const auto rhs_result = rhs->succeeded(ctx);
+    const auto lhs_result = lhs->failed(ctx);
+    const auto rhs_result = rhs->failed(ctx);
 
     for (const auto &[id, _] : ctx.snakes) {
       if (lhs_result.contains(id) || rhs_result.contains(id)) out.insert(id);

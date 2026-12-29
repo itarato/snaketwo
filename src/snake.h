@@ -61,7 +61,7 @@ struct Snake {
   int ammo;
   std::shared_ptr<Control> control;
 
-  void update_moving(GameContext &ctx);
-  void update_eating(GameContext &ctx);
-  void update_shooting(GameContext &ctx);
+  void update__moving(GameContext &ctx);
+  void update__eating(GameContext &ctx);
+  void update__shooting(GameContext &ctx);
 };

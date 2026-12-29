@@ -71,4 +71,6 @@ struct Game {
   void draw_title(const char *title, const Timeout &timeout, const Color bgr_color) const;
   void update__state__player_connection();
   void update__snake_check();
+
+  void draw__state__game_over_wait(const GameContext &ctx) const;
 };

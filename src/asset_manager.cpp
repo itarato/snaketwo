@@ -44,6 +44,9 @@ void AssetManager::init() {
   images[AssetImage::Move] = LoadTexture("assets/images/move.png");
   images[AssetImage::Obstacle] = LoadTexture("assets/images/obstacle.png");
   images[AssetImage::SideArrow] = LoadTexture("assets/images/side_arrow.png");
+  images[AssetImage::SnakeResultSuccess] = LoadTexture("assets/images/result_success.png");
+  images[AssetImage::SnakeResultFailure] = LoadTexture("assets/images/result_failure.png");
+  images[AssetImage::SnakeResultDeath] = LoadTexture("assets/images/result_death.png");
 }
 
 void AssetManager::deinit() {

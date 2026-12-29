@@ -31,9 +31,9 @@ void Snake::clear_state() {
 void Snake::update(GameContext &ctx) {
   if (is_dead()) return;
 
-  update_moving(ctx);
-  update_eating(ctx);
-  update_shooting(ctx);
+  update__moving(ctx);
+  update__eating(ctx);
+  update__shooting(ctx);
 }
 
 void Snake::draw(const GameContext &ctx) const {
@@ -68,7 +68,7 @@ bool Snake::is_coord_on_body(VectorInt2 &coord) const {
   return false;
 }
 
-void Snake::update_moving(GameContext &ctx) {
+void Snake::update__moving(GameContext &ctx) {
   static float speed_boost{6.0};
 
   for (int i = 0; i < 4; i++) {
@@ -171,7 +171,7 @@ void Snake::update_moving(GameContext &ctx) {
   }
 }
 
-void Snake::update_eating(GameContext &ctx) {
+void Snake::update__eating(GameContext &ctx) {
   if (ctx.map.has_food(body.front())) {
     Consumable consumable = ctx.map.consume_at(body.front());
 
@@ -196,7 +196,7 @@ void Snake::update_eating(GameContext &ctx) {
   }
 }
 
-void Snake::update_shooting(GameContext &ctx) {
+void Snake::update__shooting(GameContext &ctx) {
   if (control->is_key_pressed(Key::Shoot)) {
     if (ammo <= 0) {
       asset_manager.play_sound(AssetSound::NoAmmo);

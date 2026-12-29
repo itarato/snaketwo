@@ -25,3 +25,4 @@ Todo
 - recognize controls
 - map collision detection and free tile checks
   - snake can collide with other snake
+- make dead snake be playable until the rest is finished (example: be a ghost and leave poop or something)
