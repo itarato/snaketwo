@@ -1,6 +1,5 @@
 #include "game.h"
 
-#include <algorithm>
 #include <memory>
 #include <utility>
 
