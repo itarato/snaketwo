@@ -4,7 +4,6 @@
 #include <utility>
 
 #include "asset_manager.h"
-#include "control.h"
 #include "effects.h"
 #include "event_bus.h"
 #include "game_context.h"
@@ -32,18 +31,6 @@ void Game::reset() {
 
   fog_of_war.reset(1, {map.get_unit_width(), map.get_unit_height()}, 3);
   is_victory = true;
-}
-
-void Game::init() {
-  // const int snake_count{2};
-  // for (int i = 0; i < snake_count; i++) {
-  //   Snake snake{i, {(map.get_unit_width() * (i + 1)) / (snake_count + 1), map.get_unit_height() / 2}};
-  //   snakes.emplace(i, std::move(snake));
-  // }
-
-  auto control = std::make_shared<KeyboardControl>(0);
-  Snake snake{0, {map.get_unit_width() / 2, map.get_unit_height() / 2}, control};
-  snakes.emplace(0, std::move(snake));
 }
 
 void Game::deinit() {
@@ -188,6 +175,7 @@ void Game::change_state(GameState new_state) {
       break;
 
     case GameState::ShowLevelTitle:
+      // Noop;
       break;
 
     case GameState::TransitionScreen:
@@ -212,4 +200,7 @@ void Game::draw_title(const char *title, const Timeout &timeout, const Color bgr
           timeout.percentage() * 3.f,
           bgr_color);
   DrawText(title, (GetScreenWidth() - title_width) / 2, (GetScreenHeight() - GAME_TITLE_FONT_SIZE) / 2, GAME_TITLE_FONT_SIZE, COLOR_UI_TEXT);
+}
+
+void Game::update__state__player_connection() {
 }

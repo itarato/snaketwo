@@ -1,10 +1,17 @@
 #include "app.h"
 
+#include <memory>
+
 #include "asset_manager.h"
 #include "config.h"
+#include "control.h"
 #include "event_bus.h"
 #include "raylib.h"
+#include "snake.h"
 #include "util.h"
+
+constexpr int GAME_TEXT_SIZE{30};
+constexpr int GAME_TEXT_PADDING{8};
 
 void App::init(const int start_level) {
   SetConfigFlags(FLAG_WINDOW_RESIZABLE);
@@ -13,7 +20,6 @@ void App::init(const int start_level) {
   SetTargetFPS(GetMonitorRefreshRate(GetCurrentMonitor()));
 
   asset_manager.init();
-  game.init();
   game.set_start_level(start_level);
 
   SetWindowSize(game.min_width(), game.min_height());
@@ -27,8 +33,8 @@ void App::run() {
     update();
 
     BeginDrawing();
-    ClearBackground(COLOR_UI_BACKGROUND);
 
+    ClearBackground(COLOR_UI_BACKGROUND);
     draw();
 
     EndDrawing();
@@ -36,16 +42,17 @@ void App::run() {
 }
 
 void App::reset() {
+  game.reset();
   bus.reset();
 }
 
 void App::update() {
   if (state == AppState::Init) {
-    state = AppState::Game;
-    game.reset();
+    update__state_init();
   } else if (state == AppState::Game) {
     game.update();
   } else if (state == AppState::NextGameTransition) {
+    // Noop.
   } else {
     PANIC("Unexpected app state");
   }
@@ -62,10 +69,79 @@ void App::update() {
 
 void App::draw() const {
   if (state == AppState::Init) {
-    // NOP
+    for (int i = 0; i < CONTROL_KEYBOARD_SETUP_COUNT; i++) {
+      const char *label;
+      if (keyboard_control_joins.contains(i)) {
+        label = TextFormat("Keyboard %d has joined", i);
+      } else {
+        label = TextFormat("Keyboard %d - press %s to join", i, CONTROL_SHOOT_KEY_NAMES[i]);
+      }
+      DrawText(label, 100, 100 + i * (GAME_TEXT_SIZE + GAME_TEXT_PADDING), GAME_TEXT_SIZE, BLACK);
+    }
+
+    int gamepad_id{0};
+    while (IsGamepadAvailable(gamepad_id)) {
+      const char *label;
+      if (gamepad_control_joins.contains(gamepad_id)) {
+        label = TextFormat("Gamepad %d has joined", gamepad_id);
+      } else {
+        label = TextFormat("Gamepad %d - press button to join", gamepad_id);
+      }
+      DrawText(label, 100, 100 + (gamepad_id + 2) * (GAME_TEXT_SIZE + GAME_TEXT_PADDING), GAME_TEXT_SIZE, BLACK);
+
+      gamepad_id++;
+    }
   } else if (state == AppState::Game) {
     game.draw();
   } else if (state == AppState::NextGameTransition) {
     game.draw();
+  }
+}
+
+void App::update__state_init() {
+  for (int i = 0; i < CONTROL_KEYBOARD_SETUP_COUNT; i++) {
+    if (IsKeyPressed(CONTROL_KEY_MAP[i][4])) {
+      if (keyboard_control_joins.contains(i)) {
+        keyboard_control_joins.extract(i);
+      } else {
+        keyboard_control_joins.insert(i);
+      }
+    }
+  }
+
+  int gamepad_id{0};
+  while (IsGamepadAvailable(gamepad_id)) {
+    if (IsGamepadButtonPressed(gamepad_id, CONTROL_GAMEPAD_BUTTON_MAP[4])) {
+      if (gamepad_control_joins.contains(gamepad_id)) {
+        gamepad_control_joins.extract(gamepad_id);
+      } else {
+        gamepad_control_joins.insert(gamepad_id);
+      }
+    }
+    gamepad_id++;
+  }
+
+  int controllers_joined = keyboard_control_joins.size() + gamepad_control_joins.size();
+  if (controllers_joined >= 1 && IsKeyPressed(KEY_ENTER)) {
+    int snake_id{0};
+
+    for (const auto &id : keyboard_control_joins) {
+      auto controller = std::make_shared<KeyboardControl>(id);
+      Snake snake{snake_id, {(game.map.get_unit_width() * (snake_id + 1)) / (controllers_joined + 1), game.map.get_unit_height() / 2}, controller};
+
+      game.snakes.emplace(snake_id, std::move(snake));
+      snake_id++;
+    }
+
+    for (const auto &id : gamepad_control_joins) {
+      auto controller = std::make_shared<GamepadControl>(id);
+      Snake snake{snake_id, {(game.map.get_unit_width() * (snake_id + 1)) / (controllers_joined + 1), game.map.get_unit_height() / 2}, controller};
+
+      game.snakes.emplace(snake_id, std::move(snake));
+      snake_id++;
+    }
+
+    state = AppState::Game;
+    game.reset();
   }
 }

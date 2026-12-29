@@ -27,6 +27,9 @@ enum class GameState {
 struct GameContext;
 
 struct Game {
+  std::unordered_map<int, Snake> snakes{};
+  Map map{};
+
   Game() {
     camera.zoom = 1.0;
     camera.rotation = 0.0;
@@ -38,7 +41,6 @@ struct Game {
   Game &operator=(const Game &) = delete;
 
   void reset();
-  void init();
   void deinit();
   void update();
   void draw() const;
@@ -47,8 +49,6 @@ struct Game {
   int min_height() const;
 
   private:
-  Map map{};
-  std::unordered_map<int, Snake> snakes{};
   GameSetup setup{};
   bool paused;
   std::vector<std::shared_ptr<Mod>> mods{};
@@ -69,4 +69,5 @@ struct Game {
   void draw_toolbar(const GameContext &ctx) const;
   void change_state(GameState state);
   void draw_title(const char *title, const Timeout &timeout, const Color bgr_color) const;
+  void update__state__player_connection();
 };

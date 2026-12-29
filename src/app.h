@@ -1,5 +1,7 @@
 #pragma once
 
+#include <unordered_set>
+
 #include "game.h"
 #include "raylib.h"
 
@@ -29,4 +31,7 @@ struct App {
   void reset();
   void update();
   void draw() const;
+  std::unordered_set<int> keyboard_control_joins{};
+  std::unordered_set<int> gamepad_control_joins{};
+  void update__state_init();
 };

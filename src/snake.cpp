@@ -78,6 +78,7 @@ void Snake::update_moving(GameContext &ctx) {
       dir = DIRS[i];
       did_turn = true;
       booster_delay.reset();
+      break;
     }
   }
 
@@ -108,16 +109,17 @@ void Snake::update_moving(GameContext &ctx) {
 
     bool hit_something{false};
     if (!ctx.map.is_coord_steppable(new_coord)) {
+      mark_dead("hit obstacle");
       hit_something = true;
     } else {
       if (is_coord_on_body(new_coord)) {
+        mark_dead("hit self");
         hit_something = true;
       }
     }
 
     if (hit_something) {
       ctx.map_interactors.push_back(std::make_shared<Lightning>(head()));
-      mark_dead("hit rock");
       return;
     }
 
