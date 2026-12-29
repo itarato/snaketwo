@@ -1,6 +1,5 @@
 #pragma once
 
-#include <memory>
 #include <unordered_map>
 
 #include "raylib.h"
@@ -23,6 +22,7 @@ enum class AssetImage {
   Minus,
   Ammo,
   Head,
+  HeadDead,
   Portal,
   Move,
   Obstacle,

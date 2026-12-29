@@ -87,8 +87,8 @@ void Game::update() {
 
   for (const auto &event : bus.get_events()) {
     if (event.kind == EventKind::SnakeDied) {
-      is_victory = false;
-      change_state(GameState::GameOverWait);
+      // is_victory = false;
+      // change_state(GameState::GameOverWait);
     } else if (event.kind == EventKind::PortalWasUsed) {
       camera_follow_speed_fast = true;
     }
@@ -158,7 +158,11 @@ void Game::draw_toolbar(const GameContext &ctx) const {
 
   i = 0;
   for (const auto &[_, snake] : ctx.snakes) {
-    DrawText(TextFormat("SCORE %d  ::  AMMO %d  ::  LENGTH %d", snake.score, snake.get_ammo(), snake.length()), width * i + TOOLBAR_PADDING, GetScreenHeight() - TOOLBAR_FONT_SIZE - TOOLBAR_PADDING / 2, TOOLBAR_FONT_SIZE, COLOR_UI_TEXT);
+    if (snake.is_dead) {
+      DrawText("DEAD", width * i + TOOLBAR_PADDING, GetScreenHeight() - TOOLBAR_FONT_SIZE - TOOLBAR_PADDING / 2, TOOLBAR_FONT_SIZE, COLOR_UI_TEXT);
+    } else {
+      DrawText(TextFormat("SCORE %d  ::  AMMO %d  ::  LENGTH %d", snake.score, snake.get_ammo(), snake.length()), width * i + TOOLBAR_PADDING, GetScreenHeight() - TOOLBAR_FONT_SIZE - TOOLBAR_PADDING / 2, TOOLBAR_FONT_SIZE, COLOR_UI_TEXT);
+    }
     i++;
   }
 }

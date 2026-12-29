@@ -39,6 +39,7 @@ void AssetManager::init() {
   images[AssetImage::Plus] = LoadTexture("assets/images/plus.png");
   images[AssetImage::Minus] = LoadTexture("assets/images/minus.png");
   images[AssetImage::Head] = LoadTexture("assets/images/head.png");
+  images[AssetImage::HeadDead] = LoadTexture("assets/images/head_dead.png");
   images[AssetImage::Portal] = LoadTexture("assets/images/portal.png");
   images[AssetImage::Move] = LoadTexture("assets/images/move.png");
   images[AssetImage::Obstacle] = LoadTexture("assets/images/obstacle.png");

@@ -21,6 +21,7 @@ constexpr Color SNAKE_COLORS[4] = {
 struct Snake {
   int id;
   int score;
+  bool is_dead{false};
 
   Snake(int id, VectorInt2 start_coord, std::shared_ptr<Control> control) : id(id), start_coord(start_coord), control(control) {
     if (id >= 4) PANIC("Max snake count is 4");
