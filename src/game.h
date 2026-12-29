@@ -12,7 +12,7 @@
 #include "mod.h"
 #include "snake.h"
 
-constexpr int TOOLBAR_FONT_SIZE{30};
+constexpr int TOOLBAR_FONT_SIZE{20};
 constexpr int TOOLBAR_PADDING{16};
 constexpr int GAME_TITLE_FONT_SIZE{20};
 constexpr int GAME_TITLE_BGR_PADDING{16};

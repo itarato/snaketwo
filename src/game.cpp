@@ -94,16 +94,16 @@ void Game::update() {
     }
   }
 
-  auto &level = level_manager.levels.at(current_level);
-  if (level.goal->is_goal_reached(ctx)) {
-    current_level = (current_level + 1) % level_manager.levels.size();
-    change_state(GameState::GameOverWait);
-  }
+  // auto &level = level_manager.levels.at(current_level);
+  // if (level.goal->succeeded(ctx)) {
+  //   current_level = (current_level + 1) % level_manager.levels.size();
+  //   change_state(GameState::GameOverWait);
+  // }
 
-  if (level.goal->is_goal_failed(ctx)) {
-    is_victory = false;
-    change_state(GameState::GameOverWait);
-  }
+  // if (level.goal->failed(ctx)) {
+  //   is_victory = false;
+  //   change_state(GameState::GameOverWait);
+  // }
 }
 
 void Game::draw() const {
@@ -142,10 +142,25 @@ void Game::clear_state() {
   mods.clear();
 }
 
-void Game::draw_toolbar(const GameContext &) const {
+void Game::draw_toolbar(const GameContext &ctx) const {
   float height = TOOLBAR_FONT_SIZE + TOOLBAR_PADDING * 2;
   DrawRectangleRec({0, static_cast<float>(GetScreenHeight()) - height, static_cast<float>(GetScreenWidth()), height}, COLOR_UI_DARK);
-  // DrawText(TextFormat("SCORE %d  ::  AMMO %d  ::  LENGTH %d", snake.score, ctx.snake.get_ammo(), ctx.snake.length()), TOOLBAR_PADDING, GetScreenHeight() - TOOLBAR_FONT_SIZE - TOOLBAR_PADDING, TOOLBAR_FONT_SIZE, COLOR_UI_TEXT);
+
+  size_t snake_count = ctx.snakes.size();
+  float width = 1.f * GetScreenWidth() / snake_count;
+  int i{0};
+  for (const auto &[id, snake] : ctx.snakes) {
+    DrawRectangleRec({width * i, GetScreenHeight() - height, width, height}, SNAKE_COLORS[id]);
+    i++;
+  }
+
+  DrawRectangleRec({0, static_cast<float>(GetScreenHeight()) - height + TOOLBAR_PADDING, static_cast<float>(GetScreenWidth()), height - TOOLBAR_PADDING}, Fade(BLACK, 0.3f));
+
+  i = 0;
+  for (const auto &[_, snake] : ctx.snakes) {
+    DrawText(TextFormat("SCORE %d  ::  AMMO %d  ::  LENGTH %d", snake.score, snake.get_ammo(), snake.length()), width * i + TOOLBAR_PADDING, GetScreenHeight() - TOOLBAR_FONT_SIZE - TOOLBAR_PADDING / 2, TOOLBAR_FONT_SIZE, COLOR_UI_TEXT);
+    i++;
+  }
 }
 
 int Game::min_width() const {

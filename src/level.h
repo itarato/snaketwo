@@ -2,7 +2,7 @@
 
 #include <memory>
 #include <string>
-#include <vector>
+#include <unordered_set>
 
 #include "game_context.h"
 #include "map.h"
@@ -18,8 +18,8 @@ struct LevelGoal {
   LevelGoal() {}
   ~LevelGoal() = default;
 
-  virtual bool is_goal_reached(const GameContext &ctx) const = 0;
-  virtual bool is_goal_failed(const GameContext &ctx) const = 0;
+  virtual std::unordered_set<int> succeeded(const GameContext &ctx) const = 0;
+  virtual std::unordered_set<int> failed(const GameContext &ctx) const = 0;
 
   virtual void reset() {}
 };
@@ -27,18 +27,22 @@ struct LevelGoal {
 struct LevelGoal__SnakeLength : LevelGoal {
   LevelGoal__SnakeLength(size_t length, bool is_gte) : LevelGoal(), length(length), is_gte(is_gte) {}
 
-  bool is_goal_reached(const GameContext &) const {
-    return false;
-    // TODO
-    // if (is_gte) {
-    //   return ctx.snake.length() >= length;
-    // } else {
-    //   return ctx.snake.length() <= length;
-    // }
+  std::unordered_set<int> succeeded(const GameContext &ctx) const {
+    std::unordered_set<int> out{};
+
+    for (const auto &[id, snake] : ctx.snakes) {
+      if (is_gte) {
+        if (snake.length() >= length) out.insert(id);
+      } else {
+        if (snake.length() <= length) out.insert(id);
+      }
+    }
+
+    return out;
   }
 
-  bool is_goal_failed(const GameContext &) const {
-    return false;
+  std::unordered_set<int> failed(const GameContext &) const {
+    return {};
   }
 
   private:
@@ -49,14 +53,18 @@ struct LevelGoal__SnakeLength : LevelGoal {
 struct LevelGoal__Score : LevelGoal {
   LevelGoal__Score(int score) : LevelGoal(), score(score) {}
 
-  bool is_goal_reached(const GameContext &) const {
-    return false;
-    // TODO
-    // return ctx.snake.score >= score;
+  std::unordered_set<int> succeeded(const GameContext &ctx) const {
+    std::unordered_set<int> out{};
+
+    for (const auto &[id, snake] : ctx.snakes) {
+      if (snake.score >= score) out.insert(id);
+    }
+
+    return out;
   }
 
-  bool is_goal_failed(const GameContext &) const {
-    return false;
+  std::unordered_set<int> failed(const GameContext &) const {
+    return {};
   }
 
   private:
@@ -71,23 +79,32 @@ enum class LevelGoalTimeoutMode {
 struct LevelGoal__Timeout : LevelGoal {
   LevelGoal__Timeout(double t, LevelGoalTimeoutMode mode) : LevelGoal(), timeout(t), mode(mode) {}
 
-  bool is_goal_reached(const GameContext &) const {
+  std::unordered_set<int> succeeded(const GameContext &ctx) const {
+    std::unordered_set<int> out{};
+    bool completed{false};
+
     if (mode == LevelGoalTimeoutMode::AchieveBefore) {
-      return !timeout.is_timed_out();
+      completed = !timeout.is_timed_out();
     } else if (mode == LevelGoalTimeoutMode::SurviveAfter) {
-      return timeout.is_timed_out();
+      completed = timeout.is_timed_out();
     }
 
-    PANIC("Unreachable");
-    return false;
+    if (completed) {
+      for (const auto &[id, _] : ctx.snakes) out.insert(id);
+    }
+
+    return out;
   }
 
-  bool is_goal_failed(const GameContext &) const {
+  std::unordered_set<int> failed(const GameContext &ctx) const {
+    std::unordered_set<int> out{};
     if (mode == LevelGoalTimeoutMode::AchieveBefore) {
-      return timeout.is_timed_out();
+      if (timeout.is_timed_out()) {
+        for (const auto &[id, _] : ctx.snakes) out.insert(id);
+      }
     }
 
-    return false;
+    return out;
   }
 
   void reset() {
@@ -102,12 +119,30 @@ struct LevelGoal__Timeout : LevelGoal {
 struct LevelGoal__And : LevelGoal {
   LevelGoal__And(std::shared_ptr<LevelGoal> lhs, std::shared_ptr<LevelGoal> rhs) : LevelGoal(), lhs(lhs), rhs(rhs) {}
 
-  bool is_goal_reached(const GameContext &ctx) const {
-    return lhs->is_goal_reached(ctx) && rhs->is_goal_reached(ctx);
+  std::unordered_set<int> succeeded(const GameContext &ctx) const {
+    std::unordered_set<int> out{};
+
+    const auto lhs_result = lhs->succeeded(ctx);
+    const auto rhs_result = rhs->succeeded(ctx);
+
+    for (const auto &[id, _] : ctx.snakes) {
+      if (lhs_result.contains(id) && rhs_result.contains(id)) out.insert(id);
+    }
+
+    return out;
   }
 
-  bool is_goal_failed(const GameContext &ctx) const {
-    return lhs->is_goal_failed(ctx) || rhs->is_goal_failed(ctx);
+  std::unordered_set<int> failed(const GameContext &ctx) const {
+    std::unordered_set<int> out{};
+
+    const auto lhs_result = lhs->succeeded(ctx);
+    const auto rhs_result = rhs->succeeded(ctx);
+
+    for (const auto &[id, _] : ctx.snakes) {
+      if (lhs_result.contains(id) || rhs_result.contains(id)) out.insert(id);
+    }
+
+    return out;
   }
 
   void reset() {
@@ -123,16 +158,18 @@ struct LevelGoal__And : LevelGoal {
 struct LevelGoal__PushboxesInPlace : LevelGoal {
   LevelGoal__PushboxesInPlace() : LevelGoal() {}
 
-  bool is_goal_reached(const GameContext &ctx) const {
+  std::unordered_set<int> succeeded(const GameContext &ctx) const {
     for (const auto &pb : ctx.map.pushboxes) {
-      if (!pb.is_solved()) return false;
+      if (!pb.is_solved()) return {};
     }
 
-    return true;
+    std::unordered_set<int> out{};
+    for (const auto &[id, _] : ctx.snakes) out.insert(id);
+    return out;
   }
 
-  bool is_goal_failed(const GameContext &) const {
-    return false;
+  std::unordered_set<int> failed(const GameContext &) const {
+    return {};
   }
 };
 
