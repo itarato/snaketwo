@@ -4,6 +4,7 @@
 #include <utility>
 
 #include "asset_manager.h"
+#include "control.h"
 #include "effects.h"
 #include "event_bus.h"
 #include "game_context.h"
@@ -34,11 +35,15 @@ void Game::reset() {
 }
 
 void Game::init() {
-  const int snake_count{2};
-  for (int i = 0; i < snake_count; i++) {
-    Snake snake{i, {(map.get_unit_width() * (i + 1)) / (snake_count + 1), map.get_unit_height() / 2}};
-    snakes.emplace(i, std::move(snake));
-  }
+  // const int snake_count{2};
+  // for (int i = 0; i < snake_count; i++) {
+  //   Snake snake{i, {(map.get_unit_width() * (i + 1)) / (snake_count + 1), map.get_unit_height() / 2}};
+  //   snakes.emplace(i, std::move(snake));
+  // }
+
+  auto control = std::make_shared<KeyboardControl>(0);
+  Snake snake{0, {map.get_unit_width() / 2, map.get_unit_height() / 2}, control};
+  snakes.emplace(0, std::move(snake));
 }
 
 void Game::deinit() {

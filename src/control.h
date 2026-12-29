@@ -1,6 +1,7 @@
 #pragma once
 
 #include "raylib.h"
+#include "util.h"
 
 enum class Key {
   Up,
@@ -10,15 +11,38 @@ enum class Key {
   Shoot,
 };
 
-constexpr int CONTROL_KEY_MAP[2][5] = {{KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT, KEY_SPACE}, {KEY_W, KEY_S, KEY_A, KEY_D, KEY_LEFT_SHIFT}};
 constexpr Key DIR_KEYS[4] = {Key::Up, Key::Right, Key::Down, Key::Left};
+
+constexpr int CONTROL_KEY_MAP[2][5] = {{KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT, KEY_SPACE}, {KEY_W, KEY_S, KEY_A, KEY_D, KEY_LEFT_SHIFT}};
+constexpr int CONTROL_GAMEPAD_BUTTON_MAP[5] = {GAMEPAD_BUTTON_LEFT_FACE_UP, GAMEPAD_BUTTON_LEFT_FACE_DOWN, GAMEPAD_BUTTON_LEFT_FACE_LEFT, GAMEPAD_BUTTON_LEFT_FACE_RIGHT, GAMEPAD_BUTTON_RIGHT_FACE_DOWN};
+
+constexpr float AXIS_PRESS_THRESHOLD{0.75f};
 
 struct Control {
   Control(int id) : id(id) {}
+  ~Control() = default;
 
-  bool is_key_pressed(Key key) const;
-  bool is_key_down(Key key) const;
+  virtual bool is_key_pressed(Key key) const = 0;
+  virtual bool is_key_down(Key key) const = 0;
 
-  private:
+  protected:
   int id;
+};
+
+struct KeyboardControl : Control {
+  KeyboardControl(int id) : Control(id) {
+    if (id >= 2) PANIC("Invalid keyboard setup ID %d", id);
+  }
+
+  bool is_key_pressed(Key key) const override;
+  bool is_key_down(Key key) const override;
+};
+
+struct GamepadControl : Control {
+  GamepadControl(int id) : Control(id) {
+    if (!IsGamepadAvailable(id)) PANIC("Gamepad %d is not available", id);
+  }
+
+  bool is_key_pressed(Key key) const override;
+  bool is_key_down(Key key) const override;
 };

@@ -1,19 +1,28 @@
 #pragma once
 
 #include <deque>
+#include <memory>
 
 #include "control.h"
+#include "raylib.h"
 #include "util.h"
 
 struct GameContext;
 struct GameSetup;
 struct Map;
 
+constexpr Color SNAKE_COLORS[4] = {
+        RED,
+        BLUE,
+        ORANGE,
+        LIME,
+};
+
 struct Snake {
   int id;
   int score;
 
-  Snake(int id, VectorInt2 start_coord) : id(id), start_coord(start_coord), control(id) {
+  Snake(int id, VectorInt2 start_coord, std::shared_ptr<Control> control) : id(id), start_coord(start_coord), control(control) {
     if (id >= 4) PANIC("Max snake count is 4");
   }
 
@@ -42,7 +51,7 @@ struct Snake {
   Timeout booster_delay{0.3};
   bool just_entered_portal{false};
   int ammo;
-  Control control;
+  std::shared_ptr<Control> control;
 
   void update_moving(GameContext &ctx);
   void update_eating(GameContext &ctx);

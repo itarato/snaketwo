@@ -46,7 +46,7 @@ void ModTransition::draw(const GameContext &ctx) const {
       }
 
       if (should_draw) {
-        DrawRectangleRec({x * w, y * h, w, h}, GOLD);
+        DrawRectangleRec({x * w, y * h, w, h}, COLOR_UI_DARK);
       }
     }
   }
