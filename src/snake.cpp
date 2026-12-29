@@ -25,11 +25,11 @@ void Snake::clear_state() {
   score = 0;
   dir = DIR_NORTH;
   ammo = 5;
-  is_dead = false;
+  result = SnakeResult::Failed;
 }
 
 void Snake::update(GameContext &ctx) {
-  if (is_dead) return;
+  if (is_dead()) return;
 
   update_moving(ctx);
   update_eating(ctx);
@@ -44,13 +44,13 @@ void Snake::draw(const GameContext &ctx) const {
     Rectangle rec{pos.x, pos.y, static_cast<float>(ctx.setup.unit_size), static_cast<float>(ctx.setup.unit_size)};
 
     Color snake_color{SNAKE_COLORS[id]};
-    if (is_dead) {
+    if (is_dead()) {
       snake_color = ColorLerp(snake_color, DARKGRAY, 0.5f);
     }
 
     if (is_head) {
       DrawRectangleRec(rec, snake_color);
-      DrawTextureRec(asset_manager.image(is_dead ? AssetImage::HeadDead : AssetImage::Head), rec, pos, WHITE);
+      DrawTextureRec(asset_manager.image(is_dead() ? AssetImage::HeadDead : AssetImage::Head), rec, pos, WHITE);
     } else {
       DrawRectangleLinesEx(rec, 4, snake_color);
       DrawRectangleRec({static_cast<float>(unit.x) * ctx.setup.unit_size + 8, static_cast<float>(unit.y) * ctx.setup.unit_size + 8, static_cast<float>(ctx.setup.unit_size) - 16, static_cast<float>(ctx.setup.unit_size) - 16}, snake_color);
@@ -213,7 +213,7 @@ void Snake::update_shooting(GameContext &ctx) {
 
 void Snake::mark_dead(const char *reason) {
   LOG("Snake died: %s", reason);
-  is_dead = true;
+  result = SnakeResult::Dead;
   bus.send(Event{.kind = EventKind::SnakeDied, .data_int = id});
 }
 

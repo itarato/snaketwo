@@ -112,7 +112,7 @@ void Game::update() {
 void Game::update__snake_check() {
   int alive_count{0};
   for (const auto &[_, snake] : snakes) {
-    if (!snake.is_dead) alive_count++;
+    if (!snake.is_dead()) alive_count++;
   }
 
   if (alive_count == 0) {
@@ -173,7 +173,7 @@ void Game::draw_toolbar(const GameContext &ctx) const {
 
   i = 0;
   for (const auto &[_, snake] : ctx.snakes) {
-    if (snake.is_dead) {
+    if (snake.result == SnakeResult::Dead) {
       DrawText("DEAD", width * i + TOOLBAR_PADDING, GetScreenHeight() - TOOLBAR_FONT_SIZE - TOOLBAR_PADDING / 2, TOOLBAR_FONT_SIZE, COLOR_UI_TEXT);
     } else {
       DrawText(TextFormat("SCORE %d  ::  AMMO %d  ::  LENGTH %d", snake.score, snake.get_ammo(), snake.length()), width * i + TOOLBAR_PADDING, GetScreenHeight() - TOOLBAR_FONT_SIZE - TOOLBAR_PADDING / 2, TOOLBAR_FONT_SIZE, COLOR_UI_TEXT);

@@ -19,7 +19,6 @@ constexpr Color SNAKE_COLORS[4] = {
 };
 
 enum class SnakeResult {
-  Default,
   Dead,
   Failed,
   Succeeded,
@@ -28,7 +27,7 @@ enum class SnakeResult {
 struct Snake {
   int id;
   int score;
-  bool is_dead{false};
+  SnakeResult result{SnakeResult::Failed};
 
   Snake(int id, VectorInt2 start_coord, std::shared_ptr<Control> control) : id(id), start_coord(start_coord), control(control) {
     if (id >= 4) PANIC("Max snake count is 4");
@@ -49,6 +48,7 @@ struct Snake {
   void mark_dead(const char *reason);
   size_t length() const { return body.size(); }
   void clear_state();
+  constexpr bool is_dead() const { return result == SnakeResult::Dead; }
 
   private:
   VectorInt2 start_coord;
