@@ -91,6 +91,12 @@ void App::draw() const {
 
       gamepad_id++;
     }
+
+
+    int controllers_joined = keyboard_control_joins.size() + gamepad_control_joins.size();
+    if (controllers_joined >= 1) {
+      DrawText("Press ENTER to play", 100, 100 + (gamepad_id + 3) * (GAME_TEXT_SIZE + GAME_TEXT_PADDING), GAME_TEXT_SIZE, MAGENTA);
+    }
   } else if (state == AppState::Game) {
     game.draw();
   } else if (state == AppState::NextGameTransition) {

@@ -40,7 +40,7 @@ void Game::deinit() {
 void Game::update() {
   if (IsKeyPressed(KEY_R)) reset();
   if (IsKeyPressed(KEY_P)) paused = !paused;
-  if (IsKeyPressed(KEY_S)) asset_manager.toggle_sound();
+  if (IsKeyPressed(KEY_M)) asset_manager.toggle_sound();
   if (IsKeyPressed(KEY_F)) fog_of_war_enabled = !fog_of_war_enabled;
 
   if (IsKeyPressed(KEY_COMMA)) {
