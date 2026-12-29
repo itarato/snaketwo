@@ -100,6 +100,7 @@ void Game::update() {
   if (succeeded_snakes.size() >= 1) {
     current_level = (current_level + 1) % level_manager.levels.size();
     is_victory = true;
+    for (const auto &id : succeeded_snakes) ctx.snakes.at(id).result = SnakeResult::Succeeded;
     change_state(GameState::GameOverWait);
   }
 

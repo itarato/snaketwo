@@ -44,9 +44,7 @@ void Snake::draw(const GameContext &ctx) const {
     Rectangle rec{pos.x, pos.y, static_cast<float>(ctx.setup.unit_size), static_cast<float>(ctx.setup.unit_size)};
 
     Color snake_color{SNAKE_COLORS[id]};
-    if (is_dead()) {
-      snake_color = ColorLerp(snake_color, DARKGRAY, 0.5f);
-    }
+    if (is_dead()) snake_color = ColorLerp(snake_color, DARKGRAY, 0.5f);
 
     if (is_head) {
       DrawRectangleRec(rec, snake_color);
