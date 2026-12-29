@@ -70,4 +70,5 @@ struct Game {
   void change_state(GameState state);
   void draw_title(const char *title, const Timeout &timeout, const Color bgr_color) const;
   void update__state__player_connection();
+  void update__snake_check();
 };

@@ -1,5 +1,6 @@
 #include "game.h"
 
+#include <algorithm>
 #include <memory>
 #include <utility>
 
@@ -85,25 +86,40 @@ void Game::update() {
     fog_of_war.update(ctx);
   }
 
+  update__snake_check();
+
   for (const auto &event : bus.get_events()) {
     if (event.kind == EventKind::SnakeDied) {
-      // is_victory = false;
-      // change_state(GameState::GameOverWait);
+      asset_manager.play_sound(AssetSound::Bang);
     } else if (event.kind == EventKind::PortalWasUsed) {
       camera_follow_speed_fast = true;
     }
   }
 
-  // auto &level = level_manager.levels.at(current_level);
-  // if (level.goal->succeeded(ctx)) {
-  //   current_level = (current_level + 1) % level_manager.levels.size();
-  //   change_state(GameState::GameOverWait);
-  // }
+  auto &level = level_manager.levels.at(current_level);
+  const auto succeeded_snakes = level.goal->succeeded(ctx);
+  if (succeeded_snakes.size() >= 1) {
+    current_level = (current_level + 1) % level_manager.levels.size();
+    is_victory = true;
+    change_state(GameState::GameOverWait);
+  }
 
-  // if (level.goal->failed(ctx)) {
-  //   is_victory = false;
-  //   change_state(GameState::GameOverWait);
-  // }
+  const auto failed_snakes = level.goal->failed(ctx);
+  for (const auto &id : failed_snakes) {
+    ctx.snakes.at(id).mark_dead("failed challenge");
+  }
+}
+
+void Game::update__snake_check() {
+  int alive_count{0};
+  for (const auto &[_, snake] : snakes) {
+    if (!snake.is_dead) alive_count++;
+  }
+
+  if (alive_count == 0) {
+    is_victory = false;
+    change_state(GameState::GameOverWait);
+  }
 }
 
 void Game::draw() const {
@@ -184,8 +200,6 @@ void Game::change_state(GameState new_state) {
 
       if (is_victory) {
         asset_manager.play_sound(AssetSound::Victory);
-      } else {
-        asset_manager.play_sound(AssetSound::Bang);
       }
       break;
 
