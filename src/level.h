@@ -164,7 +164,9 @@ struct LevelGoal__PushboxesInPlace : LevelGoal {
     }
 
     std::unordered_set<int> out{};
-    for (const auto &[id, _] : ctx.snakes) out.insert(id);
+    for (const auto &[id, snake] : ctx.snakes) {
+      if (!snake.is_dead()) out.insert(id);
+    }
     return out;
   }
 

@@ -70,7 +70,11 @@ void App::update() {
 void App::draw() const {
   if (state == AppState::Init) {
     ClearBackground(DARKGRAY);
+
+    draw_text_hcenter(96, "Snaketwo", ORANGE, 16);
+
     int joined_idx{0};
+    static const int controller_menu_voffset{160};
 
     for (int i = 0; i < CONTROL_KEYBOARD_SETUP_COUNT; i++) {
       const char *label;
@@ -82,7 +86,7 @@ void App::draw() const {
         color = RAYWHITE;
         label = TextFormat("Keyboard [%d] - press %s to join", i, CONTROL_SHOOT_KEY_NAMES[i]);
       }
-      draw_text_hcenter(GAME_TEXT_SIZE, label, color, 100 + i * (GAME_TEXT_SIZE + GAME_TEXT_PADDING));
+      draw_text_hcenter(GAME_TEXT_SIZE, label, color, controller_menu_voffset + i * (GAME_TEXT_SIZE + GAME_TEXT_PADDING));
     }
 
     int gamepad_id{0};
@@ -96,7 +100,7 @@ void App::draw() const {
         color = RAYWHITE;
         label = TextFormat("Gamepad [%d] - press button to join", gamepad_id);
       }
-      draw_text_hcenter(GAME_TEXT_SIZE, label, color, 100 + (gamepad_id + 2) * (GAME_TEXT_SIZE + GAME_TEXT_PADDING));
+      draw_text_hcenter(GAME_TEXT_SIZE, label, color, controller_menu_voffset + (gamepad_id + CONTROL_KEYBOARD_SETUP_COUNT) * (GAME_TEXT_SIZE + GAME_TEXT_PADDING));
 
       gamepad_id++;
     }
@@ -104,7 +108,7 @@ void App::draw() const {
 
     int controllers_joined = keyboard_control_joins.size() + gamepad_control_joins.size();
     if (controllers_joined >= 1) {
-      draw_text_hcenter(GAME_TEXT_SIZE, "Press ENTER to play", GOLD, 100 + (gamepad_id + 3) * (GAME_TEXT_SIZE + GAME_TEXT_PADDING));
+      draw_text_hcenter(GAME_TEXT_SIZE, "Press ENTER to play", GOLD, controller_menu_voffset + (gamepad_id + CONTROL_KEYBOARD_SETUP_COUNT + 1) * (GAME_TEXT_SIZE + GAME_TEXT_PADDING));
     }
   } else if (state == AppState::Game) {
     game.draw();
