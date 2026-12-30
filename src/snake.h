@@ -45,6 +45,7 @@ struct Snake {
   void update(GameContext &ctx);
   void draw(const GameContext &ctx) const;
   bool is_coord_on_body(VectorInt2 &coord) const;
+  bool is_coord_around_head(VectorInt2 &coord, int dist) const;
   constexpr int get_ammo() const { return ammo; }
   constexpr int get_dir() const { return dir; }
   VectorInt2 head() const;
@@ -57,6 +58,7 @@ struct Snake {
   VectorInt2 start_coord;
   int dir;
   std::deque<VectorInt2> body{};
+  std::deque<VectorInt2> dead_body{};
   int grow_length;
   Repeater move_repeater{0.2};
   Timeout booster_delay{0.3};
@@ -67,4 +69,5 @@ struct Snake {
   void update__moving(GameContext &ctx);
   void update__eating(GameContext &ctx);
   void update__shooting(GameContext &ctx);
+  void update__ghost_moving(GameContext &ctx);
 };

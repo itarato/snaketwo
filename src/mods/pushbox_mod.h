@@ -10,7 +10,7 @@ struct PushBoxMod : Mod {
   }
 
   void update(GameContext &ctx) override;
-  void reset() {
+  void reset() override {
     first_run = true;
   }
 

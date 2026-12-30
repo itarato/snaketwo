@@ -235,7 +235,7 @@ struct LevelManager {
     levels.emplace_back(
             std::make_shared<LevelGoal__SnakeLength>(2, true),
             "Find the food");
-    levels[i].mods.emplace_back(std::make_shared<OneTimeObstacleMod>(300));
+    levels[i].mods.emplace_back(std::make_shared<OneTimeObstacleMod>(256));
     levels[i].mods.emplace_back(std::make_shared<SameCountConsumableMod>(ConsumableKind::Increaser, 1, 1, 1));
     levels[i].is_wrapping_mode = false;
     levels[i].has_fog_of_war = true;

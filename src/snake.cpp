@@ -22,6 +22,7 @@ void Snake::reset(int init_length, int grow_length) {
 
 void Snake::clear_state() {
   body.clear();
+  dead_body.clear();
   score = 0;
   dir = DIR_NORTH;
   ammo = 5;
@@ -29,9 +30,12 @@ void Snake::clear_state() {
 }
 
 void Snake::update(GameContext &ctx) {
-  if (is_dead()) return;
-
   update__moving(ctx);
+
+  if (is_dead()) {
+    return;
+  }
+
   update__eating(ctx);
   update__shooting(ctx);
 }
@@ -44,7 +48,7 @@ void Snake::draw(const GameContext &ctx) const {
     Rectangle rec{pos.x, pos.y, static_cast<float>(ctx.setup.unit_size), static_cast<float>(ctx.setup.unit_size)};
 
     Color snake_color{SNAKE_COLORS[id]};
-    if (is_dead()) snake_color = ColorLerp(snake_color, DARKGRAY, 0.5f);
+    if (is_dead()) snake_color = Fade(DARKGRAY, 0.5f);
 
     if (is_head) {
       DrawRectangleRec(rec, snake_color);
@@ -56,16 +60,42 @@ void Snake::draw(const GameContext &ctx) const {
 
     is_head = false;
   }
+
+  if (is_dead()) {
+    is_head = true;
+    for (auto const &unit : dead_body) {
+      Vector2 pos{static_cast<float>(unit.x) * ctx.setup.unit_size, static_cast<float>(unit.y) * ctx.setup.unit_size};
+      Rectangle rec{pos.x, pos.y, static_cast<float>(ctx.setup.unit_size), static_cast<float>(ctx.setup.unit_size)};
+
+      Color snake_color = ColorLerp(SNAKE_COLORS[id], DARKGRAY, 0.5f);
+
+      if (is_head) {
+        DrawRectangleRec(rec, snake_color);
+        DrawTextureRec(asset_manager.image(is_dead() ? AssetImage::HeadDead : AssetImage::Head), rec, pos, WHITE);
+      } else {
+        DrawRectangleLinesEx(rec, 4, snake_color);
+        DrawRectangleRec({static_cast<float>(unit.x) * ctx.setup.unit_size + 8, static_cast<float>(unit.y) * ctx.setup.unit_size + 8, static_cast<float>(ctx.setup.unit_size) - 16, static_cast<float>(ctx.setup.unit_size) - 16}, snake_color);
+      }
+
+      is_head = false;
+    }
+  }
 }
 
 bool Snake::is_coord_on_body(VectorInt2 &coord) const {
-  for (auto &unit : body) {
+  for (auto &unit : is_dead() ? dead_body : body) {
     if (unit == coord) {
       return true;
     }
   }
 
   return false;
+}
+
+bool Snake::is_coord_around_head(VectorInt2 &coord, int dist) const {
+  VectorInt2 pos{head().x + DIR_OFFSETS[dir][0] * dist, head().y + DIR_OFFSETS[dir][1] * dist};
+
+  return pos.square_distance(coord) <= dist;
 }
 
 void Snake::update__moving(GameContext &ctx) {
@@ -93,7 +123,7 @@ void Snake::update__moving(GameContext &ctx) {
 
   if (move_is_scheduled || did_turn) {
     VectorInt2 new_coord = VectorInt2(body.front().x + DIR_OFFSETS[dir][0], body.front().y + DIR_OFFSETS[dir][1]);
-    if (ctx.map.is_wrapping_mode) {
+    if (ctx.map.is_wrapping_mode || is_dead()) {
       new_coord.x = (new_coord.x + ctx.map.get_unit_width()) % ctx.map.get_unit_width();
       new_coord.y = (new_coord.y + ctx.map.get_unit_height()) % ctx.map.get_unit_height();
     }
@@ -113,20 +143,22 @@ void Snake::update__moving(GameContext &ctx) {
       }
     }
 
-    bool hit_something{false};
-    if (!ctx.map.is_coord_steppable(new_coord, ctx)) {
-      mark_dead("hit obstacle");
-      hit_something = true;
-    } else {
-      if (is_coord_on_body(new_coord)) {
-        mark_dead("hit self");
+    if (!is_dead()) {
+      bool hit_something{false};
+      if (!ctx.map.is_coord_steppable(new_coord, ctx)) {
+        mark_dead("hit obstacle");
         hit_something = true;
+      } else {
+        if (is_coord_on_body(new_coord)) {
+          mark_dead("hit self");
+          hit_something = true;
+        }
       }
-    }
 
-    if (hit_something) {
-      ctx.map_interactors.push_back(std::make_shared<Lightning>(head()));
-      return;
+      if (hit_something) {
+        ctx.map_interactors.push_back(std::make_shared<Lightning>(head()));
+        return;
+      }
     }
 
     bool did_move_fwd{false};
@@ -213,6 +245,7 @@ void Snake::mark_dead(const char *reason) {
   LOG("Snake died: %s", reason);
   result = SnakeResult::Dead;
   bus.send(Event{.kind = EventKind::SnakeDied, .data_int = id});
+  dead_body = body;
 }
 
 VectorInt2 Snake::head() const {

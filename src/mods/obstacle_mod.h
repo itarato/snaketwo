@@ -5,7 +5,7 @@
 
 struct ObstacleMod : Mod {
   void update(GameContext &ctx) override;
-  void reset() {
+  void reset() override {
     repeater.restart();
   }
 
@@ -18,7 +18,7 @@ struct OneTimeObstacleMod : Mod {
   }
 
   void update(GameContext &ctx) override;
-  void reset() {
+  void reset() override {
     is_first = true;
   }
 
