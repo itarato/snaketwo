@@ -20,7 +20,6 @@ struct GameContext;
 struct GameSetup;
 
 struct Map {
-  public:
   std::unordered_map<VectorInt2, Consumable> consumables{};
   std::unordered_map<VectorInt2, Obstacle> obstacles{};
   std::vector<Portal> portals{};

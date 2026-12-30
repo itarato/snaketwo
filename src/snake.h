@@ -69,5 +69,7 @@ struct Snake {
   void update__moving(GameContext &ctx);
   void update__eating(GameContext &ctx);
   void update__shooting(GameContext &ctx);
-  void update__ghost_moving(GameContext &ctx);
+  void update__respawner_checks(GameContext &ctx);
+
+  void respawn();
 };

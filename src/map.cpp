@@ -1,5 +1,6 @@
 #include "map.h"
 
+#include <algorithm>
 #include <cstdlib>
 
 #include "effects.h"
@@ -20,8 +21,6 @@ void Map::clear_state() {
   projectiles.clear();
   pushboxes.clear();
   respawners.clear();
-
-  respawners.emplace_back(VectorInt2{rand() % get_unit_width(), rand() % get_unit_height()});
 }
 
 void Map::update(GameContext &ctx) {
@@ -33,6 +32,10 @@ void Map::update(GameContext &ctx) {
 
   remove_removable(projectiles);
   remove_removable(respawners);
+
+  if (respawners.empty() && std::any_of(ctx.snakes.begin(), ctx.snakes.end(), [](const auto &kv) { return kv.second.is_dead(); })) {
+    respawners.emplace_back(VectorInt2{rand() % get_unit_width(), rand() % get_unit_height()});
+  }
 }
 
 void Map::draw(const GameContext &ctx) const {

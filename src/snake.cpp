@@ -33,6 +33,7 @@ void Snake::update(GameContext &ctx) {
   update__moving(ctx);
 
   if (is_dead()) {
+    update__respawner_checks(ctx);
     return;
   }
 
@@ -239,6 +240,28 @@ void Snake::update__shooting(GameContext &ctx) {
     ammo--;
     asset_manager.play_sound(AssetSound::Pew);
   }
+}
+
+void Snake::update__respawner_checks(GameContext &ctx) {
+  if (!is_dead()) return;
+
+  for (auto &respawner : ctx.map.respawners) {
+    if (respawner.coord == head()) {
+      respawner.mark_removable();
+      respawn();
+    }
+  }
+}
+
+void Snake::respawn() {
+  if (!is_dead()) PANIC("Should be dead");
+
+  result = SnakeResult::Failed;
+  asset_manager.play_sound(AssetSound::Respawn);
+  // TODO animation
+  LOG("Snake respawned");
+  body = dead_body;
+  dead_body.clear();
 }
 
 void Snake::mark_dead(const char *reason) {

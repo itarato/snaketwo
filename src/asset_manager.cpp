@@ -33,6 +33,9 @@ void AssetManager::init() {
   sounds[AssetSound::Victory] = LoadSound("assets/sound/victory.wav");
   SetSoundVolume(sounds[AssetSound::Victory], 0.8f);
 
+  sounds[AssetSound::Respawn] = LoadSound("assets/sound/respawn.wav");
+  SetSoundVolume(sounds[AssetSound::Respawn], 0.8f);
+
   // IMAGE //////////////////////////////////////////////////////////////////
 
   images[AssetImage::Ammo] = LoadTexture("assets/images/ammo.png");
