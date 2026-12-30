@@ -211,16 +211,16 @@ void Snake::update__eating(GameContext &ctx) {
     switch (consumable.get_kind()) {
       case ConsumableKind::Increaser:
         grow_length += consumable.get_value();
-        asset_manager.play_sound(AssetSound::Blip);
+        asset_manager.play_sound(AssetSound::IncreasePickup);
         score += consumable.get_value();
         break;
       case ConsumableKind::Decreaser:
         grow_length -= consumable.get_value();
-        asset_manager.play_sound(AssetSound::Zupp);
+        asset_manager.play_sound(AssetSound::DecreasePickup);
         break;
       case ConsumableKind::Ammo:
         ammo += consumable.get_value();
-        asset_manager.play_sound(AssetSound::Pimbum);
+        asset_manager.play_sound(AssetSound::AmmoPickup);
         break;
       default:
         PANIC("Unexpected consumable kind");
@@ -260,7 +260,6 @@ void Snake::respawn() {
   asset_manager.play_sound(AssetSound::Respawn);
   // TODO animation
   LOG("Snake respawned");
-  body = dead_body;
   dead_body.clear();
 }
 

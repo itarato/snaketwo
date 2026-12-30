@@ -5,12 +5,12 @@
 #include "raylib.h"
 
 enum class AssetSound {
-  Blip,
+  IncreasePickup,
   Snup,
   Bang,
   Pew,
-  Zupp,
-  Pimbum,
+  DecreasePickup,
+  AmmoPickup,
   Muit,
   Explosion,
   NoAmmo,

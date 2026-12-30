@@ -3,8 +3,8 @@
 void AssetManager::init() {
   // SOUND //////////////////////////////////////////////////////////////////
 
-  sounds[AssetSound::Blip] = LoadSound("assets/sound/blip.wav");
-  SetSoundVolume(sounds[AssetSound::Blip], 0.8f);
+  sounds[AssetSound::IncreasePickup] = LoadSound("assets/sound/blip.wav");
+  SetSoundVolume(sounds[AssetSound::IncreasePickup], 0.8f);
 
   sounds[AssetSound::Snup] = LoadSound("assets/sound/snup.wav");
   SetSoundVolume(sounds[AssetSound::Snup], 0.2f);
@@ -15,11 +15,11 @@ void AssetManager::init() {
   sounds[AssetSound::Pew] = LoadSound("assets/sound/pew.wav");
   SetSoundVolume(sounds[AssetSound::Pew], 0.8f);
 
-  sounds[AssetSound::Zupp] = LoadSound("assets/sound/zupp.wav");
-  SetSoundVolume(sounds[AssetSound::Zupp], 0.8f);
+  sounds[AssetSound::DecreasePickup] = LoadSound("assets/sound/zupp.wav");
+  SetSoundVolume(sounds[AssetSound::DecreasePickup], 0.8f);
 
-  sounds[AssetSound::Pimbum] = LoadSound("assets/sound/pimbum.wav");
-  SetSoundVolume(sounds[AssetSound::Pimbum], 0.8f);
+  sounds[AssetSound::AmmoPickup] = LoadSound("assets/sound/pimbum.wav");
+  SetSoundVolume(sounds[AssetSound::AmmoPickup], 0.8f);
 
   sounds[AssetSound::Muit] = LoadSound("assets/sound/muit.wav");
   SetSoundVolume(sounds[AssetSound::Muit], 0.8f);
