@@ -73,7 +73,7 @@ void Explosion::draw(const GameContext &ctx) const {
 
       int dist = tile_coord.square_distance(coord);
       float lerp = Clamp(dist / 12.f, 0.f, 1.f);
-      Color color = ColorLerp(MAROON, ORANGE, lerp);
+      Color color = ColorLerp(MAROON, YELLOW, lerp);
       DrawRectangleRec({1.f * tile_coord.x * unit_size, 1.f * tile_coord.y * unit_size, 1.f * unit_size, 1.f * unit_size}, color);
     }
   }
