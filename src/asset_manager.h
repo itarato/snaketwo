@@ -30,6 +30,7 @@ enum class AssetImage {
   SnakeResultSuccess,
   SnakeResultFailure,
   SnakeResultDeath,
+  Ghost,
 };
 
 struct AssetManager {

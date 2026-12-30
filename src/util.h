@@ -26,6 +26,7 @@ constexpr Color COLOR_PORTAL{DARKBROWN};
 constexpr Color COLOR_PORTAL_CONTRAST{BEIGE};
 constexpr Color COLOR_GAME_TITLE_VICTORY{ORANGE};
 constexpr Color COLOR_GAME_TITLE_DEATH{BLACK};
+constexpr Color COLOR_GHOST{YELLOW};
 
 constexpr int RAND_FINDER_MAX_TRY{16};
 

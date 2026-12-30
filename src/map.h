@@ -11,6 +11,7 @@
 #include "projectile.h"
 #include "pushbox.h"
 #include "raylib.h"
+#include "respawner.h"
 #include "util.h"
 
 constexpr float MAP_BORDER_WIDTH{16.f};
@@ -25,6 +26,8 @@ struct Map {
   std::vector<Portal> portals{};
   std::vector<Projectile> projectiles{};
   std::vector<PushBox> pushboxes{};
+  std::vector<Respawner> respawners{};
+
   bool is_wrapping_mode{true};
 
   Map() {

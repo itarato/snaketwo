@@ -1,7 +1,5 @@
 #include "obstacle.h"
 
-#include <cmath>
-
 #include "asset_manager.h"
 
 bool Obstacle::enabled() const {

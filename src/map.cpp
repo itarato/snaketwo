@@ -19,6 +19,9 @@ void Map::clear_state() {
   portals.clear();
   projectiles.clear();
   pushboxes.clear();
+  respawners.clear();
+
+  respawners.emplace_back(VectorInt2{rand() % get_unit_width(), rand() % get_unit_height()});
 }
 
 void Map::update(GameContext &ctx) {
@@ -26,8 +29,10 @@ void Map::update(GameContext &ctx) {
   for (auto &portal : portals) portal.update(ctx);
   for (auto &[_, obstacle] : obstacles) obstacle.update(ctx);
   for (auto &pushbox : pushboxes) pushbox.update(ctx);
+  for (auto &respawner : respawners) respawner.update(ctx);
 
   remove_removable(projectiles);
+  remove_removable(respawners);
 }
 
 void Map::draw(const GameContext &ctx) const {
@@ -42,6 +47,7 @@ void Map::draw(const GameContext &ctx) const {
   for (const auto &portal : portals) portal.draw(ctx);
   for (const auto &projectile : projectiles) projectile.draw(ctx);
   for (const auto &pushbox : pushboxes) pushbox.draw(ctx);
+  for (const auto &respawner : respawners) respawner.draw(ctx);
 }
 
 int Map::get_unit_width() const {

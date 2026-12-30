@@ -47,6 +47,7 @@ void AssetManager::init() {
   images[AssetImage::SnakeResultSuccess] = LoadTexture("assets/images/result_success.png");
   images[AssetImage::SnakeResultFailure] = LoadTexture("assets/images/result_failure.png");
   images[AssetImage::SnakeResultDeath] = LoadTexture("assets/images/result_death.png");
+  images[AssetImage::Ghost] = LoadTexture("assets/images/ghost.png");
 
   // FONT /////////////////////////////////////////////////////////////////////
 }
