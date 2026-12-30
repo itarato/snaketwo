@@ -269,6 +269,7 @@ void Snake::mark_dead(const char *reason) {
   result = SnakeResult::Dead;
   bus.send(Event{.kind = EventKind::SnakeDied, .data_int = id});
   dead_body = body;
+  grow_length = 0;
 }
 
 VectorInt2 Snake::head() const {
