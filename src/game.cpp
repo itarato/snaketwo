@@ -156,6 +156,7 @@ void Game::draw__state__game_over_wait(const GameContext &ctx) const {
   }
 
   static const int snake_pledge_rad{64};
+  static const int snake_pledge_rad_padding{8};
   static const int snake_pledge_padding{16};
   size_t snake_count{ctx.snakes.size()};
 
@@ -163,6 +164,12 @@ void Game::draw__state__game_over_wait(const GameContext &ctx) const {
   for (const auto &[id, snake] : ctx.snakes) {
     Vector2 pos{1.f * (GetScreenWidth() - (snake_pledge_rad * 2 + snake_pledge_padding * 2) * (snake_count - 1)) / 2 + (snake_pledge_rad * 2 + snake_pledge_padding * 2) * i,
                 1.f * GetScreenHeight() * 2 / 3};
+
+    DrawCircle(
+            pos.x,
+            pos.y,
+            snake_pledge_rad + snake_pledge_rad_padding,
+            ColorLerp(SNAKE_COLORS[id], WHITE, 0.5f));
     DrawCircle(
             pos.x,
             pos.y,
@@ -208,9 +215,9 @@ void Game::draw_toolbar(const GameContext &ctx) const {
   i = 0;
   for (const auto &[_, snake] : ctx.snakes) {
     if (snake.result == SnakeResult::Dead) {
-      DrawText("DEAD", width * i + TOOLBAR_PADDING, GetScreenHeight() - TOOLBAR_FONT_SIZE - TOOLBAR_PADDING / 2, TOOLBAR_FONT_SIZE, COLOR_UI_TEXT);
+      DrawTextEx(asset_manager.font(TOOLBAR_FONT_SIZE), "DEAD", {width * i + TOOLBAR_PADDING, 1.f * GetScreenHeight() - TOOLBAR_FONT_SIZE - TOOLBAR_PADDING / 2.f}, TOOLBAR_FONT_SIZE, 1.f, COLOR_UI_TEXT);
     } else {
-      DrawText(TextFormat("SCORE %d  ::  AMMO %d  ::  LENGTH %d", snake.score, snake.get_ammo(), snake.length()), width * i + TOOLBAR_PADDING, GetScreenHeight() - TOOLBAR_FONT_SIZE - TOOLBAR_PADDING / 2, TOOLBAR_FONT_SIZE, COLOR_UI_TEXT);
+      DrawTextEx(asset_manager.font(TOOLBAR_FONT_SIZE), TextFormat("SCORE %d  ::  AMMO %d  ::  LENGTH %d", snake.score, snake.get_ammo(), snake.length()), {width * i + TOOLBAR_PADDING, 1.f * GetScreenHeight() - TOOLBAR_FONT_SIZE - TOOLBAR_PADDING / 2.f}, TOOLBAR_FONT_SIZE, 1.f, COLOR_UI_TEXT);
     }
     i++;
   }
@@ -254,8 +261,8 @@ void Game::change_state(GameState new_state) {
 }
 
 void Game::draw_title(const char *title, const Timeout &timeout, const Color bgr_color) const {
-  int title_width = MeasureText(title, GAME_TITLE_FONT_SIZE);
-  int bgr_width = title_width + GAME_TITLE_BGR_PADDING * 2 + (timeout.percentage() * 20.f);
+  Vector2 title_frame = MeasureTextEx(asset_manager.font(GAME_TITLE_FONT_SIZE), title, GAME_TITLE_FONT_SIZE, 1.f);
+  int bgr_width = title_frame.x + GAME_TITLE_BGR_PADDING * 2 + (timeout.percentage() * 20.f);
   int bgr_height = GAME_TITLE_FONT_SIZE + GAME_TITLE_BGR_PADDING * 2 + (timeout.percentage() * 5.f);
 
   DrawRectangle(0, 0, GetScreenWidth(), GetScreenHeight(), Fade(BLACK, 0.5f));
@@ -265,7 +272,7 @@ void Game::draw_title(const char *title, const Timeout &timeout, const Color bgr
           {0.5f * bgr_width, 0.5f * bgr_height},
           timeout.percentage() * 3.f,
           bgr_color);
-  DrawText(title, (GetScreenWidth() - title_width) / 2, (GetScreenHeight() - GAME_TITLE_FONT_SIZE) / 2, GAME_TITLE_FONT_SIZE, COLOR_UI_TEXT);
+  DrawTextEx(asset_manager.font(GAME_TITLE_FONT_SIZE), title, {(GetScreenWidth() - title_frame.x) / 2.f, (GetScreenHeight() - GAME_TITLE_FONT_SIZE) / 2.f}, GAME_TITLE_FONT_SIZE, 1.f, COLOR_UI_TEXT);
 }
 
 void Game::update__state__player_connection() {
