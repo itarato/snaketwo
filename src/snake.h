@@ -53,6 +53,7 @@ struct Snake {
   size_t length() const { return body.size(); }
   void clear_state();
   constexpr bool is_dead() const { return result == SnakeResult::Dead; }
+  void decrease(int value);
 
   private:
   VectorInt2 start_coord;

@@ -61,7 +61,7 @@ struct Game {
   LevelManager level_manager{};
   int current_level{0};
   Timeout level_title_timeout{3.0};
-  Timeout game_over_wait_timeout{2.0};
+  Timeout game_over_wait_timeout{3.0};
   void clear_state();
   bool is_victory{true};
   bool camera_follow_speed_fast{false};

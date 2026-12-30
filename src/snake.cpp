@@ -215,8 +215,8 @@ void Snake::update__eating(GameContext &ctx) {
         score += consumable.get_value();
         break;
       case ConsumableKind::Decreaser:
-        grow_length -= consumable.get_value();
         asset_manager.play_sound(AssetSound::DecreasePickup);
+        decrease(consumable.get_value());
         break;
       case ConsumableKind::Ammo:
         ammo += consumable.get_value();
@@ -236,7 +236,7 @@ void Snake::update__shooting(GameContext &ctx) {
       return;
     }
 
-    ctx.map.add_projectile(Projectile(id, body.front(), dir));
+    ctx.map.add_projectile(Projectile(id, {head().x + DIR_OFFSETS[dir][0], head().y + DIR_OFFSETS[dir][1]}, dir));
     ammo--;
     asset_manager.play_sound(AssetSound::Pew);
   }
@@ -263,11 +263,16 @@ void Snake::respawn() {
   dead_body.clear();
 }
 
+void Snake::decrease(int value) {
+  grow_length -= value;
+}
+
 void Snake::mark_dead(const char *reason) {
   LOG("Snake died: %s", reason);
   result = SnakeResult::Dead;
   bus.send(Event{.kind = EventKind::SnakeDied, .data_int = id});
   dead_body = body;
+  score = 0;
   grow_length = 0;
 }
 

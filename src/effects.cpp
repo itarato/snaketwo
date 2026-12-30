@@ -6,6 +6,7 @@
 #include "event_bus.h"
 #include "map.h"
 #include "raylib.h"
+#include "raymath.h"
 
 // MOD TRANSITION /////////////////////////////////////////////////////////////
 
@@ -70,7 +71,10 @@ void Explosion::draw(const GameContext &ctx) const {
       VectorInt2 tile_coord{coord.x + DIR_OFFSETS[d][0] * i, coord.y + DIR_OFFSETS[d][1] * i};
       if (ctx.map.out_of_map(tile_coord)) continue;
 
-      DrawRectangleRec({1.f * tile_coord.x * unit_size, 1.f * tile_coord.y * unit_size, 1.f * unit_size, 1.f * unit_size}, BLACK);
+      int dist = tile_coord.square_distance(coord);
+      float lerp = Clamp(dist / 12.f, 0.f, 1.f);
+      Color color = ColorLerp(MAROON, ORANGE, lerp);
+      DrawRectangleRec({1.f * tile_coord.x * unit_size, 1.f * tile_coord.y * unit_size, 1.f * unit_size, 1.f * unit_size}, color);
     }
   }
 }

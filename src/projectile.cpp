@@ -1,5 +1,6 @@
 #include "projectile.h"
 
+#include "effects.h"
 #include "game_context.h"
 #include "map.h"
 #include "snake.h"
@@ -22,6 +23,16 @@ void Projectile::update(GameContext &ctx) {
       }
       mark_removable();
       return;
+    }
+
+    for (auto &[_, snake] : ctx.snakes) {
+      if (snake.is_coord_on_body(new_coord) && !snake.is_dead()) {
+        mark_removable();
+        asset_manager.play_sound(AssetSound::Explosion);
+        snake.decrease(1);
+        ctx.map_interactors.push_back(std::make_shared<Explosion>(new_coord));
+        return;
+      }
     }
 
     coord = new_coord;
