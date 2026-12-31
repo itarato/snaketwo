@@ -9,6 +9,9 @@
 #include "asset_manager.h"
 #include "raylib.h"
 
+struct GameContext;
+struct Snake;
+
 #define LOG(...) log("\x1b[90mINFO\x1b[0m", __FILE__, __LINE__, __VA_ARGS__)
 #define PANIC(...) log_and_panic(__FILE__, __LINE__, __VA_ARGS__)
 
@@ -156,3 +159,5 @@ struct AlignHelper {
   Vector2 pos;
   float horizontal_padding;
 };
+
+int freeway_length(const GameContext &ctx, VectorInt2 coord, int dir);

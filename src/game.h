@@ -28,6 +28,7 @@ struct GameContext;
 
 struct Game {
   std::unordered_map<int, Snake> snakes{};
+  std::unordered_map<int, std::shared_ptr<BotControl>> bot_controllers{};
   Map map{};
 
   Game() {

@@ -3,7 +3,10 @@
 #include <algorithm>
 
 #include "asset_manager.h"
+#include "game_context.h"
+#include "map.h"
 #include "raymath.h"
+#include "snake.h"
 
 void log_va_list(const char *level, const char *fileName, int lineNo, const char *s, va_list args) {
   printf("[%s][\x1b[93m%s\x1b[39m:\x1b[96m%d\x1b[0m] \x1b[94m", level, fileName, lineNo);
@@ -105,4 +108,19 @@ AlignHelper &AlignHelper::draw_texture(AssetImage image_id, Color color) {
 
   pos.x += texture.width + horizontal_padding;
   return *this;
+}
+
+int freeway_length(const GameContext &ctx, VectorInt2 coord, int dir) {
+  int length{0};
+
+  while (true) {
+    coord.x += DIR_OFFSETS[dir][0];
+    coord.y += DIR_OFFSETS[dir][1];
+
+    if (!ctx.map.is_coord_steppable(coord, ctx)) break;
+
+    length++;
+  }
+
+  return length;
 }

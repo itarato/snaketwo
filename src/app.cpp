@@ -160,6 +160,12 @@ void App::update__state_init() {
       snake_id++;
     }
 
+    auto controller = std::make_shared<BotControl>(0);
+    Snake snake{snake_id, {6, 6}, controller};
+    game.snakes.emplace(snake_id, std::move(snake));
+    game.bot_controllers.emplace(snake_id, controller);
+    snake_id++;
+
     state = AppState::Game;
     game.reset();
   }

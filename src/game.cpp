@@ -81,6 +81,7 @@ void Game::update() {
   map.update(ctx);
   for (auto &[_, snake] : snakes) snake.update(ctx);
   pushbox_handler_update(ctx);
+  for (auto &[snake_id, controller] : bot_controllers) controller->update(ctx, snake_id);
 
   if (fog_of_war_enabled) {
     fog_of_war.update(ctx);
