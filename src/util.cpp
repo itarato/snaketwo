@@ -3,6 +3,7 @@
 #include <algorithm>
 
 #include "asset_manager.h"
+#include "raymath.h"
 
 void log_va_list(const char *level, const char *fileName, int lineNo, const char *s, va_list args) {
   printf("[%s][\x1b[93m%s\x1b[39m:\x1b[96m%d\x1b[0m] \x1b[94m", level, fileName, lineNo);
@@ -78,4 +79,25 @@ void draw_text_hcenter(int font_size, const char *text, Color color, int y) {
   Vector2 frame = MeasureTextEx(font, text, font_size, 1.f);
   Vector2 pos{(1.f * GetScreenWidth() - frame.x) / 2.f, 1.f * y};
   DrawTextEx(font, text, pos, font_size, 1.f, color);
+}
+
+void AlignHelper::draw_text(const char *text, int font_size, Color color) {
+  Font font = asset_manager.font(font_size);
+  Vector2 text_frame = MeasureTextEx(font, text, font_size, 1.f);
+
+  DrawTextEx(font, text, pos, font_size, 1.f, color);
+
+  pos.x += text_frame.x + horizontal_padding;
+}
+
+void AlignHelper::move(Vector2 offset) {
+  pos = Vector2Add(pos, offset);
+}
+
+
+void AlignHelper::draw_texture(AssetImage image_id) {
+  const Texture2D &texture = asset_manager.image(image_id);
+  DrawTextureEx(texture, pos, 0.f, 1.f, WHITE);
+
+  pos.x += texture.width + horizontal_padding;
 }

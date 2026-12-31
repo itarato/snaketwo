@@ -108,7 +108,7 @@ void App::draw() const {
 
     int controllers_joined = keyboard_control_joins.size() + gamepad_control_joins.size();
     if (controllers_joined >= 1) {
-      draw_text_hcenter(GAME_TEXT_SIZE, "Press ENTER to play", GOLD, controller_menu_voffset + (gamepad_id + CONTROL_KEYBOARD_SETUP_COUNT + 1) * (GAME_TEXT_SIZE + GAME_TEXT_PADDING));
+      draw_text_hcenter(GAME_TEXT_SIZE, "Press ENTER to play", GOLD, GetScreenHeight() - 120);
     }
   } else if (state == AppState::Game) {
     game.draw();

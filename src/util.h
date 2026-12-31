@@ -6,6 +6,7 @@
 #include <functional>
 #include <memory>
 
+#include "asset_manager.h"
 #include "raylib.h"
 
 #define LOG(...) log("\x1b[90mINFO\x1b[0m", __FILE__, __LINE__, __VA_ARGS__)
@@ -137,3 +138,15 @@ void remove_removable_sptr(std::vector<std::shared_ptr<T>> &items) {
 }
 
 void draw_text_hcenter(int font_size, const char *text, Color color, int y);
+
+struct AlignHelper {
+  AlignHelper(Vector2 pos, float horizontal_padding = 8.f) : pos(pos), horizontal_padding(horizontal_padding) {}
+
+  void draw_text(const char *text, int font_size, Color color);
+  void move(Vector2 offset);
+  void draw_texture(AssetImage image_id);
+
+  private:
+  Vector2 pos;
+  float horizontal_padding;
+};
