@@ -142,9 +142,15 @@ void draw_text_hcenter(int font_size, const char *text, Color color, int y);
 struct AlignHelper {
   AlignHelper(Vector2 pos, float horizontal_padding = 8.f) : pos(pos), horizontal_padding(horizontal_padding) {}
 
-  void draw_text(const char *text, int font_size, Color color);
-  void move(Vector2 offset);
-  void draw_texture(AssetImage image_id);
+  AlignHelper(const AlignHelper &) = delete;
+  AlignHelper &operator=(const AlignHelper &) = delete;
+
+  AlignHelper(AlignHelper &&) = delete;
+  AlignHelper &operator=(AlignHelper &&) = delete;
+
+  AlignHelper &draw_text(const char *text, int font_size, Color color);
+  AlignHelper &move(Vector2 offset);
+  AlignHelper &draw_texture(AssetImage image_id, Color color = WHITE);
 
   private:
   Vector2 pos;

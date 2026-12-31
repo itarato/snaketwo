@@ -81,23 +81,28 @@ void draw_text_hcenter(int font_size, const char *text, Color color, int y) {
   DrawTextEx(font, text, pos, font_size, 1.f, color);
 }
 
-void AlignHelper::draw_text(const char *text, int font_size, Color color) {
+AlignHelper &AlignHelper::draw_text(const char *text, int font_size, Color color) {
   Font font = asset_manager.font(font_size);
   Vector2 text_frame = MeasureTextEx(font, text, font_size, 1.f);
 
   DrawTextEx(font, text, pos, font_size, 1.f, color);
 
   pos.x += text_frame.x + horizontal_padding;
+
+  return *this;
 }
 
-void AlignHelper::move(Vector2 offset) {
+AlignHelper &AlignHelper::move(Vector2 offset) {
   pos = Vector2Add(pos, offset);
+
+  return *this;
 }
 
 
-void AlignHelper::draw_texture(AssetImage image_id) {
+AlignHelper &AlignHelper::draw_texture(AssetImage image_id, Color color) {
   const Texture2D &texture = asset_manager.image(image_id);
-  DrawTextureEx(texture, pos, 0.f, 1.f, WHITE);
+  DrawTextureEx(texture, pos, 0.f, 1.f, color);
 
   pos.x += texture.width + horizontal_padding;
+  return *this;
 }

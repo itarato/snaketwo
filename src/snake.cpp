@@ -56,6 +56,8 @@ void Snake::draw(const GameContext &ctx) const {
       DrawTextureRec(asset_manager.image(is_dead() ? AssetImage::HeadDead : AssetImage::Head), rec, pos, WHITE);
     } else {
       DrawRectangleLinesEx(rec, 4, snake_color);
+
+      if (is_dead()) snake_color = ColorLerp(SNAKE_COLORS[id], DARKGRAY, 0.5f);
       DrawRectangleRec({static_cast<float>(unit.x) * ctx.setup.unit_size + 8, static_cast<float>(unit.y) * ctx.setup.unit_size + 8, static_cast<float>(ctx.setup.unit_size) - 16, static_cast<float>(ctx.setup.unit_size) - 16}, snake_color);
     }
 
