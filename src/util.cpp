@@ -1,6 +1,7 @@
 #include "util.h"
 
 #include <algorithm>
+#include <climits>
 
 #include "asset_manager.h"
 #include "game_context.h"
@@ -94,6 +95,8 @@ AlignHelper &AlignHelper::draw_text(const char *text, int font_size, Color color
 
   return *this;
 }
+
+// UTILITY END ////////////////////////////////////////////////////////////////
 
 AlignHelper &AlignHelper::move(Vector2 offset) {
   pos = Vector2Add(pos, offset);

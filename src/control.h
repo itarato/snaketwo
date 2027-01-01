@@ -63,4 +63,7 @@ struct BotControl : Control {
 
   private:
   std::deque<Key> key_press_queue{};
+
+  bool strategy__target_hunt(const GameContext &ctx, const Snake &snake, VectorInt2 target);
+  bool strategy__avoid_obstacles(const GameContext &ctx, const Snake &snake);
 };
