@@ -8,16 +8,16 @@
 
 enum class Key {
   Up,
+  Right,
   Down,
   Left,
-  Right,
   Shoot,
 };
 
 constexpr Key DIR_KEYS[4] = {Key::Up, Key::Right, Key::Down, Key::Left};
 
 constexpr const int CONTROL_KEYBOARD_SETUP_COUNT{2};
-constexpr const int CONTROL_KEY_MAP[CONTROL_KEYBOARD_SETUP_COUNT][5] = {{KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT, KEY_SPACE}, {KEY_W, KEY_S, KEY_A, KEY_D, KEY_LEFT_SHIFT}};
+constexpr const int CONTROL_KEY_MAP[CONTROL_KEYBOARD_SETUP_COUNT][5] = {{KEY_UP, KEY_RIGHT, KEY_DOWN, KEY_LEFT, KEY_SPACE}, {KEY_W, KEY_D, KEY_S, KEY_A, KEY_LEFT_SHIFT}};
 constexpr const int CONTROL_GAMEPAD_BUTTON_MAP[5] = {GAMEPAD_BUTTON_LEFT_FACE_UP, GAMEPAD_BUTTON_LEFT_FACE_DOWN, GAMEPAD_BUTTON_LEFT_FACE_LEFT, GAMEPAD_BUTTON_LEFT_FACE_RIGHT, GAMEPAD_BUTTON_RIGHT_FACE_DOWN};
 constexpr const char *CONTROL_SHOOT_KEY_NAMES[2]{"SPACE", "LEFT-SHIFT"};
 constexpr const Key CONTROL_KEY_DIRS[4]{Key::Up, Key::Right, Key::Down, Key::Left};
@@ -63,6 +63,7 @@ struct BotControl : Control {
 
   private:
   std::deque<Key> key_press_queue{};
+  Timeout action_gap_timeout{0.2};
 
   bool strategy__target_hunt(const GameContext &ctx, const Snake &snake, VectorInt2 target);
   bool strategy__avoid_obstacles(const GameContext &ctx, const Snake &snake);

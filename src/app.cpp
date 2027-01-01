@@ -142,11 +142,14 @@ void App::update__state_init() {
 
   int controllers_joined = keyboard_control_joins.size() + gamepad_control_joins.size();
   if (controllers_joined >= 1 && IsKeyPressed(KEY_ENTER)) {
+    static int bot_count = 15;
+    int snake_count = controllers_joined + bot_count;
+
     int snake_id{0};
 
     for (const auto &id : keyboard_control_joins) {
       auto controller = std::make_shared<KeyboardControl>(id);
-      Snake snake{snake_id, {(game.map.get_unit_width() * (snake_id + 1)) / (controllers_joined + 1), game.map.get_unit_height() / 2}, controller};
+      Snake snake{snake_id, {(game.map.get_unit_width() * (snake_id + 1)) / (snake_count + 1), game.map.get_unit_height() / 2}, controller};
 
       game.snakes.emplace(snake_id, std::move(snake));
       snake_id++;
@@ -154,17 +157,19 @@ void App::update__state_init() {
 
     for (const auto &id : gamepad_control_joins) {
       auto controller = std::make_shared<GamepadControl>(id);
-      Snake snake{snake_id, {(game.map.get_unit_width() * (snake_id + 1)) / (controllers_joined + 1), game.map.get_unit_height() / 2}, controller};
+      Snake snake{snake_id, {(game.map.get_unit_width() * (snake_id + 1)) / (snake_count + 1), game.map.get_unit_height() / 2}, controller};
 
       game.snakes.emplace(snake_id, std::move(snake));
       snake_id++;
     }
 
-    auto controller = std::make_shared<BotControl>(0);
-    Snake snake{snake_id, {6, 6}, controller};
-    game.snakes.emplace(snake_id, std::move(snake));
-    game.bot_controllers.emplace(snake_id, controller);
-    snake_id++;
+    for (int i = 0; i < bot_count; i++) {
+      auto controller = std::make_shared<BotControl>(i);
+      Snake snake{snake_id, {(game.map.get_unit_width() * (snake_id + 1)) / (snake_count + 1), game.map.get_unit_height() / 2}, controller};
+      game.snakes.emplace(snake_id, std::move(snake));
+      game.bot_controllers.emplace(snake_id, controller);
+      snake_id++;
+    }
 
     state = AppState::Game;
     game.reset();

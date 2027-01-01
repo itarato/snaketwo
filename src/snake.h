@@ -11,7 +11,7 @@ struct GameContext;
 struct GameSetup;
 struct Map;
 
-constexpr int SNAKE_MAX_COUNT{6};
+constexpr int SNAKE_MAX_COUNT{16};
 constexpr Color SNAKE_COLORS[SNAKE_MAX_COUNT] = {
         RED,
         BLUE,
@@ -19,6 +19,16 @@ constexpr Color SNAKE_COLORS[SNAKE_MAX_COUNT] = {
         LIME,
         VIOLET,
         BROWN,
+        GREEN,
+        DARKGRAY,
+        PURPLE,
+        MAGENTA,
+        DARKBROWN,
+        DARKBLUE,
+        PINK,
+        GOLD,
+        DARKGREEN,
+        SKYBLUE,
 };
 
 enum class SnakeResult {

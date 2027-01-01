@@ -56,6 +56,8 @@ bool BotControl::is_key_down(Key key) {
 }
 
 void BotControl::update(const GameContext &ctx, int snake_id) {
+  if (!action_gap_timeout.is_timed_out()) return;
+
   const auto &snake = ctx.snakes.at(snake_id);
   const VectorInt2 snake_coord = snake.head();
 
@@ -69,16 +71,25 @@ void BotControl::update(const GameContext &ctx, int snake_id) {
 
    */
 
-  if (strategy__avoid_obstacles(ctx, snake)) return;
+  if (strategy__avoid_obstacles(ctx, snake)) {
+    action_gap_timeout.reset();
+    return;
+  }
 
   if (snake.is_dead()) {
     if (!ctx.map.respawners.empty()) {
       VectorInt2 respawner_coord = ctx.map.respawners.front().coord;
-      if (strategy__target_hunt(ctx, snake, respawner_coord)) return;
+      if (strategy__target_hunt(ctx, snake, respawner_coord)) {
+        action_gap_timeout.reset();
+        return;
+      }
     }
   } else {
     VectorInt2 food_coord = get_closest_increaser(ctx, snake_coord);
-    if (strategy__target_hunt(ctx, snake, food_coord)) return;
+    if (strategy__target_hunt(ctx, snake, food_coord)) {
+      action_gap_timeout.reset();
+      return;
+    }
   }
 }
 
@@ -97,7 +108,11 @@ bool BotControl::strategy__target_hunt(const GameContext &ctx, const Snake &snak
     }
 
     if (need_move) {
-      key_press_queue.push_back(snake_coord.x < target.x ? Key::Right : Key::Left);
+      Key new_key = snake_coord.x < target.x ? Key::Right : Key::Left;
+      int new_dir = snake_coord.x < target.x ? DIR_EAST : DIR_WEST;
+      if (freeway_length(ctx, snake_coord, new_dir) <= 1) return false;
+
+      key_press_queue.push_back(new_key);
       return true;
     }
   } else {// H-move
@@ -111,7 +126,11 @@ bool BotControl::strategy__target_hunt(const GameContext &ctx, const Snake &snak
     }
 
     if (need_move) {
-      key_press_queue.push_back(snake_coord.y < target.y ? Key::Down : Key::Up);
+      Key new_key = snake_coord.y < target.y ? Key::Down : Key::Up;
+      int new_dir = snake_coord.y < target.y ? DIR_SOUTH : DIR_NORTH;
+      if (freeway_length(ctx, snake_coord, new_dir) <= 1) return false;
+
+      key_press_queue.push_back(new_key);
       return true;
     }
   }
@@ -121,7 +140,7 @@ bool BotControl::strategy__target_hunt(const GameContext &ctx, const Snake &snak
 
 bool BotControl::strategy__avoid_obstacles(const GameContext &ctx, const Snake &snake) {
   int len = freeway_length(ctx, snake.head(), snake.get_dir());
-  if (len <= 2) {
+  if (len <= 1) {
     int lhs_dir = (snake.get_dir() + 3) % 4;
     int rhs_dir = (snake.get_dir() + 1) % 4;
     int lhs_len = freeway_length(ctx, snake.head(), lhs_dir);
