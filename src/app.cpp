@@ -142,7 +142,7 @@ void App::update__state_init() {
 
   int controllers_joined = keyboard_control_joins.size() + gamepad_control_joins.size();
   if (controllers_joined >= 1 && IsKeyPressed(KEY_ENTER)) {
-    static int bot_count = 15;
+    static int bot_count = 2;
     int snake_count = controllers_joined + bot_count;
 
     int snake_id{0};
