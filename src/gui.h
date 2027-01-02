@@ -17,3 +17,4 @@ inline GuiStyle gui_style{};
 
 void draw_text_hcenter(int font_size, const char *text, Color color, int y);
 void draw_stepper(Rectangle frame, int *p_value, int min_value, int max_value, Font font, const char *label);
+void draw_slider(Rectangle frame, int *p_value, int min_value, int max_value, Font font, const char *label);

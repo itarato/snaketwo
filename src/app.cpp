@@ -120,10 +120,10 @@ void App::draw() const {
     draw_stepper({(GetScreenWidth() - spinner_width) / 2.f, 1.f * y, spinner_width, spinner_height}, &app_bot_count, 0, 20, asset_manager.font(GAME_TEXT_SIZE), "Bots");
     y += spinner_height + TOOLBAR_PADDING;
 
-    draw_stepper({(GetScreenWidth() - spinner_width) / 2.f, 1.f * y, spinner_width, spinner_height}, &app_map_width, 8, 128, asset_manager.font(GAME_TEXT_SIZE), "Map width");
+    draw_slider({(GetScreenWidth() - spinner_width) / 2.f, 1.f * y, spinner_width, spinner_height}, &app_map_width, 8, 128, asset_manager.font(GAME_TEXT_SIZE), "Map width");
     y += spinner_height + TOOLBAR_PADDING;
 
-    draw_stepper({(GetScreenWidth() - spinner_width) / 2.f, 1.f * y, spinner_width, spinner_height}, &app_map_height, 8, 96, asset_manager.font(GAME_TEXT_SIZE), "Map height");
+    draw_slider({(GetScreenWidth() - spinner_width) / 2.f, 1.f * y, spinner_width, spinner_height}, &app_map_height, 8, 96, asset_manager.font(GAME_TEXT_SIZE), "Map height");
     y += spinner_height + TOOLBAR_PADDING;
 
     int controllers_joined = keyboard_control_joins.size() + gamepad_control_joins.size();
