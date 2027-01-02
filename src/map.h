@@ -26,6 +26,8 @@ struct Map {
   std::vector<Projectile> projectiles{};
   std::vector<PushBox> pushboxes{};
   std::vector<Respawner> respawners{};
+  int unit_width{48};
+  int unit_height{32};
 
   bool is_wrapping_mode{true};
 
@@ -60,7 +62,5 @@ struct Map {
   void clear_state();
 
   private:
-  int unit_width{48};
-  int unit_height{32};
   RenderTexture2D background_texture{};
 };
