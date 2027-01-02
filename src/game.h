@@ -14,7 +14,8 @@
 
 constexpr int TOOLBAR_FONT_SIZE{28};
 constexpr int TOOLBAR_ICON_SIZE{32};
-constexpr int TOOLBAR_PADDING{4};
+constexpr int TOOLBAR_WIDTH{256};
+constexpr int TOOLBAR_PADDING{8};
 constexpr int GAME_TITLE_FONT_SIZE{64};
 constexpr int GAME_TITLE_BGR_PADDING{16};
 

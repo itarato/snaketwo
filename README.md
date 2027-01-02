@@ -1,5 +1,7 @@
 # SnakeTwo
 
+![Screenshot](./misc/screenshot.png)
+
 Feature request:
 
 - Enemy

@@ -201,34 +201,29 @@ void Game::clear_state() {
 
 void Game::draw_toolbar(const GameContext &ctx) const {
   float height = TOOLBAR_ICON_SIZE + TOOLBAR_PADDING * 2;
-  DrawRectangleRec({0, static_cast<float>(GetScreenHeight()) - height, static_cast<float>(GetScreenWidth()), height}, COLOR_UI_DARK);
+  DrawRectangleRec({1.f * GetScreenWidth() - TOOLBAR_WIDTH, 0.f, TOOLBAR_WIDTH, 1.f * GetScreenHeight()}, BLACK);
 
-  size_t snake_count = ctx.snakes.size();
-  float width = 1.f * GetScreenWidth() / snake_count;
   int i{0};
   for (const auto &[id, snake] : ctx.snakes) {
-    DrawRectangleRec({width * i, GetScreenHeight() - height, width, height}, ColorLerp(SNAKE_COLORS[id], BLACK, 0.6f));
-    i++;
-  }
+    DrawRectangleRec({1.f * GetScreenWidth() - TOOLBAR_WIDTH, 1.f * i * height, TOOLBAR_WIDTH, height}, ColorLerp(SNAKE_COLORS[id], BLACK, 0.6f));
 
-  // DrawRectangleRec({0, static_cast<float>(GetScreenHeight()) - height + TOOLBAR_PADDING, static_cast<float>(GetScreenWidth()), height - TOOLBAR_PADDING}, Fade(BLACK, 0.3f));
-
-  i = 0;
-  for (const auto &[id, snake] : ctx.snakes) {
     if (snake.result == SnakeResult::Dead) {
-      DrawTextEx(asset_manager.font(TOOLBAR_FONT_SIZE), "DEAD", {width * i + TOOLBAR_PADDING, 1.f * GetScreenHeight() - TOOLBAR_ICON_SIZE - TOOLBAR_PADDING / 2.f}, TOOLBAR_FONT_SIZE, 1.f, COLOR_UI_TEXT);
+      DrawTextEx(asset_manager.font(TOOLBAR_FONT_SIZE), "DEAD", {1.f * GetScreenWidth() - TOOLBAR_WIDTH + TOOLBAR_PADDING, 1.f * i * height + TOOLBAR_PADDING}, TOOLBAR_FONT_SIZE, 1.f, COLOR_UI_TEXT);
     } else {
       static float font_y_offset{4.f};
-      AlignHelper({width * i + TOOLBAR_PADDING, 1.f * GetScreenHeight() - TOOLBAR_ICON_SIZE - TOOLBAR_PADDING}, TOOLBAR_PADDING)
-              .draw_texture(AssetImage::IconScore, SNAKE_COLORS[id])
+      Color icon_tint = SNAKE_COLORS[id];
+      if (ColorIsEqual(BLACK, icon_tint)) icon_tint = WHITE;
+
+      AlignHelper({1.f * GetScreenWidth() - TOOLBAR_WIDTH + TOOLBAR_PADDING, 1.f * i * height + TOOLBAR_PADDING}, TOOLBAR_PADDING)
+              .draw_texture(AssetImage::IconScore, icon_tint)
               .move({0.f, font_y_offset})
               .draw_text(TextFormat("%d", snake.score), TOOLBAR_FONT_SIZE, COLOR_UI_TEXT)
               .move({TOOLBAR_PADDING, -font_y_offset})
-              .draw_texture(AssetImage::IconAmmo, SNAKE_COLORS[id])
+              .draw_texture(AssetImage::IconAmmo, icon_tint)
               .move({0.f, font_y_offset})
               .draw_text(TextFormat("%d", snake.get_ammo()), TOOLBAR_FONT_SIZE, COLOR_UI_TEXT)
               .move({TOOLBAR_PADDING, -font_y_offset})
-              .draw_texture(AssetImage::IconLength, SNAKE_COLORS[id])
+              .draw_texture(AssetImage::IconLength, icon_tint)
               .move({0.f, font_y_offset})
               .draw_text(TextFormat("%d", snake.length()), TOOLBAR_FONT_SIZE, COLOR_UI_TEXT);
     }
@@ -237,11 +232,11 @@ void Game::draw_toolbar(const GameContext &ctx) const {
 }
 
 int Game::min_width() const {
-  return map.get_unit_width() * setup.unit_size + MAP_BORDER_WIDTH * 2;
+  return map.get_unit_width() * setup.unit_size + MAP_BORDER_WIDTH * 2 + TOOLBAR_WIDTH;
 }
 
 int Game::min_height() const {
-  return map.get_unit_height() * setup.unit_size + MAP_BORDER_WIDTH * 2 + TOOLBAR_ICON_SIZE + TOOLBAR_PADDING * 2;
+  return map.get_unit_height() * setup.unit_size + MAP_BORDER_WIDTH * 2;
 }
 
 void Game::change_state(GameState new_state) {
