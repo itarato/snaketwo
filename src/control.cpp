@@ -110,7 +110,7 @@ bool BotControl::strategy__target_hunt(const GameContext &ctx, const Snake &snak
     if (need_move) {
       Key new_key = snake_coord.x < target.x ? Key::Right : Key::Left;
       int new_dir = snake_coord.x < target.x ? DIR_EAST : DIR_WEST;
-      if (freeway_length(ctx, snake_coord, new_dir) <= 1) return false;
+      if (!snake.is_dead() && freeway_length(ctx, snake_coord, new_dir) <= 1) return false;
 
       key_press_queue.push_back(new_key);
       return true;
@@ -128,7 +128,7 @@ bool BotControl::strategy__target_hunt(const GameContext &ctx, const Snake &snak
     if (need_move) {
       Key new_key = snake_coord.y < target.y ? Key::Down : Key::Up;
       int new_dir = snake_coord.y < target.y ? DIR_SOUTH : DIR_NORTH;
-      if (freeway_length(ctx, snake_coord, new_dir) <= 1) return false;
+      if (!snake.is_dead() && freeway_length(ctx, snake_coord, new_dir) <= 1) return false;
 
       key_press_queue.push_back(new_key);
       return true;
