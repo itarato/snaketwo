@@ -78,13 +78,6 @@ double Stopwatch::elapsed() const {
   return GetTime() - start_time;
 }
 
-void draw_text_hcenter(int font_size, const char *text, Color color, int y) {
-  auto font = asset_manager.font(font_size);
-  Vector2 frame = MeasureTextEx(font, text, font_size, 1.f);
-  Vector2 pos{(1.f * GetScreenWidth() - frame.x) / 2.f, 1.f * y};
-  DrawTextEx(font, text, pos, font_size, 1.f, color);
-}
-
 AlignHelper &AlignHelper::draw_text(const char *text, int font_size, Color color) {
   Font font = asset_manager.font(font_size);
   Vector2 text_frame = MeasureTextEx(font, text, font_size, 1.f);

@@ -6,8 +6,7 @@
 #include "config.h"
 #include "control.h"
 #include "event_bus.h"
-#define RAYGUI_IMPLEMENTATION
-#include "raygui.h"
+#include "gui.h"
 #include "raylib.h"
 #include "snake.h"
 #include "util.h"
@@ -31,7 +30,10 @@ void App::init(const int start_level) {
   SetWindowSize(game.min_width(), game.min_height());
   SetWindowPosition((GetMonitorWidth(GetCurrentMonitor()) - GetScreenWidth()) / 2, (GetMonitorHeight(GetCurrentMonitor()) - GetScreenHeight()) / 2);
 
-  GuiLoadStyle("styles/genesis/style_genesis.rgs");
+  // gui_style.background_color = BLANK;
+  // gui_style.font_color = RAYWHITE;
+  // gui_style.line_color = WHITE;
+  gui_style.thickness = 3.f;
 
   reset();
 }
@@ -42,7 +44,7 @@ void App::run() {
 
     BeginDrawing();
 
-    GetColor(GuiGetStyle(DEFAULT, BACKGROUND_COLOR));
+    ClearBackground(DARKGRAY);
     draw();
 
     EndDrawing();
@@ -77,8 +79,6 @@ void App::update() {
 
 void App::draw() const {
   if (state == AppState::Init) {
-    ClearBackground(DARKGRAY);
-
     draw_text_hcenter(96, "Snaketwo", ORANGE, 16);
 
     int joined_idx{0};
@@ -115,13 +115,15 @@ void App::draw() const {
       gamepad_id++;
     }
 
-    static float spinner_width{100.f};
-    static float spinner_height{30.f};
-    GuiSpinner({(GetScreenWidth() - spinner_width) / 2.f, 1.f * y, spinner_width, spinner_height}, "Bot count ", &app_bot_count, 0, 20, false);
+    static float spinner_width{200.f};
+    static float spinner_height{50.f};
+    draw_stepper({(GetScreenWidth() - spinner_width) / 2.f, 1.f * y, spinner_width, spinner_height}, &app_bot_count, 0, 20, asset_manager.font(GAME_TEXT_SIZE), "Bots");
     y += spinner_height + TOOLBAR_PADDING;
-    GuiSpinner({(GetScreenWidth() - spinner_width) / 2.f, 1.f * y, spinner_width, spinner_height}, "Map width ", &app_map_width, 16, 128, false);
+
+    draw_stepper({(GetScreenWidth() - spinner_width) / 2.f, 1.f * y, spinner_width, spinner_height}, &app_map_width, 8, 128, asset_manager.font(GAME_TEXT_SIZE), "Map width");
     y += spinner_height + TOOLBAR_PADDING;
-    GuiSpinner({(GetScreenWidth() - spinner_width) / 2.f, 1.f * y, spinner_width, spinner_height}, "Map height ", &app_map_height, 8, 96, false);
+
+    draw_stepper({(GetScreenWidth() - spinner_width) / 2.f, 1.f * y, spinner_width, spinner_height}, &app_map_height, 8, 96, asset_manager.font(GAME_TEXT_SIZE), "Map height");
     y += spinner_height + TOOLBAR_PADDING;
 
     int controllers_joined = keyboard_control_joins.size() + gamepad_control_joins.size();
@@ -160,8 +162,10 @@ void App::update__state_init() {
 
   int controllers_joined = keyboard_control_joins.size() + gamepad_control_joins.size();
   if (controllers_joined >= 1 && IsKeyPressed(KEY_ENTER)) {
-    int snake_count = controllers_joined + app_bot_count;
+    game.map.unit_width = app_map_width;
+    game.map.unit_height = app_map_height;
 
+    int snake_count = controllers_joined + app_bot_count;
     int snake_id{0};
 
     for (const auto &id : keyboard_control_joins) {
@@ -189,8 +193,6 @@ void App::update__state_init() {
     }
 
     state = AppState::Game;
-    game.map.unit_width = app_map_width;
-    game.map.unit_height = app_map_height;
 
     SetWindowSize(game.min_width(), game.min_height());
     SetWindowPosition((GetMonitorWidth(GetCurrentMonitor()) - GetScreenWidth()) / 2, (GetMonitorHeight(GetCurrentMonitor()) - GetScreenHeight()) / 2);

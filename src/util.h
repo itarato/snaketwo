@@ -140,8 +140,6 @@ void remove_removable_sptr(std::vector<std::shared_ptr<T>> &items) {
   std::erase_if(items, [](const auto &e) { return e->removable(); });
 }
 
-void draw_text_hcenter(int font_size, const char *text, Color color, int y);
-
 struct AlignHelper {
   AlignHelper(Vector2 pos, float horizontal_padding = 8.f) : pos(pos), horizontal_padding(horizontal_padding) {}
 
